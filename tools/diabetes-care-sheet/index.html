@@ -224,7 +224,7 @@ function model(){
     if(injT&&injT!==feedT)r.push([hm(injT),'v'],[' ','']);
     r.push(['皮下施打','']);r.push([insName,'b']);r.push([dose===null?'____':trimNum(dose),'v']);r.push(['小格'+ml,'b'],['。','']);
     B.push({t:'b2',r});
-    B.push({t:'b2',r:[['胰島素請儲存於冰箱中',''],['冷藏','bu'],['(不可冷凍)並直立存放，避免藥液接觸橡膠軟塞。','']]});
+    B.push({t:'b2',r:[['胰島素請',''],['冷藏','bu'],['保存，不可冷凍，不要放在冰箱門邊。直立放置，避免藥液接觸橡膠軟塞。','']]});
     B.push({t:'b2',r:$('open').value?[['開封後',''],[$('open').value+'天','bu'],['請換新。','']]:[['開封後請依',''],['仿單建議的時間','bu'],['換新。','']]});
     {const mk=$('mix').value,mt=mk==='custom'?($('mixOther').value.trim()||'____'):MIX[mk];
      B.push({t:'b2',r:[[mt,'b'],['。抽取胰島素時請排除氣泡以免劑量不準確。','']]});}
