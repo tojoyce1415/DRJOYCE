@@ -1,0 +1,6 @@
+# 機密檔案永遠不要上傳
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
