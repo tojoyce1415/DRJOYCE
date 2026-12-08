@@ -412,8 +412,9 @@ $('f').addEventListener('input',update);$('f').addEventListener('change',update)
 $('injT').addEventListener('change',()=>{});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain(model()));msg('已複製文字')}catch(e){msg('無法複製，請手動選取右側內容')}});
 $('rs').addEventListener('click',()=>{for(const id of ['memo','pCustom','name','dose','food','meds','recheck','notes','insOther','sgOther','sgDose','sgFood'])$(id).value='';$('date').value=todayStr();update();msg('已清空（醫院設定保留）')});
-let dlApi=null;$('dl').classList.add('hide');$('dlp').classList.add('hide');
-if(window.claude&&claude.use)claude.use('downloads').then(d=>{if(d){dlApi=d;$('dl').classList.remove('hide');$('dlp').classList.remove('hide')}}).catch(()=>{});
+// 一般瀏覽器下載（Vercel 等任何網站都能用）；在 Claude 裡打開時改用 Claude 的下載服務
+let dlApi={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{if(d)dlApi=d}).catch(()=>{});
 $('dlp').addEventListener('click',async()=>{if(!dlApi)return;const B=model();const n=(B[0].name||'').replace(/[\\/:*?"<>|]/g,'').trim();
   const fn=`${n?n+'_':''}DM居家照顧注意事項_${B[0].date.replace(/\//g,'')}.pdf`;msg('PDF 產生中…');
   try{const blob=await buildPdf(B);await dlApi.save({filename:fn,data:blob});msg('已下載 '+fn)}catch(e){msg(e&&e.code==='declined'?'已取消下載':'下載失敗：'+(e&&e.message||e))}});
