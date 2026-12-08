@@ -105,6 +105,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(data:im
 <label>開封後幾天換新<input id="open" type="number" inputmode="numeric" placeholder="留空＝依仿單" value="28"></label></div>
 <div class="row"><label>混合方式<select id="mix"><option value="shake">來回搖動至均勻，等氣泡散掉再抽取</option><option value="none">不需搖晃</option><option value="custom">自填</option></select></label>
 <label id="mixOtherL" class="hide">自填混合方式<input id="mixOther" placeholder="例如 使用前請輕輕滾動至均勻"></label></div>
+<div class="row"><label>排氣說明<select id="air"><option value="std">抽取胰島素時請排除氣泡以免劑量不準確</option><option value="pen">筆形胰島素使用前請先轉兩單位，確實完成排氣(看到液體滴出)</option><option value="custom">自填</option></select></label>
+<label id="airOtherL" class="hide">自填排氣說明<input id="airOther" placeholder="例如 抽取後輕彈針筒，排除氣泡"></label></div>
 <div class="row"><label>餵食時間<input id="feedT" type="time" value="08:00"></label><label>注射時間<input id="injT" type="time" value="08:00"></label></div>
 <label style="margin-top:8px">食物與份量<input id="food" placeholder="例如 皇家糖尿病處方飼料早晚各40g"></label>
 <label style="margin-top:8px">同時給予（可留空）<input id="meds" placeholder="例如 口服藥、胃乳"></label>
@@ -227,7 +229,8 @@ function model(){
     B.push({t:'b2',r:[['胰島素請',''],['冷藏','bu'],['保存，不可冷凍，不要放在冰箱門邊。直立放置，避免藥液接觸橡膠軟塞。','']]});
     B.push({t:'b2',r:$('open').value?[['開封後',''],[$('open').value+'天','bu'],['請換新。','']]:[['開封後請依',''],['仿單建議的時間','bu'],['換新。','']]});
     {const mk=$('mix').value,mt=mk==='custom'?($('mixOther').value.trim()||'____'):MIX[mk];
-     B.push({t:'b2',r:[[mt,'b'],['。抽取胰島素時請排除氣泡以免劑量不準確。','']]});}
+     const at=({std:'抽取胰島素時請排除氣泡以免劑量不準確',pen:'筆形胰島素使用前請先轉兩單位，確實完成排氣(看到液體滴出)'})[$('air').value]||($('airOther').value.trim()||'____');
+     B.push({t:'b2',r:[[mt,'b'],['。'+at+'。','']]});}
   }else{
     const sgKey=$('sg').value,sgName=sgKey==='other'?($('sgOther').value.trim()||'____'):SG[sgKey];
     const ketTxt={urine:'以尿酮試紙檢測酮體',blood:'以血酮機檢測酮體',clinic:'回院檢測酮體'}[$('ket').value];
@@ -401,7 +404,7 @@ window.__dm={model,buildDocx,docXml,buildPdf};
 const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',4000)};
 function sync(){const cat=radio('sp')==='cat';$('sgOpt').classList.toggle('hide',!cat);if(!cat)document.querySelector('input[name=tx][value=ins]').checked=true;
   const sg=radio('tx')==='sg';$('fsIns').classList.toggle('hide',sg);$('fsMon').classList.toggle('hide',sg);$('fsTh').classList.toggle('hide',sg);$('fsSg').classList.toggle('hide',!sg);
-  $('insOtherL').classList.toggle('hide',$('ins').value!=='other');$('mixOtherL').classList.toggle('hide',$('mix').value!=='custom');$('sgOtherL').classList.toggle('hide',$('sg').value!=='other');
+  $('insOtherL').classList.toggle('hide',$('ins').value!=='other');$('mixOtherL').classList.toggle('hide',$('mix').value!=='custom');$('airOtherL').classList.toggle('hide',$('air').value!=='custom');$('sgOtherL').classList.toggle('hide',$('sg').value!=='other');
   $('hourlyL').classList.toggle('hide',radio('mon')!=='cgm')}
 function update(){sync();$('paper').innerHTML=preview(model())}
 $('ins').addEventListener('change',()=>{const k=$('ins').value,d=OPEN[k];if(k!=='other')$('open').value=d||'';if(MIXDEF[k])$('mix').value=MIXDEF[k];if(MIXTXT[k])$('mixOther').value=MIXTXT[k];update()});
