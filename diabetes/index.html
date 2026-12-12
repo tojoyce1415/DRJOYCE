@@ -185,7 +185,7 @@ table.t{width:100%;border-collapse:collapse;background:var(--card);border-radius
 .t th{background:var(--g2);color:var(--g);font-weight:700;white-space:nowrap}
 .t td:first-child{font-weight:700;white-space:nowrap}
 .t tr.ours td{background:var(--g2)}
-.t td:nth-child(2),.t td:nth-child(3),.t td:nth-child(5){white-space:nowrap}
+.t td:nth-child(2),.t td:nth-child(3),.t td:nth-child(5),.t td:nth-child(6),.t td:nth-child(7){white-space:nowrap}
 .mix{display:grid;gap:2px;margin-top:2px}.note{display:block;font-size:13px;color:var(--mute);margin-top:4px}
 </style>
 <section class="view" id="v-drugs"><div class="band"><div class="wrap">
@@ -193,16 +193,18 @@ table.t{width:100%;border-collapse:collapse;background:var(--card);border-radius
 <p style="color:var(--mute);max-width:46em">每一種胰島素的濃度、混合方式和作用時間都不一樣，<b>不可以互相替換</b>，也不要因為看起來一樣就自己換藥。下面是常用藥物的基本認識，實際使用以獸醫師指示為準。</p>
 <p style="margin:0 0 8px;font-size:14px;color:var(--mute)">所有胰島素未開封時都請冷藏、不可冷凍；開封後請直立收存並寫上開封日期。</p>
 <div class="scroll"><table class="t stack">
-<thead><tr><th>藥物</th><th>外觀</th><th>濃度</th><th>混合方式</th><th>開封後丟棄時間（仿單）</th><th>小提醒</th></tr></thead>
+<thead><tr><th>藥物</th><th>外觀</th><th>濃度</th><th>混合方式</th><th>開封後丟棄時間（仿單）</th><th>最低點（血糖最低的時間）</th><th>作用時間</th><th>小提醒</th></tr></thead>
 <tbody>
-<tr class="ours"><td>健宜寧（Caninsulin）</td><td>白色混濁</td><td>40 U/mL</td><td>來回搖動至均勻，等氣泡散掉再抽取</td><td>6週（42天）</td><td></td></tr>
-<tr class="ours"><td>蘭德仕（Lantus / glargine）</td><td>澄清透明</td><td>100 U/mL</td><td>不需搖晃</td><td>28天</td><td></td></tr>
-<tr class="ours"><td>糖德仕（Toujeo / glargine）</td><td>澄清透明</td><td>300 U/mL</td><td>不需搖晃</td><td>6週（42天）</td><td>和蘭德仕同成分，但<b>濃度是3倍</b>，兩者不可互換。</td></tr>
-<tr class="ours"><td>諾胰保（Tresiba / degludec）</td><td>澄清透明</td><td>100 U/mL</td><td>不需搖晃</td><td>8週（56天）</td><td></td></tr>
-<tr class="ours"><td>NPH（優泌林中效型 Humulin N／因速來達 Insulatard）</td><td>白色混濁</td><td>100 U/mL</td><td>手心滾動約10次＋上下翻轉約10次，不要搖晃</td><td>4週（28天）</td><td></td></tr>
-<tr><td>ProZinc（PZI）</td><td>白色混濁</td><td>40 U/mL</td><td>輕輕滾動，不要搖晃</td><td>60天（10 mL瓶）</td><td></td></tr>
-<tr><td>Levemir（detemir）</td><td>澄清透明</td><td>100 U/mL</td><td>不需搖晃</td><td>6週（42天）</td><td></td></tr>
+<tr class="ours"><td>健宜寧（Caninsulin）</td><td>白色混濁</td><td>40 U/mL</td><td>來回搖動至均勻，等氣泡散掉再抽取</td><td>6週（42天）</td><td>狗 打針後1–10小時<br>貓 2–8小時</td><td>狗 10–24小時<br>貓 8–14小時</td><td></td></tr>
+<tr class="ours"><td>蘭德仕（Lantus / glargine）</td><td>澄清透明</td><td>100 U/mL</td><td>不需搖晃</td><td>28天</td><td>狗 6–10小時<br>貓 5–6小時</td><td>狗 12–20小時<br>貓 11–12小時</td><td></td></tr>
+<tr class="ours"><td>糖德仕（Toujeo / glargine）</td><td>澄清透明</td><td>300 U/mL</td><td>不需搖晃</td><td>6週（42天）</td><td>無明顯高峰（平穩型）</td><td>貓 約14.5小時<br>狗 未有明確數據</td><td>和蘭德仕同成分，但<b>濃度是3倍</b>，兩者不可互換。</td></tr>
+<tr class="ours"><td>諾胰保（Tresiba / degludec）</td><td>澄清透明</td><td>100 U/mL</td><td>不需搖晃</td><td>8週（56天）</td><td>無明顯高峰（平穩型）</td><td>貓 約10小時<br>狗 研究顯示可接近24小時</td><td></td></tr>
+<tr class="ours"><td>NPH（優泌林中效型 Humulin N／因速來達 Insulatard）</td><td>白色混濁</td><td>100 U/mL</td><td>手心滾動約10次＋上下翻轉約10次，不要搖晃</td><td>4週（28天）</td><td>狗 0.5–8.5小時<br>貓 不建議使用</td><td>狗 4–10小時<br>貓 不到8小時</td><td></td></tr>
+<tr><td>ProZinc（PZI）</td><td>白色混濁</td><td>40 U/mL</td><td>輕輕滾動，不要搖晃</td><td>60天（10 mL瓶）</td><td>狗 8–12小時<br>貓 5–7小時</td><td>貓 8–24小時<br>狗 可能較長</td><td></td></tr>
+<tr><td>Levemir（detemir）</td><td>澄清透明</td><td>100 U/mL</td><td>不需搖晃</td><td>6週（42天）</td><td>個體差異大</td><td>個體差異大，依血糖曲線判斷</td><td></td></tr>
 </tbody></table></div>
+
+<p style="margin:8px 0 0;font-size:13px;color:var(--mute)">最低點與作用時間為一般參考範圍（參考 AAHA 2026 狗、貓糖尿病管理指引），每隻毛孩差異很大，實際請以獸醫師的血糖曲線監測為準。「平穩型」胰島素沒有明顯的高峰。</p>
 
 <h3>貓咪的新藥：口服SGLT2抑制劑</h3>
 <div class="card"><p style="margin-top:0">讓<b>腎臟把多餘的糖分從尿液排出</b>來降低血糖，每天口服一次、不用打針，很少發生低血糖，但要特別注意<b>糖尿病酮酸中毒</b>。是否適合使用需經獸醫師評估。<b>目前只適用於貓。</b><span class="note">目前不能作為狗糖尿病治療的單一用藥，是否可合併使用待更多研究。</span></p>
