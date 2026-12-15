@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>狗狗庫欣氏症｜毛路同行</title>
+<meta name="description" content="狗狗庫欣氏症（腎上腺機能亢進症）衛教：成因、症狀、診斷檢查、治療與照護。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="狗狗庫欣氏症｜毛路同行">
+<meta property="og:description" content="陪你看懂健康，伴牠一起走好每一步">
+<meta property="og:image" content="https://drjoyce.vercel.app/cushing/img/hpa-axis.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>狗狗庫欣氏症</b><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<nav aria-label="分頁"><div class="scroll">
+<a href="#learn">認識庫欣</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療與預後</a>
+</div></nav>
+
+<main>
+<!-- ============ 認識庫欣 ============ -->
+<section class="view band" id="v-learn"><div class="wrap">
+<h2>什麼是庫欣氏症？</h2>
+<div class="split">
+<div>
+<p class="lead"><b>庫欣氏症（Cushing’s syndrome）</b>，正式名稱為<b>「腎上腺機能亢進症」</b>（Hyperadrenocorticism），是一種因體內腎上腺皮質醇－<b>可體松（cortisol）</b>濃度過高而引起的內分泌疾病。</p>
+<p>腎上腺是位於雙側腎臟前側的一對內分泌器官，會分泌多種內分泌激素，調節多項生理功能。可體松是一種由腎上腺皮質分泌的天然類固醇，有調節血糖及代謝、調控血壓、應對壓力、調節免疫系統等功用。</p>
+<p>動物體內的可體松濃度，是由位於腦部的腦下垂體和腎上腺相互協調，才能維持平衡。</p>
+
+<h3>為什麼會有庫欣氏症？</h3>
+<p>引起庫欣氏症的原因，主要可分為以下三種類型：</p>
+<ol class="steps">
+<li><div><b class="t">腦下垂體依賴型<span class="pct">約 80–85%</span></b>
+<ul><li>腦下垂體分泌太多激素，刺激腎上腺過度分泌可體松。</li>
+<li>大部分和<b>腦下垂體腫瘤</b>有關，多為小於 1 公分的良性腺瘤，只有少部分可能是較大的腫瘤。</li>
+<li>小型犬較好發此型。</li></ul></div></li>
+<li><div><b class="t">腎上腺腫瘤<span class="pct">約 15–20%</span></b>
+<ul><li>腎上腺因腫瘤或不明原因，分泌過多的可體松。</li>
+<li>大部分和<b>腎上腺腫瘤</b>有關，約有一半機會為惡性腫瘤，多為單側。</li></ul></div></li>
+<li><div><b class="t">長期給予過多的類固醇（醫源性）</b>
+<ul><li>長期給予<b>類固醇</b>治療（含口服、注射、外用藥、耳藥、眼藥）。</li>
+<li><b>請勿自行突然停用</b>，需由獸醫師指示逐步減量。</li></ul></div></li>
+</ol>
+<p style="font-size:14px;color:var(--mute)">百分比為自然發生病例中的比例。</p>
+</div>
+<figure class="pic"><img src="img/hpa-axis.jpg" width="820" height="1230" alt="狗狗體內下視丘、腦下垂體、腎上腺與腎臟的位置，以及下視丘分泌 CRH、腦下垂體分泌 ACTH、刺激腎上腺分泌可體松，可體松再回頭抑制下視丘與腦下垂體的示意圖" loading="lazy"><figcaption>下視丘 → 腦下垂體 → 腎上腺：可體松的調節機制</figcaption></figure>
+</div>
+
+<h3>哪些狗狗比較容易得到？</h3>
+<div class="card">
+<p style="margin-top:0">任何品種、年紀、性別的動物都有可能發生庫欣氏症，但常見於<b>7 歲以上的中老年犬</b>。貓較少見。<sup class="ref">[3]</sup></p>
+<p style="margin-bottom:0"><span class="tag">貴賓</span><span class="tag">臘腸</span><span class="tag">米格魯</span><span class="tag">德國狼犬</span><span class="tag">拳師犬</span><span class="tag">比熊</span><span class="tag">各種梗犬</span></p>
+</div>
+<div class="next"><a href="#signs">下一頁：症狀 →</a></div>
+</div></section>
+
+<!-- ============ 症狀 ============ -->
+<section class="view band" id="v-signs"><div class="wrap">
+<h2>得到庫欣氏症會有什麼症狀？</h2>
+<p class="lead">因為可體松作用於全身各器官，罹患庫欣氏症可能影響全身。依疾病的嚴重度，可能會出現一個到多個下列症狀：</p>
+<figure class="pic" style="max-width:760px;margin:16px auto"><img src="img/symptoms.jpg" width="1100" height="733" alt="一隻貴賓犬低頭大量喝水，肚子膨大下垂，軀幹毛髮稀疏、皮膚變薄並有紅疹與鈣化斑塊" loading="lazy"><figcaption>庫欣氏症狗狗常見的外觀：喝多、肚子大、軀幹脫毛、皮膚變薄</figcaption></figure>
+<ul class="sym">
+<li><b>吃多、喝多、尿多</b>食慾變得特別好，喝水量和尿量明顯增加。</li>
+<li><b>腹部膨大、下垂</b>肚子看起來大大的、垂垂的。</li>
+<li><b>皮膚與毛髮變化</b>軀幹對稱性脫毛、皮膚變薄、黑色素沉澱、感染，甚至部分皮膚出現鈣化。</li>
+<li><b>容易喘</b>喘氣、呼吸變得淺快。</li>
+<li><b>肌肉萎縮、無力</b>活動力下降。</li>
+<li><b>相關併發症</b>泌尿道感染、泌尿道結石、蛋白尿、糖尿病、血栓、高血壓等。</li>
+</ul>
+<div class="tip">發現毛孩有上面這些變化，特別是<b>喝水、尿量突然變多</b>，可以先在家記錄每天的喝水量，回診時帶給獸醫師參考。</div>
+<div class="next"><a href="#diagnosis">下一頁：診斷檢查 →</a></div>
+</div></section>
+
+<!-- ============ 診斷檢查 ============ -->
+<section class="view band" id="v-diagnosis"><div class="wrap">
+<h2>要怎麼知道是不是庫欣氏症？</h2>
+<p class="lead">目前<b>沒有任何一項檢測可以 100% 診斷庫欣氏症</b>。若毛孩出現相關症狀，獸醫師會依據<b>病史、症狀、血液檢查、尿液檢查、腹腔超音波檢查</b>結果初步懷疑為庫欣氏症，再進行<b>內分泌檢查</b>確認。</p>
+
+<h3>通常會進行的檢查</h3>
+<div class="cards">
+<div class="card"><h3>一般血液及尿液檢查</h3><p>庫欣氏症的狗狗可能會出現血球異常及肝膽指數上升，其中最常出現的異常為<b>鹼性磷酸酶（ALKP）</b>增高。因為很常會併發其他疾病，通常需要先進行完整血液及尿液檢查，評估毛孩的身體狀況。</p></div>
+<div class="card"><h3>腹腔超音波檢查</h3><p>主要檢查雙側腎上腺的大小、型態是否正常，以及評估腹腔器官是否有其他異常。</p></div>
+<div class="card"><h3>進階影像檢查</h3><p>視情況討論進行<b>核磁共振（MRI）</b>或<b>電腦斷層（CT）</b>，可用來檢查腦下垂體及腎上腺是否有腫瘤或異常，並評估有無局部侵犯、轉移，以及是否有手術切除的可能。</p></div>
+<div class="card"><h3>內分泌檢查</h3><ul>
+<li>上述初步檢查懷疑有庫欣氏症時，獸醫師才會安排。</li>
+<li>有時需要合併兩、三種檢查一起評估，或過段時間再檢查一次。</li>
+<li>過度緊張、其他疾病、類固醇及其他藥物都可能影響結果，獸醫師會依毛孩狀況安排適合的時機與方式。</li></ul></div>
+</div>
+
+<div class="alert">💡 <b>檢查前請告知獸醫師毛孩的所有用藥！</b><br>口服、注射、外用藥、耳藥、眼藥中若含有類固醇，都可能影響檢查結果。依使用的類固醇種類，檢查前可能需要先停藥約 2–4 週，<b>請依獸醫師指示安排，不要自行停藥</b>。</div>
+
+<h3>常用的內分泌檢查<sup class="ref">[1,2]</sup></h3>
+<div class="test">
+<div class="card"><h3>尿液可體松／肌酸酐比值（UCCR）</h3><p class="meta">在家收集尿液・不需要留院</p>
+<dl><dt>做法</dt><dd>請飼主在家收集狗狗<b>早上第一泡尿液</b>。</dd>
+<dt>優點</dt><dd>敏感度高、費用最便宜、檢測方式簡單，狗狗不需要留院。</dd>
+<dt>注意</dt><dd><ul><li>容易受壓力或其他疾病影響，通常用來<b>排除</b>庫欣氏症：UCCR 正常，罹患的機會很低；高於正常值，通常還需要其他檢查確認。</li>
+<li>建議在身體穩定、沒有特殊壓力時進行（通常<b>就診後兩天再收尿</b>），並<b>連續收集兩天</b>的尿液（可先冷藏，收集完再一起送來）。</li></ul></dd></dl></div>
+<div class="card"><h3>促腎上腺皮質激素（ACTH）刺激試驗</h3><p class="meta">約 2–3 小時・需留院或在醫院等待</p>
+<dl><dt>做法</dt><dd>抽血後注射 ACTH，一小時後再抽一次血。</dd>
+<dt>優點</dt><dd>檢查時間較短，是診斷醫源性庫欣氏症的標準檢查。</dd>
+<dt>缺點</dt><dd>體型大的毛孩費用較貴；不建議用於貓的診斷。</dd></dl></div>
+<div class="card"><h3>低劑量地塞米松（類固醇）抑制試驗（LDDST）</h3><p class="meta">約 9 小時・需留院</p>
+<dl><dt>做法</dt><dd>抽血後注射低劑量地塞米松，注射後 4 小時及 8 小時各再抽一次血。</dd>
+<dt>優點</dt><dd>目前指引中多數獸醫師偏好的診斷檢查，可能可以區別腦下垂體型庫欣氏症。</dd>
+<dt>缺點</dt><dd>留院檢查的時間較長。</dd></dl></div>
+</div>
+<p style="font-size:14px;color:var(--mute)">各項檢查的費用依醫院與毛孩體型不同，請直接詢問主治獸醫師。</p>
+<div class="next"><a href="#treat">下一頁：治療與預後 →</a></div>
+</div></section>
+
+<!-- ============ 治療與預後 ============ -->
+<section class="view band" id="v-treat"><div class="wrap">
+<h2>檢查出庫欣氏症，接下來該怎麼辦？</h2>
+<p class="lead">治療方式主要分為以下幾種，獸醫師會依據腫瘤類型、毛孩狀況及飼主意願一起討論：<sup class="ref">[1]</sup></p>
+<ol class="steps">
+<li><div><b class="t">外科治療</b>若診斷為腎上腺腫瘤，<b>手術切除腎上腺是首選的治療方式</b>，有機會移除腫瘤。</div></li>
+<li><div><b class="t">放射線治療</b>若診斷為腦下垂體腫瘤，可能可以評估安排放射線治療。</div></li>
+<li><div><b class="t">內科治療</b><ul>
+<li>目前常用的內科藥物，目的是<b>減少可體松的濃度</b>，而不是治療腫瘤！</li>
+<li>腦下垂體型及腎上腺型的庫欣氏症，都可以服用口服藥物抑制可體松的分泌，改善相關症狀及併發症。</li>
+<li>選擇藥物治療的話，通常<b>需要終生服藥</b>，並依照獸醫師指示定期回診檢查。</li>
+<li>孕婦或備孕者請避免接觸藥物膠囊內容物，並請依獸醫師指示用藥。</li></ul></div></li>
+</ol>
+
+<div class="alert">⚠️ <b>服藥期間請注意可體松過低（愛迪生氏症）的症狀！</b><br>可能出現<b>精神食慾下降、嘔吐腹瀉、精神萎靡、虛弱癱軟</b>等症狀。因為嚴重時可能危及生命，若發現任何不適或異常，請<b>先暫停餵藥，並立即告知獸醫師或回診</b>。治療期間<b>不可自行調整藥物劑量</b>。<sup class="ref">[4]</sup></div>
+
+<h3>庫欣氏症醫得好嗎？</h3>
+<div class="card">
+<p style="margin-top:0">庫欣氏症的預後，取決於毛孩發病時的年齡、身體狀況、是不是已經出現併發症，以及飼主的治療意願與配合度。</p>
+<p style="margin-bottom:0">內科藥物治療是<b>控制</b>可體松、改善症狀與併發症，而不是根治腫瘤。如果能夠早期發現、積極配合服藥及回診追蹤，罹患庫欣氏症的毛孩們還是可以擁有很好的生活品質喔！</p>
+</div>
+</div></section>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="refs">參考文獻
+<ol>
+<li>Bugbee A, et al. 2023 AAHA selected endocrinopathies of dogs and cats guidelines. J Am Anim Hosp Assoc. 2023;59(3):113-135.</li>
+<li>Behrend EN, et al. Diagnosis of spontaneous canine hyperadrenocorticism: 2012 ACVIM consensus statement (small animal). J Vet Intern Med. 2013;27(6):1292-1304.</li>
+<li>Schofield I, et al. Frequency and risk factors for naturally occurring Cushing’s syndrome in dogs attending UK primary-care practices. J Small Anim Pract. 2022;63(4):265-274.</li>
+<li>Dechra. Dog owner information about trilostane capsules (FDA-approved labeling).</li>
+</ol></div>
+</div></div>
+</main>
+
+<footer>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+
+<script>
+{
+const views=['learn','signs','diagnosis','treat'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
+  for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
+  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+}
+</script>
+</body>
+</html>
