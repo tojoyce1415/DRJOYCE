@@ -72,8 +72,10 @@ sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
 .refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
 .refs ol{margin:4px 0 0;padding-left:1.6em}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
-.intro{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
-@media(max-width:760px){.split,.intro{grid-template-columns:minmax(0,1fr)}.intro .pic{max-width:420px;margin:0 auto}}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
 </style>
 </head>
 <body>
@@ -87,16 +89,15 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <!-- ============ 認識庫欣 ============ -->
 <section class="view band" id="v-learn"><div class="wrap">
 <h2>什麼是庫欣氏症？</h2>
-<div class="split intro">
-<div>
+<div class="intro">
+<div class="i-text">
 <p class="lead"><b>庫欣氏症（Cushing’s syndrome）</b>，正式名稱為<b>「腎上腺機能亢進症」</b>（Hyperadrenocorticism），是一種因體內腎上腺皮質醇－<b>可體松（cortisol）</b>濃度過高而引起的內分泌疾病。</p>
 <p class="p2"><b class="big">腎上腺</b>是位於雙側腎臟前側的一對內分泌器官，會分泌多種內分泌激素，調節多項生理功能。可體松是一種由腎上腺皮質分泌的天然類固醇，有調節血糖及代謝、調控血壓、應對壓力、調節免疫系統等功用。</p>
 <p>動物體內的可體松濃度，是由位於腦部的腦下垂體和腎上腺相互協調，才能維持平衡。</p>
 </div>
-<figure class="pic"><img src="img/hpa-axis.jpg" width="820" height="1230" alt="狗狗體內下視丘、腦下垂體、腎上腺與腎臟的位置，以及下視丘分泌 CRH、腦下垂體分泌 ACTH、刺激腎上腺分泌可體松，可體松再回頭抑制下視丘與腦下垂體的示意圖" loading="lazy"><figcaption>下視丘 → 腦下垂體 → 腎上腺：可體松的調節機制</figcaption></figure>
-</div>
+<figure class="pic i-fig"><img src="img/hpa-axis.jpg" width="820" height="1230" alt="狗狗體內下視丘、腦下垂體、腎上腺與腎臟的位置，以及下視丘分泌 CRH、腦下垂體分泌 ACTH、刺激腎上腺分泌可體松，可體松再回頭抑制下視丘與腦下垂體的示意圖" loading="lazy"><figcaption>下視丘 → 腦下垂體 → 腎上腺：可體松的調節機制</figcaption></figure>
 
-<div>
+<div class="i-cause">
 <h3>為什麼會有庫欣氏症？</h3>
 <p>引起庫欣氏症的原因，主要可分為以下三種類型：</p>
 <ol class="steps">
@@ -112,6 +113,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <li><b>請勿自行突然停用</b>，需由獸醫師指示逐步減量。</li></ul></div></li>
 </ol>
 <p style="font-size:14px;color:var(--mute)">百分比為自然發生病例中的比例。</p>
+</div>
 </div>
 
 <h3>哪些狗狗比較容易得到？</h3>
