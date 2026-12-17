@@ -149,6 +149,7 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 .se-col ul{margin:0;padding-left:1.2em}.se-col p{font-size:14px;margin:8px 0 0}
 .se-col.mild{background:var(--g2)}.se-col.mild h4{color:var(--g)}
 .se-col.severe{background:var(--warn);border:2px solid var(--warnline)}.se-col.severe h4{color:var(--red)}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
 </style>
 </head>
 <body>
@@ -209,7 +210,7 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <table>
 <thead><tr><th scope="col">症狀或檢查發現</th><th scope="col">出現比例</th></tr></thead>
 <tbody>
-<tr class="grp"><th colspan="2" scope="rowgroup">🏠 飼主在家觀察到的症狀</th></tr>
+<tr class="grp"><th colspan="2" scope="rowgroup"><img class="emo-ic" src="/assets/icons/house.svg" width="64" height="64" alt="">飼主在家觀察到的症狀</th></tr>
 <tr><td>體重減輕</td><td><span class="bar" style="--lo:85;--hi:95"></span>85–95%</td></tr>
 <tr><td>食慾增加、吃很多</td><td><span class="bar" style="--lo:60;--hi:75"></span>60–75%</td></tr>
 <tr><td>喝多、尿多</td><td><span class="bar" style="--lo:45;--hi:60"></span>45–60%</td></tr>
@@ -221,7 +222,7 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <tr><td>食慾下降</td><td><span class="bar" style="--lo:5;--hi:10"></span>5–10%</td></tr>
 <tr><td>活動力下降</td><td><span class="bar" style="--lo:5;--hi:10"></span>5–10%</td></tr>
 <tr><td>虛弱無力</td><td><span class="bar" style="--lo:5;--hi:10"></span>5–10%</td></tr>
-<tr class="grp"><th colspan="2" scope="rowgroup">🩺 獸醫師身體檢查發現</th></tr>
+<tr class="grp"><th colspan="2" scope="rowgroup"><img class="emo-ic" src="/assets/icons/stetho.svg" width="64" height="64" alt="">獸醫師身體檢查發現</th></tr>
 <tr><td>甲狀腺腫大（脖子摸得到）</td><td><span class="bar" style="--lo:80;--hi:95"></span>80–95%</td></tr>
 <tr><td>偏瘦（體態評分低）</td><td><span class="bar" style="--lo:60;--hi:70"></span>60–70%</td></tr>
 <tr><td>過動、靜不下來</td><td><span class="bar" style="--lo:50;--hi:65"></span>50–65%</td></tr>
@@ -237,7 +238,7 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <p class="src">比例為甲狀腺亢進貓咪中出現該症狀的百分比；綠色長條代表比例範圍。資料來源：Clinical Endocrinology of Companion Animals, Table 29.1。<sup class="ref">[8]</sup></p>
 </div>
 
-<div class="alert">⚠️ <b>出現這些狀況請盡快就醫！</b><br>如果貓咪<b>呼吸困難、張口呼吸、突然後腳無力或癱瘓、突然看不見、不吃不喝或持續嘔吐</b>，可能是心臟、血壓或其他嚴重併發症，<b>需要緊急處理</b>！</div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>出現這些狀況請盡快就醫！</b><br>如果貓咪<b>呼吸困難、張口呼吸、突然後腳無力或癱瘓、突然看不見、不吃不喝或持續嘔吐</b>，可能是心臟、血壓或其他嚴重併發症，<b>需要緊急處理</b>！</div>
 <div class="next"><a href="#diagnosis">下一頁：診斷檢查 →</a></div>
 </div></section>
 
@@ -246,10 +247,10 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <h2>要怎麼知道是不是甲狀腺亢進？</h2>
 <p class="lead">獸醫師會依據症狀、觸診脖子及血液中的<b>總甲狀腺素（TT4）</b>來診斷。因為甲狀腺亢進會影響全身，所以通常會一起安排：</p>
 <div class="cards">
-<div class="card"><h3>🩸 血液檢查、尿液檢查</h3><p><b>總甲狀腺素（TT4）</b>是最重要的指標。肝指數常會偏高（八成以上的甲亢貓咪會出現），治療後通常會恢復。另外甲亢貓咪的<b>腎指數常假性偏低</b>，治療後腎臟問題可能會浮現，需要在治療後再次檢驗。</p></div>
-<div class="card"><h3>❤️ 血壓與心臟檢查</h3><p>量血壓、聽診，必要時做心臟超音波與眼底檢查。</p></div>
-<div class="card"><h3>📷 影像檢查</h3><p>X 光、腹腔超音波等，排除其他同時存在的疾病。</p></div>
-<div class="card"><h3>🔬 進階甲狀腺檢查</h3><p>若貓咪有症狀但 TT4 正常，或同時有其他疾病把 TT4 壓低，可能會在治療其他疾病後複檢，或加驗<b>游離甲狀腺素（fT4）</b>或<b>促甲狀腺素（TSH）</b>。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/drop.svg" width="64" height="64" alt="">血液檢查、尿液檢查</h3><p><b>總甲狀腺素（TT4）</b>是最重要的指標。肝指數常會偏高（八成以上的甲亢貓咪會出現），治療後通常會恢復。另外甲亢貓咪的<b>腎指數常假性偏低</b>，治療後腎臟問題可能會浮現，需要在治療後再次檢驗。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/heart.svg" width="64" height="64" alt="">血壓與心臟檢查</h3><p>量血壓、聽診，必要時做心臟超音波與眼底檢查。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/xray.svg" width="64" height="64" alt="">影像檢查</h3><p>X 光、腹腔超音波等，排除其他同時存在的疾病。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/microscope.svg" width="64" height="64" alt="">進階甲狀腺檢查</h3><p>若貓咪有症狀但 TT4 正常，或同時有其他疾病把 TT4 壓低，可能會在治療其他疾病後複檢，或加驗<b>游離甲狀腺素（fT4）</b>或<b>促甲狀腺素（TSH）</b>。</p></div>
 </div>
 <div class="next"><a href="#treat">下一頁：治療方式 →</a></div>
 </div></section>
@@ -309,7 +310,7 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <h3>三種治療方式詳細比較<sup class="ref">[8]</sup></h3>
 <p style="font-size:14px;color:var(--mute);margin-top:0">手機上可以左右滑動表格。</p>
 <div class="cmp-wrap"><table class="cmp">
-<thead><tr><th scope="col">比較項目</th><th scope="col">💊 抗甲狀腺藥物</th><th scope="col">🔪 外科手術</th><th scope="col">☢️ 放射性碘</th></tr></thead>
+<thead><tr><th scope="col">比較項目</th><th scope="col"><img class="emo-ic" src="/assets/icons/pill.svg" width="64" height="64" alt="">抗甲狀腺藥物</th><th scope="col"><img class="emo-ic" src="/assets/icons/scalpel.svg" width="64" height="64" alt="">外科手術</th><th scope="col"><img class="emo-ic" src="/assets/icons/radiation.svg" width="64" height="64" alt="">放射性碘</th></tr></thead>
 <tbody>
 <tr><th scope="row">可以在哪裡做</th><td class="good">一般醫院都能開藥</td><td>需有經驗的外科醫師</td><td>需有輻射執照的專門機構</td></tr>
 <tr><th scope="row">執行難易度</th><td>中等</td><td class="bad">最困難</td><td class="good">簡單</td></tr>
@@ -331,7 +332,7 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 </tbody></table></div>
 <p class="src2">限碘處方飲食未列入此表。<span class="lg good">綠色</span>代表相對有利、<span class="lg bad">橘色</span>代表需要特別留意。資料來源：Clinical Endocrinology of Companion Animals, Table 29.4。<sup class="ref">[8]</sup></p>
 
-<div class="alert">💡 <b>治療甲狀腺亢進，也要一起照顧腎臟</b><br>甲狀腺亢進會讓腎臟血流增加，<b>把病情控制好之後，原本被掩蓋的腎臟問題可能浮現</b>。即使治療前腎臟指數正常，治療後也可能出現變化。所以獸醫師會在治療前後追蹤腎臟指數（通常在開始吃藥或處方飲食<b>約 1 個月後</b>複檢腎指數與 TT4），必要時調整治療方式，這是正常的流程喔！<b>確認腎臟穩定後</b>，才會考慮手術或放射性碘這類無法回復的治療。<sup class="ref">[1,3]</sup></div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>治療甲狀腺亢進，也要一起照顧腎臟</b><br>甲狀腺亢進會讓腎臟血流增加，<b>把病情控制好之後，原本被掩蓋的腎臟問題可能浮現</b>。即使治療前腎臟指數正常，治療後也可能出現變化。所以獸醫師會在治療前後追蹤腎臟指數（通常在開始吃藥或處方飲食<b>約 1 個月後</b>複檢腎指數與 TT4），必要時調整治療方式，這是正常的流程喔！<b>確認腎臟穩定後</b>，才會考慮手術或放射性碘這類無法回復的治療。<sup class="ref">[1,3]</sup></div>
 <div class="next"><a href="#drugs">下一頁：內科藥物 →</a></div>
 </div></section>
 
@@ -342,12 +343,12 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <p>藥物<b>無法治癒</b>甲狀腺亢進，但只要每天規律給藥，就能把病情控制得很好。</p>
 
 <div class="cards">
-<div class="card"><h3>💊 劑型與給藥方式</h3><ul>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/pill.svg" width="64" height="64" alt="">劑型與給藥方式</h3><ul>
 <li>有<b>錠劑、液劑</b>，也可以調製成<b>經皮凝膠</b>。</li>
 <li>給藥時間、頻次、是否隨餐，<b>請依獸醫師指示用藥</b>。</li>
 <li>錠劑可以藏在食物裡，掩蓋藥物的苦味；<b>糖衣錠請勿切開或壓碎</b>。</li>
 <li>液劑請用隨附的針筒量取。</li></ul></div>
-<div class="card"><h3>🐱 經皮凝膠怎麼用？</h3><ul>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/cat.svg" width="64" height="64" alt="">經皮凝膠怎麼用？</h3><ul>
 <li>戴上手套，塗在<b>耳廓內側</b>（無毛處）。</li>
 <li>每次<b>左右耳交替</b>塗抹。</li>
 <li>塗下一次之前，先把殘留結痂的藥物清乾淨。</li>
@@ -355,7 +356,7 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <li>經皮給藥比較少引起腸胃不適，但吸收效果因貓而異，一樣需要抽血追蹤。<sup class="ref">[3]</sup></li></ul></div>
 </div>
 
-<div class="alert">🧤 <b>給藥的人要注意</b><br>抗甲狀腺藥物有<b>致畸胎</b>的風險。<b>懷孕、哺乳、備孕中</b>，或本身<b>甲狀腺功能偏低</b>的人，請避免接觸藥物。給藥、塗抹凝膠，以及清理用藥貓咪的<b>貓砂、嘔吐物</b>時，請戴拋棄式手套，結束後用肥皂洗手。<sup class="ref">[6,7]</sup></div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/glove.svg" width="64" height="64" alt=""><b>給藥的人要注意</b><br>抗甲狀腺藥物有<b>致畸胎</b>的風險。<b>懷孕、哺乳、備孕中</b>，或本身<b>甲狀腺功能偏低</b>的人，請避免接觸藥物。給藥、塗抹凝膠，以及清理用藥貓咪的<b>貓砂、嘔吐物</b>時，請戴拋棄式手套，結束後用肥皂洗手。<sup class="ref">[6,7]</sup></div>
 
 <h3>多久會看到效果？</h3>
 <ul class="sym">
