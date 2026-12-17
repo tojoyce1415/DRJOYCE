@@ -6,7 +6,9 @@
 
 - `index.html`：首頁（衛教主題目錄）
 - `diabetes/`：糖尿病照護小幫手
-- `tools/diabetes-care-sheet/`：糖尿病居家照顧指示單產生器（醫師用，首頁不列出）
+- `tools/`：門診指示單總頁面（醫師用，首頁只有右下角的狗腳印圖案連過來）
+  - `tools/diabetes-care-sheet/`：糖尿病居家照顧指示單產生器
+  - `tools/endocrine-care-sheet/`：內分泌門診指示單（可切換三間分院）
 - `assets/`：LOGO、網站圖示、QR code
 
 ## 新增一個主題

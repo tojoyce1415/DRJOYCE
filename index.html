@@ -36,6 +36,9 @@
   .card p{margin:0;color:var(--muted);font-size:14px}
   .empty{display:none;color:var(--muted);text-align:center;padding:24px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
+  a.paw{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;transition:transform .2s;opacity:.88}
+  a.paw:hover,a.paw:focus-visible{transform:rotate(-12deg) scale(1.1);opacity:1}
+  a.paw svg{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -77,6 +80,9 @@
 
 <footer>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
+<a class="paw" href="/tools/" aria-label="門診指示單">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#E07A8F"><path d="M32 29c-8 0-16 9-16 16 0 6 4.5 9 9 9 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4.5 0 9-3 9-9 0-7-8-16-16-16z"/><ellipse cx="14" cy="26" rx="5.5" ry="7.5" transform="rotate(-18 14 26)"/><ellipse cx="25" cy="14.5" rx="5.5" ry="8"/><ellipse cx="39" cy="14.5" rx="5.5" ry="8"/><ellipse cx="50" cy="26" rx="5.5" ry="7.5" transform="rotate(18 50 26)"/></g></svg>
+</a>
 <script>
   const q=document.getElementById('q'),cards=[...document.querySelectorAll('#list .card')],empty=document.getElementById('empty');
   q.addEventListener('input',()=>{
