@@ -292,7 +292,7 @@ function preview(B){let h='',open1=false,open2=false;
     if(b.t==='b2'){if(!open1){h+='<ul><li style="list-style:none">';open1=true}if(!open2){h+='<ul>';open2=true}h+=`<li>${runHtml(b.r)}</li>`;continue}
     if(b.t==='b1'){close2();if(open1)h+='</li>';else{h+='<ul>';open1=true}h+=`<li>${runHtml(b.r)}`;continue}
     close1();
-    if(b.t==='title')h+=`<img class="lg" alt="" src="data:image/jpeg;base64,${H().lg}" style="height:${H().sz[0]}px"><div class="ti" style="margin:6px ${Math.max(70,Math.round(H().sz[0]*H().w/H().h)+18)}px 10px">${esc(b.name)}居家照顧注意事項 <small>(${esc(b.date)})</small></div>`;
+    if(b.t==='title')h+=`<img class="lg" alt="" src="data:image/jpeg;base64,${H().lg}" style="height:${H().sz[0]}px"><div class="ti" style="margin:6px ${Math.max(70,Math.round(H().sz[0]*H().w/H().h)+18)}px 10px">${esc(b.name)}糖尿病居家照顧指示單 <small>(${esc(b.date)})</small></div>`;
     else if(b.t==='h')h+=`<div class="hd">🐾 ${esc(b.text)}</div>`;
     else if(b.t==='w')h+=`<div class="wn">${runHtml(b.r)}</div>`;
     else if(b.t==='qr')h+=`<div class="qrbox"><img alt="衛教網站 QR code" src="data:image/png;base64,${QR_B64}"><div><b>掃描 QR code，觀看「糖尿病照護小幫手」衛教網站</b><br>胰島素注射教學、常用胰島素、居家監測與採血影片</div></div>`;
@@ -302,7 +302,7 @@ function preview(B){let h='',open1=false,open2=false;
   close1();return h}
 
 function plain(B){const out=[];for(const b of B){const t=b.r?b.r.map(x=>x[0]).join(''):'';
-  if(b.t==='title')out.push(`${b.name}居家照顧注意事項 (${b.date})`,'');else if(b.t==='h')out.push('',`【${b.text}】`);
+  if(b.t==='title')out.push(`${b.name}糖尿病居家照顧指示單 (${b.date})`,'');else if(b.t==='h')out.push('',`【${b.text}】`);
   else if(b.t==='b1')out.push('● '+t);else if(b.t==='b2')out.push('    ▪ '+t);else if(b.t==='w')out.push(t);
   else if(b.t==='qr')out.push('','衛教網站：https://drjoyce.vercel.app/diabetes/');
   else if(b.t==='memo')out.push('',...b.lines);
@@ -321,7 +321,7 @@ function xr(t,s,{sz=26,hl=false,bold=false,color=''}={}){let p=FONT;if(color)p+=
 function xp(inner,ppr='',ind=''){return `<w:p><w:pPr>${ppr}<w:spacing w:after="40" w:line="288" w:lineRule="auto"/>${ind}</w:pPr>${inner}</w:p>`}
 function docXml(B){let body='';
   for(const b of B){
-    if(b.t==='title')body+=`<w:p><w:pPr><w:spacing w:after="120"/><w:jc w:val="center"/></w:pPr>${xr(b.name+'居家照顧注意事項 ','b',{sz:32,color:X(T.dk)})}${xr('('+b.date+')','b',{sz:22})}</w:p>`;
+    if(b.t==='title')body+=`<w:p><w:pPr><w:spacing w:after="120"/><w:jc w:val="center"/></w:pPr>${xr(b.name+'糖尿病居家照顧指示單 ','b',{sz:32,color:X(T.dk)})}${xr('('+b.date+')','b',{sz:22})}</w:p>`;
     else if(b.t==='h')body+=`<w:p><w:pPr><w:keepNext/><w:pBdr><w:left w:val="single" w:sz="36" w:space="6" w:color="${X(T.pm)}"/></w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="${X(T.pl)}"/><w:spacing w:before="200" w:after="100" w:line="300" w:lineRule="auto"/><w:ind w:left="200"/></w:pPr>${xr('🐾 '+b.text,'b',{sz:28,color:X(T.dk)})}</w:p>`;
     else if(b.t==='b1')body+=xp(b.r.map(([t,s])=>xr(t,s)).join(''),'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>');
     else if(b.t==='b2')body+=xp(b.r.map(([t,s])=>xr(t,s)).join(''),'<w:numPr><w:ilvl w:val="1"/><w:numId w:val="1"/></w:numPr>');
@@ -382,7 +382,7 @@ async function renderPages(B){
   newPage();
   const W=PW-PM*2,SZ=26,LH=44;
   for(const b of B){
-    if(b.t==='title'){ctx.textBaseline='alphabetic';const t1=b.name+'居家照顧注意事項 ',t2='('+b.date+')';ctx.font=`700 36px ${PF}`;const w1=ctx.measureText(t1).width;ctx.font=`700 24px ${PF}`;const w2=ctx.measureText(t2).width;
+    if(b.t==='title'){ctx.textBaseline='alphabetic';const t1=b.name+'糖尿病居家照顧指示單 ',t2='('+b.date+')';ctx.font=`700 36px ${PF}`;const w1=ctx.measureText(t1).width;ctx.font=`700 24px ${PF}`;const w2=ctx.measureText(t2).width;
       const x0=(PW-w1-w2)/2;ctx.font=`700 36px ${PF}`;ctx.fillStyle=T.dk;ctx.fillText(t1,x0,y+30);ctx.font=`700 24px ${PF}`;ctx.fillStyle='#555';ctx.fillText(t2,x0+w1,y+30);y+=70;continue}
     if(b.t==='h'){ensure(LH*3);y+=14;ctx.fillStyle=T.pl;ctx.fillRect(PM,y,W,LH+10);ctx.fillStyle=T.pm;ctx.fillRect(PM,y,10,LH+10);
       ctx.font=`700 29px ${PF}`;ctx.fillStyle=T.dk;ctx.fillText('🐾 '+b.text,PM+26,y+LH-6);y+=LH+22;continue}
@@ -440,10 +440,10 @@ let rsT=0;$('rs').addEventListener('click',()=>{const b=$('rs');
 let dlApi={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 if(window.claude&&claude.use)claude.use('downloads').then(d=>{if(d)dlApi=d}).catch(()=>{});
 $('dlp').addEventListener('click',async()=>{if(!dlApi)return;const B=model();const n=(B[0].name||'').replace(/[\\/:*?"<>|]/g,'').trim();
-  const fn=`${n?n+'_':''}DM居家照顧注意事項_${B[0].date.replace(/\//g,'')}.pdf`;msg('PDF 產生中…');
+  const fn=`${n?n+'_':''}糖尿病居家照顧指示單_${B[0].date.replace(/\//g,'')}.pdf`;msg('PDF 產生中…');
   try{const blob=await buildPdf(B);await dlApi.save({filename:fn,data:blob});msg('已下載 '+fn)}catch(e){msg(e&&e.code==='declined'?'已取消下載':'下載失敗：'+(e&&e.message||e))}});
 $('dl').addEventListener('click',async()=>{if(!dlApi)return;const B=model();const n=(B[0].name||'').replace(/[\\/:*?"<>|]/g,'').trim();
-  const fn=`${n?n+'_':''}DM居家照顧注意事項_${B[0].date.replace(/\//g,'')}.docx`;
+  const fn=`${n?n+'_':''}糖尿病居家照顧指示單_${B[0].date.replace(/\//g,'')}.docx`;
   try{const blob=await buildDocx(B);await dlApi.save({filename:fn,data:blob});msg('已下載 '+fn)}catch(e){msg(e&&e.code==='declined'?'已取消下載':'下載失敗：'+(e&&e.message||e))}});
 
 $('date').value=todayStr();load();drawHosp();applyTheme();update();
