@@ -188,13 +188,13 @@ const OPEN={"caninsulin": 42, "lantus": 28, "toujeo": 42, "tresiba": 56, "nph": 
 const SG={velag:'Senvelgo（velagliflozin）',bexag:'Bexacat（bexagliflozin）'};
 const DEF_HOURS='本院門診時間為 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)，若有狀況可於門診時間來電或回診。若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';
 const DEF_HOSP=[['格林威治動物醫院','04-23202279','台中市南屯區文心路一段486號'],['全國動物醫院(台中總院)','04-23710496','台中市西區五權八街100號'],['慈愛動物醫院(台中總院)','04-24066688','台中市大里區國光路二段539號']];
-let hosp=DEF_HOSP.map(r=>r.slice());const DEF_BR='若有緊急狀況，請至總院吉米哈利動物醫院回診，門診時間 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)\n若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';const JM=['吉米哈利動物醫院','04-23206910','台中市南屯區大聖街250號'];let hoursBy=[DEF_HOURS,DEF_BR,DEF_BR];let HI=0;
-function load(){try{const s=JSON.parse(localStorage.getItem('dmClinic6')||'null');
+let hosp=DEF_HOSP.map(r=>r.slice());const DEF_BR='若有緊急狀況，請至總院吉米哈利動物醫院回診\n門診時間 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)\n若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';const JM=['吉米哈利動物醫院','04-23206910','台中市南屯區大聖街250號'];let hoursBy=[DEF_HOURS,DEF_BR,DEF_BR];let HI=0;
+function load(){try{const s=JSON.parse(localStorage.getItem('dmClinic7')||'null');
   if(s){if(Array.isArray(s.hrs))hoursBy=[0,1,2].map(i=>typeof s.hrs[i]==='string'?s.hrs[i]:hoursBy[i]);if(Array.isArray(s.hosp))hosp=s.hosp}
   else{const o=JSON.parse(localStorage.getItem('dmClinic2')||'null');if(o){hoursBy[0]=o.hours||DEF_HOURS;if(Array.isArray(o.hosp))hosp=o.hosp}}}catch(e){}
   try{const v=+localStorage.getItem('dmHosp');if(v>=0&&v<3)HI=v}catch(e){}
   document.querySelector('input[name=hosp][value="'+HI+'"]').checked=true;$('hours').value=hoursBy[HI]}
-function save(){hoursBy[HI]=$('hours').value;try{localStorage.setItem('dmClinic6',JSON.stringify({hrs:hoursBy,hosp}))}catch(e){}}
+function save(){hoursBy[HI]=$('hours').value;try{localStorage.setItem('dmClinic7',JSON.stringify({hrs:hoursBy,hosp}))}catch(e){}}
 function drawHosp(){$('hospList').innerHTML=hosp.map((r,i)=>`<div class="hosp"><input aria-label="醫院名稱" data-i="${i}" data-k="0" value="${esc(r[0])}"><input aria-label="電話" data-i="${i}" data-k="1" value="${esc(r[1])}"><input aria-label="地址" data-i="${i}" data-k="2" value="${esc(r[2])}"><button type="button" class="x" data-del="${i}" aria-label="刪除">×</button></div>`).join('')}
 $('hospList').addEventListener('input',e=>{const t=e.target;if(t.dataset.i!==undefined){hosp[+t.dataset.i][+t.dataset.k]=t.value;save();update()}});
 $('hospList').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){hosp.splice(+d,1);drawHosp();save();update()}});
@@ -279,7 +279,7 @@ function model(){
     B.push({t:'b1',r:[['口服SGLT2抑制劑會讓腎臟把多餘的糖分從尿液排出，用藥期間',''],['尿糖會一直呈現陽性','b'],['，是藥物正常的作用；也可能出現軟便或腹瀉。','']]});
     B.push({t:'b1',r:[['最需要注意的副作用是',''],['糖尿病酮酸中毒','bu'],['，可能在',''],['血糖正常時發生','b'],['，風險在剛開始用藥的前2週最高，請務必依照時間回診追蹤。','']]});
   }
-  {const rw=hosp.filter(r=>r.some(c=>c.trim())).map(r=>r.slice()),R=[];if(HI===0){const hr=$('hours').value.trim();if(hr)R.push({g:hr})}else{const ls=$('hours').value.split('\n').map(x=>x.trim()).filter(Boolean);if(ls[0])R.push({g:ls[0]});R.push(JM.slice());if(ls.length>1)R.push({g:ls.slice(1).join('')})}R.push(...rw);if(R.length)B.push({t:'table',rows:R})}
+  {const rw=hosp.filter(r=>r.some(c=>c.trim())).map(r=>r.slice()),R=[];if(HI===0){const hr=$('hours').value.trim();if(hr)R.push({g:hr})}else{const ls=$('hours').value.split('\n').map(x=>x.trim()).filter(Boolean);if(ls[0])R.push({g:ls[0]});R.push(JM.slice());if(ls[1])R.push({w:ls[1]});if(ls.length>2)R.push({g:ls.slice(2).join('')})}R.push(...rw);if(R.length)B.push({t:'table',rows:R})}
   B.push({t:'qr'});
   return B;
 }
@@ -297,7 +297,7 @@ function preview(B){let h='',open1=false,open2=false;
     else if(b.t==='w')h+=`<div class="wn">${runHtml(b.r)}</div>`;
     else if(b.t==='qr')h+=`<div class="qrbox"><img alt="衛教網站 QR code" src="data:image/png;base64,${QR_B64}"><div><b>掃描 QR code，觀看「糖尿病照護小幫手」衛教網站</b><br>胰島素注射教學、常用胰島素、居家監測與採血影片</div></div>`;
     else if(b.t==='memo')h+=`<div class="memo">${b.lines.map(esc).join('<br>')}</div>`;
-    else if(b.t==='table')h+=`<table>${b.rows.map(r=>r.g!==undefined?`<tr><td class="hh" colspan="3">${esc(r.g)}</td></tr>`:`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
+    else if(b.t==='table')h+=`<table>${b.rows.map(r=>r.w!==undefined?`<tr><td colspan="3">${esc(r.w)}</td></tr>`:r.g!==undefined?`<tr><td class="hh" colspan="3">${esc(r.g)}</td></tr>`:`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
   }
   close1();return h}
 
@@ -306,7 +306,7 @@ function plain(B){const out=[];for(const b of B){const t=b.r?b.r.map(x=>x[0]).jo
   else if(b.t==='b1')out.push('● '+t);else if(b.t==='b2')out.push('    ▪ '+t);else if(b.t==='w')out.push(t);
   else if(b.t==='qr')out.push('','衛教網站：https://drjoyce.vercel.app/diabetes/');
   else if(b.t==='memo')out.push('',...b.lines);
-  else if(b.t==='table'){out.push('');for(const r of b.rows)out.push(r.g!==undefined?r.g:`${r[0]}　${r[1]}　${r[2]}`)}}
+  else if(b.t==='table'){out.push('');for(const r of b.rows)out.push(r.g!==undefined?r.g:r.w!==undefined?r.w:`${r[0]}　${r[1]}　${r[2]}`)}}
   return out.join('\n')}
 
 // ---------- docx ----------
@@ -334,7 +334,7 @@ function docXml(B){let body='';
       const c=(t,w,span,fill)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span?`<w:gridSpan w:val="${span}"/>`:''}${fill?`<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>`:''}</w:tcPr><w:p><w:pPr><w:spacing w:after="60" w:line="276" w:lineRule="auto"/></w:pPr>${xr(t,'b',{sz:20})}</w:p></w:tc>`;
       body+=xp('');
       body+=`<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`;
-      for(const r of b.rows)body+=r.g!==undefined?`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c(r.g,9638,3,X(T.pl))}</w:tr>`:`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c(r[0],W[0])}${c(r[1],W[1])}${c(r[2],W[2])}</w:tr>`;
+      for(const r of b.rows)body+=r.w!==undefined?`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c(r.w,9638,3)}</w:tr>`:r.g!==undefined?`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c(r.g,9638,3,X(T.pl))}</w:tr>`:`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c(r[0],W[0])}${c(r[1],W[1])}${c(r[2],W[2])}</w:tr>`;
       body+='</w:tbl>';
     }}
   body+='<w:p/>';
@@ -394,9 +394,9 @@ async function renderPages(B){
     if(b.t==='memo'){const lines=[];for(const t of b.lines)lines.push(...layout([[t,'b']],SZ,W-56));const h=lines.length*LH+28;ensure(h+16);y+=6;
       ctx.fillStyle='#FDE8EC';ctx.strokeStyle='#E07A8F';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(PM,y,W,h,20);ctx.fill();ctx.stroke();
       let yy=y+14;for(const l of lines){drawLine(l,PM+28,yy+LH-14,SZ,'#000');yy+=LH}y+=h+14;continue}
-    if(b.t==='table'){y+=16;const cw=[W*0.34,W*0.19,W*0.47],TS=21,TL=34;const rows=b.rows.map(r=>r.g!==undefined?[r.g]:r);
+    if(b.t==='table'){y+=16;const cw=[W*0.34,W*0.19,W*0.47],TS=21,TL=34;const rows=b.rows.map(r=>r.g!==undefined?Object.assign([r.g],{grey:1}):r.w!==undefined?[r.w]:r);
       for(let ri=0;ri<rows.length;ri++){const r=rows[ri];const cols=r.length===1?[W]:cw;const ls=r.map((c,i)=>layout([[c,'b']],TS,cols[i]-20));const h=Math.max(...ls.map(l=>l.length))*TL+14;ensure(h);
-        let x=PM;for(let i=0;i<cols.length;i++){ctx.fillStyle=r.length===1?T.pl:'rgba(255,255,255,.85)';ctx.fillRect(x,y,cols[i],h);ctx.strokeStyle=T.pb;ctx.lineWidth=2;ctx.strokeRect(x,y,cols[i],h);
+        let x=PM;for(let i=0;i<cols.length;i++){ctx.fillStyle=r.grey?T.pl:'rgba(255,255,255,.85)';ctx.fillRect(x,y,cols[i],h);ctx.strokeStyle=T.pb;ctx.lineWidth=2;ctx.strokeRect(x,y,cols[i],h);
           let yy=y+6;for(const l of ls[i]){drawLine(l,x+10,yy+TL-10,TS);yy+=TL}x+=cols[i]}y+=h}continue}
   }
   return pages}
