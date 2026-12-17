@@ -188,13 +188,13 @@ const OPEN={"caninsulin": 42, "lantus": 28, "toujeo": 42, "tresiba": 56, "nph": 
 const SG={velag:'Senvelgo（velagliflozin）',bexag:'Bexacat（bexagliflozin）'};
 const DEF_HOURS='本院門診時間為 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)，若有狀況可於門診時間來電或回診。若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';
 const DEF_HOSP=[['格林威治動物醫院','04-23202279','台中市南屯區文心路一段486號'],['全國動物醫院(台中總院)','04-23710496','台中市西區五權八街100號'],['慈愛動物醫院(台中總院)','04-24066688','台中市大里區國光路二段539號']];
-let hosp=DEF_HOSP.map(r=>r.slice());let hoursBy=[DEF_HOURS,'',''];let HI=0;
-function load(){try{const s=JSON.parse(localStorage.getItem('dmClinic3')||'null');
+let hosp=DEF_HOSP.map(r=>r.slice());const DEF_BR='分院如有緊急狀況，請至總院吉米哈利動物醫院（台中市南屯區大聖街250號，電話 04-23206910）回診。總院門診時間為 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)；若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';let hoursBy=[DEF_HOURS,DEF_BR,DEF_BR];let HI=0;
+function load(){try{const s=JSON.parse(localStorage.getItem('dmClinic4')||'null');
   if(s){if(Array.isArray(s.hrs))hoursBy=[0,1,2].map(i=>typeof s.hrs[i]==='string'?s.hrs[i]:hoursBy[i]);if(Array.isArray(s.hosp))hosp=s.hosp}
   else{const o=JSON.parse(localStorage.getItem('dmClinic2')||'null');if(o){hoursBy[0]=o.hours||DEF_HOURS;if(Array.isArray(o.hosp))hosp=o.hosp}}}catch(e){}
   try{const v=+localStorage.getItem('dmHosp');if(v>=0&&v<3)HI=v}catch(e){}
   document.querySelector('input[name=hosp][value="'+HI+'"]').checked=true;$('hours').value=hoursBy[HI]}
-function save(){hoursBy[HI]=$('hours').value;try{localStorage.setItem('dmClinic3',JSON.stringify({hrs:hoursBy,hosp}))}catch(e){}}
+function save(){hoursBy[HI]=$('hours').value;try{localStorage.setItem('dmClinic4',JSON.stringify({hrs:hoursBy,hosp}))}catch(e){}}
 function drawHosp(){$('hospList').innerHTML=hosp.map((r,i)=>`<div class="hosp"><input aria-label="醫院名稱" data-i="${i}" data-k="0" value="${esc(r[0])}"><input aria-label="電話" data-i="${i}" data-k="1" value="${esc(r[1])}"><input aria-label="地址" data-i="${i}" data-k="2" value="${esc(r[2])}"><button type="button" class="x" data-del="${i}" aria-label="刪除">×</button></div>`).join('')}
 $('hospList').addEventListener('input',e=>{const t=e.target;if(t.dataset.i!==undefined){hosp[+t.dataset.i][+t.dataset.k]=t.value;save();update()}});
 $('hospList').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){hosp.splice(+d,1);drawHosp();save();update()}});
