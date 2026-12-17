@@ -106,6 +106,20 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 .sefx{background:light-dark(#fdeef1,#3a2027);border-radius:12px;padding:10px 14px;margin-top:10px}
 .sefx>b{display:block;margin-bottom:2px;color:light-dark(#c0425c,#f29aab)}
 .sefx ul{margin:0;padding-left:1.2em}.sefx li{margin:.25em 0}
+.choose{background:var(--card);border:2px solid var(--g);border-radius:20px;padding:18px 20px 16px;margin:18px 0 22px}
+.choose-h{margin:0 0 4px;font-size:20px;color:var(--g)}
+.choose-sub,.choose-note{margin:.3em 0;font-size:15px}.choose-note{color:var(--mute);margin-top:12px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:10px}
+.path{border-radius:16px;padding:14px 16px}
+.path.cure{background:light-dark(#fdeef1,#3a2027)}.path.ctrl{background:var(--g2)}
+.path-h{font-weight:700;font-size:18px}
+.path.cure .path-h{color:light-dark(#c0425c,#f29aab)}.path.ctrl .path-h{color:var(--g)}
+.cond{font-size:14px;color:var(--mute);margin:.3em 0 .6em}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts li{background:var(--card);border-radius:12px;padding:9px 12px;display:grid;gap:2px}
+.opts .opt{font-weight:700}.opts .opt::after{content:"";}
+.opts .why{font-size:14px;color:var(--ink)}
+.opts .why::before{content:"➜ ";color:var(--mute)}
 .c-center{text-align:center}.c-center .emo{font-size:30px;line-height:1.2}.c-center h3{margin:.3em 0 .1em}.c-center p{margin:0;color:var(--mute);font-size:15px}
 .freq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px;margin:14px 0;overflow-x:auto}
 .freq table{width:100%;border-collapse:collapse;font-size:15px}
@@ -239,6 +253,28 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 <h2>甲狀腺亢進要怎麼治療？各種治療方式比較</h2>
 <p class="lead">治療目標是<b>把甲狀腺素控制在正常範圍</b>、改善症狀，同時照顧好<b>腎臟、心臟、血壓</b>等其他器官。</p>
 <p>目前有四種主要方式，獸醫師會依據貓咪的<b>年紀、身體狀況、個性、家裡能否配合</b>，和飼主討論最適合貓咪的方式！</p>
+<div class="choose">
+<h3 class="choose-h">🧭 治療選擇參考</h3>
+<p class="choose-sub"><b>第一步：</b>想要根治，還是長期控制？</p>
+<div class="paths">
+<div class="path cure">
+<div class="path-h">🎯 想要根治</div>
+<p class="cond">不想終生用藥，或對內科藥物有不良反應，且可以接受短期較高的費用</p>
+<ul class="opts">
+<li><span class="opt">☢️ 放射性碘</span><span class="why">有可執行的機構、肝腎狀況穩定、可以接受住院隔離</span></li>
+<li><span class="opt">🔪 外科手術</span><span class="why">可以接受麻醉與手術併發症；獸醫師評估為惡性腫瘤時也會優先考慮</span></li>
+</ul></div>
+<div class="path ctrl">
+<div class="path-h">🌿 長期控制</div>
+<p class="cond">不適合或不想麻醉、擔心手術風險，可以接受無法根治、需要長期治療</p>
+<ul class="opts">
+<li><span class="opt">💊 口服藥</span><span class="why">可以順利餵藥</span></li>
+<li><span class="opt">🧴 經皮凝膠（塗耳朵）</span><span class="why">不好餵藥，或口服後嘔吐、拉肚子比較明顯</span></li>
+<li><span class="opt">🥣 限碘處方飲食</span><span class="why">可以配合長期只吃單一處方食物</span></li>
+</ul></div>
+</div>
+<p class="choose-note"><b>第二步：</b>依貓咪的狀況和家裡能配合的方式，往下看各治療的詳細比較。實際選擇仍需依貓咪的身體狀況，和獸醫師一起討論喔！</p>
+</div>
 <div class="tx">
 <article class="card"><h3 class="ttl"><img class="ico" src="img/icons/tx-drug.png" width="96" height="96" alt="">藥物治療</h3>
 <div class="pro"><b>優點</b><ul><li>口服或經皮塗抹吸收，<b>不需住院、不需麻醉</b></li><li><b>可逆</b>、容易開始，約 1–3 週可回到正常</li><li>短期費用較低</li></ul></div>
