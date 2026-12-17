@@ -126,6 +126,31 @@ h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34p
 .opts .opt{font-weight:700}.opts .opt::after{content:"";}
 .opts .why{font-size:14px;color:var(--ink)}
 .opts .why::before{content:"➜ ";color:var(--mute)}
+/* 樹狀圖 */
+.tree-root{display:block;width:fit-content;max-width:100%;margin:12px auto 0;background:var(--g);color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:9px 22px;text-align:center;position:relative}
+.tree-root span{display:inline-block;background:#fff;color:var(--g);border-radius:999px;font-size:13px;padding:1px 10px;margin-right:8px;vertical-align:1px}
+.tree-root::after{content:"";position:absolute;left:50%;bottom:-18px;height:18px;border-left:3px solid var(--tl)}
+.choose{--tl:light-dark(#b7cf9c,#4f6a3a)}
+.paths.tree{position:relative;margin-top:18px;padding-top:22px;gap:22px}
+.paths.tree::before{content:"";position:absolute;top:0;left:25%;right:25%;height:22px;border:3px solid var(--tl);border-bottom:0;border-radius:16px 16px 0 0}
+.tree .opts{position:relative;padding-left:26px}
+.tree .opts::before{content:"";position:absolute;left:9px;top:-8px;bottom:22px;border-left:3px solid var(--tl)}
+.tree .opts li{position:relative}
+.tree .opts li::before{content:"";position:absolute;left:-17px;top:22px;width:17px;border-top:3px solid var(--tl)}
+.tree .path.cure{--tl:light-dark(#efb3c1,#7a3a49)}
+.tree .path.cure .opts::before,.tree .path.cure .opts li::before{border-color:light-dark(#efb3c1,#7a3a49)}
+@media(max-width:700px){
+.tree-root{margin-left:0;text-align:left;font-size:15px;padding:8px 16px;border-radius:16px}
+.tree-root::after{left:12px}
+.paths.tree{padding-top:0;margin-top:18px;padding-left:24px;grid-template-columns:minmax(0,1fr)}
+.paths.tree::before{display:none}
+.paths.tree .path{position:relative}
+.paths.tree .path::before{content:"";position:absolute;left:-12px;top:24px;width:12px;border-top:3px solid var(--tl)}
+.paths.tree .path::after{content:"";position:absolute;left:-12px;top:-23px;height:calc(100% + 23px);border-left:3px solid light-dark(#b7cf9c,#4f6a3a)}
+.paths.tree .path:last-child::after{height:50px}
+.paths.tree .path.cure::before{border-color:light-dark(#b7cf9c,#4f6a3a)}
+}
+
 .c-center{text-align:center}.c-center .emo{font-size:30px;line-height:1.2}.c-center h3{margin:.3em 0 .1em}.c-center p{margin:0;color:var(--mute);font-size:15px}
 .freq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px;margin:14px 0;overflow-x:auto}
 .freq table{width:100%;border-collapse:collapse;font-size:15px}
@@ -262,8 +287,8 @@ img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.e
 <p>目前有四種主要方式，獸醫師會依據貓咪的<b>年紀、身體狀況、個性、家裡能否配合</b>，和飼主討論最適合貓咪的方式！</p>
 <div class="choose">
 <h3 class="choose-h"><img class="ic" src="img/icons/compass.svg" width="64" height="64" alt="">治療選擇參考</h3>
-<p class="choose-sub"><b>第一步：</b>想要根治，還是長期控制？</p>
-<div class="paths">
+<div class="tree-root"><span>第一步</span>想要根治，還是長期控制？</div>
+<div class="paths tree">
 <div class="path cure">
 <div class="path-h"><img class="ic" src="img/icons/target.svg" width="64" height="64" alt="">想要根治</div>
 <p class="cond">不想終生用藥，或對內科藥物有不良反應，且可以接受短期較高的費用</p>
