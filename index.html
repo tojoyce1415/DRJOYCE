@@ -20,7 +20,7 @@
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-  header{background:#dfe9b8 url(/assets/hero-sm.jpg) center 40%/cover no-repeat;color:#2f5412;padding:44px 20px 72px;text-align:center;position:relative}
+  header{background:#dfe9b8 url(/assets/hero-portrait.jpg) center 52%/cover no-repeat;color:#2f5412;padding:44px 20px 72px;text-align:center;position:relative}
   @media(min-width:700px){header{background-image:url(/assets/hero.jpg);background-position:60% 42%;padding:70px 20px 104px;text-align:left;padding-left:max(28px,calc(50% - 430px))}
     header .logo{margin:0 0 14px}
     header::before{background:radial-gradient(ellipse 42% 80% at 22% 50%,rgba(250,252,240,.8),rgba(250,252,240,.25) 70%,transparent)}}
@@ -50,7 +50,7 @@
   a.paw svg{width:26px;height:26px}
 
 /* 全站底圖 */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-sm.jpg) 60% 40%/cover no-repeat;opacity:.38;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) center 45%/cover no-repeat;opacity:.38;pointer-events:none}
 @media(min-width:700px){body::before{background-image:url(/assets/hero.jpg)}}
 @media(prefers-color-scheme:dark){body::before{opacity:.12}}
 </style>
