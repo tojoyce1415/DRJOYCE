@@ -83,6 +83,11 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 .cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
 .cost b{color:var(--ink)}.cost span{color:var(--g);font-weight:700;font-size:16px;letter-spacing:.05em}
 @media(max-width:760px){.intro,.sym-intro{grid-template-columns:minmax(0,1fr)}.intro .pic,.sym-intro .pic{max-width:420px;margin:0 auto;width:100%}}
+.para{font-size:17px;line-height:1.95;text-align:justify;text-justify:inter-character;letter-spacing:.02em;margin:0 0 1.3em}
+.para b{color:var(--g)}
+.ico{display:inline-block;width:44px;height:44px;object-fit:contain}
+.c-center .ico{width:52px;height:52px}
+h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34px;flex:none}
 .c-center{text-align:center}.c-center .emo{font-size:30px;line-height:1.2}.c-center h3{margin:.3em 0 .1em}.c-center p{margin:0;color:var(--mute);font-size:15px}
 .freq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px;margin:14px 0;overflow-x:auto}
 .freq table{width:100%;border-collapse:collapse;font-size:15px}
@@ -120,19 +125,18 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <h2>什麼是甲狀腺亢進？</h2>
 <div class="intro">
 <div class="i-text">
-<p class="lead"><b>甲狀腺</b>位在脖子的氣管兩側，負責製造<b>甲狀腺素</b>，調控全身的代謝。</p>
-<p class="p2">貓咪的甲狀腺亢進，是因為甲狀腺<b>增生或腺瘤</b>（大部分為良性），讓甲狀腺素分泌過多，身體代謝太快，進而對全身器官產生一系列的影響。</p>
-<p>這是<b>中老年貓最常見的內分泌疾病之一</b>，常見於 <b>10 歲以上</b>，建議 <b>7 歲之後</b>就可以放進健康檢查項目，例行篩檢喔！</p>
+<p class="para"><b>甲狀腺</b>位在脖子的氣管兩側，負責製造<b>甲狀腺素</b>，調控全身的代謝。貓咪的甲狀腺亢進，是因為甲狀腺<b>增生或腺瘤</b>（大部分為良性），讓甲狀腺素分泌過多，身體代謝太快，進而對全身器官產生一系列的影響。</p>
+<p class="para">這是<b>中老年貓最常見的內分泌疾病之一</b>，常見於 <b>10 歲以上</b>，建議 <b>7 歲之後</b>就可以放進健康檢查項目，例行篩檢喔！</p>
 </div>
 <figure class="pic i-fig"><img src="img/thyroid-location.jpg" width="700" height="700" alt="貓咪仰頭的插圖，脖子中間是氣管，氣管兩側各有一個甲狀腺，表面有凸起的增生結節"><figcaption>甲狀腺位在脖子氣管的兩側</figcaption></figure>
 </div>
 
 <h3>為什麼會得到甲狀腺亢進呢？</h3>
 <p>真正的原因目前還沒有完全釐清，懷疑可能和<b>年齡、遺傳、環境與飲食中的各種因素</b>有關。</p>
-<div class="cards">
-<div class="card c-center"><div class="emo">🎂</div><h3>年紀</h3><p>中老年貓最常見</p></div>
-<div class="card c-center"><div class="emo">🧬</div><h3>遺傳與體質</h3><p>可能影響甲狀腺細胞增生</p></div>
-<div class="card c-center"><div class="emo">🏠</div><h3>環境與飲食因素</h3><p>目前仍在研究，原因尚未確定</p></div>
+<div class="cards mini">
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/cause-age.png" width="96" height="96" alt=""></div><h3>年紀</h3><p>中老年貓最常見</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/cause-gene.png" width="96" height="96" alt=""></div><h3>遺傳與體質</h3><p>可能影響甲狀腺細胞增生</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/cause-env.png" width="96" height="96" alt=""></div><h3>環境與飲食因素</h3><p>目前仍在研究，原因尚未確定</p></div>
 </div>
 <div class="tip">研究中觀察到可能相關的因素包括：<b>以罐頭為主食（尤其是魚、肝臟、內臟口味）</b>、罐頭內層的塑膠塗層、飲食中碘過高或過低，以及接觸殺蟲劑、除草劑、阻燃劑等；另外<b>長毛、非純種貓的風險較高</b>，緬甸貓、暹羅貓、波斯貓則較低。<sup class="ref">[2]</sup></div>
 <div class="next"><a href="#signs">下一頁：症狀 →</a></div>
@@ -216,20 +220,20 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <p class="lead">治療目標是<b>把甲狀腺素控制在正常範圍</b>、改善症狀，同時照顧好<b>腎臟、心臟、血壓</b>等其他器官。</p>
 <p>目前有四種主要方式，獸醫師會依據貓咪的<b>年紀、身體狀況、個性、家裡能否配合</b>，和飼主討論最適合貓咪的方式！</p>
 <div class="tx">
-<article class="card"><h3>💊 藥物治療</h3>
+<article class="card"><h3 class="ttl"><img class="ico" src="img/icons/tx-drug.png" width="96" height="96" alt="">藥物治療</h3>
 <div class="pro"><b>優點</b><ul><li>口服或經皮塗抹吸收</li><li><b>可逆</b>、容易開始</li><li>短期費用較低</li></ul></div>
 <div class="con"><b>缺點</b><ul><li>需<b>終生每天給藥</b>，長期累積費用高</li><li>要定期抽血追蹤</li><li>藥物只是抑制甲狀腺素合成，<b>腺瘤仍可能慢慢變大</b></li></ul></div>
 <p class="cost"><b>費用</b><span>＄–＄＄＄＄</span>須長期維持</p>
 <p class="more"><a href="#drugs">看藥物詳細介紹 →</a></p></article>
-<article class="card"><h3>☢️ 放射性碘治療</h3>
+<article class="card"><h3 class="ttl"><img class="ico" src="img/icons/tx-rai.png" width="96" height="96" alt="">放射性碘治療</h3>
 <div class="pro"><b>優點</b><ul><li><b>治癒率很高</b>（超過 95%）<sup class="ref">[1]</sup></li><li>不需要長期吃藥、不需要麻醉，也不需要特殊飲食</li></ul></div>
 <div class="con"><b>缺點</b><ul><li>需在<b>有核准的專門機構</b>住院一段時間，並非每個地方都能做</li><li>腎臟狀況不佳的病患需注意</li><li>少數貓咪治療後可能變成甲狀腺低下，需要補充甲狀腺素</li></ul></div>
 <p class="cost"><b>費用</b><span>＄＄＄＄</span>短期花費高但可能根治</p></article>
-<article class="card"><h3>🔪 外科手術</h3>
+<article class="card"><h3 class="ttl"><img class="ico" src="img/icons/tx-surgery.png" width="96" height="96" alt="">外科手術</h3>
 <div class="pro"><b>優點</b><ul><li>切除病變的甲狀腺，<b>有機會治癒</b></li></ul></div>
 <div class="con"><b>缺點</b><ul><li>需要<b>麻醉</b></li><li>可能傷到副甲狀腺、造成甲狀腺低下，或出現聲音改變、霍納氏症候群</li><li>殘留的異位甲狀腺組織可能仍會亢進，術後需要追蹤</li></ul></div>
 <p class="cost"><b>費用</b><span>＄＄＄＄</span>短期花費高但可能根治</p></article>
-<article class="card"><h3>🥣 限碘處方飲食</h3>
+<article class="card"><h3 class="ttl"><img class="ico" src="img/icons/tx-diet.png" width="96" height="96" alt="">限碘處方飲食</h3>
 <div class="pro"><b>優點</b><ul><li><b>不用吃藥</b>，主要適合不方便給藥的貓咪，<b>不是用來取代手術或放射性碘</b></li></ul></div>
 <div class="con"><b>缺點</b><ul><li><b>必須只吃這種飲食</b>，有些貓咪需數個月才穩定，少數無法完全恢復正常</li><li>屬於碳水較高、蛋白質較低，需留意老貓的肌肉量及其他疾病</li></ul></div>
 <p class="cost"><b>費用</b><span>＄–＄＄</span>需長期吃，效果不一定</p></article>
@@ -301,7 +305,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <h2>各種治療可能的副作用</h2>
 <p class="lead">每一種治療都可能有副作用。先了解要注意什麼，出現狀況時就能及早發現、及早處理。</p>
 
-<h3>💊 內科藥物（Methimazole、Carbimazole）</h3>
+<h3 class="ttl"><img class="ico" src="img/icons/tx-drug.png" width="96" height="96" alt="">內科藥物（Methimazole、Carbimazole）</h3>
 <p>副作用<b>多出現在開始用藥的前 4–6 週</b>，3 個月後就比較少見；發生與否和劑量高低沒有明顯關係。<sup class="ref">[3]</sup></p>
 <div class="se">
 <div class="se-col mild"><h4>常見、通常輕微</h4><ul>
@@ -316,20 +320,20 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 </div>
 <div class="tip">其他需要靠抽血才能發現的變化：<b>藥量過多造成的甲狀腺低下</b>、<b>原本被掩蓋的腎臟病浮現</b>。極少數貓咪可能出現肌肉無力（重症肌無力）。這些都會在回診抽血時一起評估。<sup class="ref">[3]</sup></div>
 
-<h3>☢️ 放射性碘治療</h3>
+<h3 class="ttl"><img class="ico" src="img/icons/tx-rai.png" width="96" height="96" alt="">放射性碘治療</h3>
 <div class="card"><ul>
 <li><b>甲狀腺低下</b>：治療後一段時間內相當常見，多數是暫時的；少數持續偏低、或合併腎臟問題的貓咪，需要補充<b>甲狀腺素（levothyroxine）</b>。<sup class="ref">[3]</sup></li>
 <li><b>腎臟問題浮現</b>：甲亢控制後腎臟指數可能上升，需要追蹤。</li>
 <li><b>住院隔離</b>：治療後需依法規在專門機構隔離數天到數週，期間無法探視。</li></ul></div>
 
-<h3>🔪 外科手術</h3>
+<h3 class="ttl"><img class="ico" src="img/icons/tx-surgery.png" width="96" height="96" alt="">外科手術</h3>
 <div class="card"><ul>
 <li><b>麻醉風險</b>：甲亢貓咪常合併心臟問題，術前需先用藥穩定。</li>
 <li><b>低血鈣</b>：副甲狀腺受到影響時發生，多為暫時，少數需要長期補鈣。<sup class="ref">[3]</sup></li>
 <li><b>甲狀腺低下</b>：雙側切除後可能需要補充甲狀腺素。</li>
 <li>其他：<b>霍納氏症候群</b>（眼皮下垂、瞳孔變小）、喉部神經受損造成<b>聲音改變</b>、殘留的異位甲狀腺組織造成<b>復發</b>。</li></ul></div>
 
-<h3>🥣 限碘處方飲食</h3>
+<h3 class="ttl"><img class="ico" src="img/icons/tx-diet.png" width="96" height="96" alt="">限碘處方飲食</h3>
 <div class="card"><ul>
 <li><b>不愛吃</b>：部分貓咪會因為口味不習慣而不吃（最多約 12%）。<sup class="ref">[3]</sup></li>
 <li><b>控制效果不一</b>：有些貓咪需要數個月才穩定，少數甲狀腺素始終降不下來。<sup class="ref">[1]</sup></li>
@@ -342,12 +346,12 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <section class="view band" id="v-home"><div class="wrap">
 <h2>在家要注意什麼？</h2>
 <div class="cards mini">
-<div class="card c-center"><div class="emo">⚖️</div><h3>定期量體重</h3><p>每週固定時間、同一台秤</p></div>
-<div class="card c-center"><div class="emo">📝</div><h3>記錄食量、飲水量、嘔吐</h3><p>帶來回診可以幫助獸醫師判斷</p></div>
-<div class="card c-center"><div class="emo">🥫</div><h3>定時、定量給食</h3><p>避免亂換飼料、亂給零食</p></div>
-<div class="card c-center"><div class="emo">💊</div><h3>規律給藥</h3><p>每天固定時間，不漏藥</p></div>
-<div class="card c-center"><div class="emo">🩸</div><h3>定期抽血、量血壓</h3><p>依獸醫師建議回診追蹤，穩定後可討論延長回診時間</p></div>
-<div class="card c-center"><div class="emo">☎️</div><h3>有疑問就問</h3><p>不確定時先來電討論</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/home-weight.png" width="96" height="96" alt=""></div><h3>定期量體重</h3><p>每週固定時間、同一台秤</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/home-record.png" width="96" height="96" alt=""></div><h3>記錄食量、飲水量、嘔吐</h3><p>帶來回診可以幫助獸醫師判斷</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/home-feed.png" width="96" height="96" alt=""></div><h3>定時、定量給食</h3><p>避免亂換飼料、亂給零食</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/home-med.png" width="96" height="96" alt=""></div><h3>規律給藥</h3><p>每天固定時間，不漏藥</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/home-blood.png" width="96" height="96" alt=""></div><h3>定期抽血、量血壓</h3><p>依獸醫師建議回診追蹤，穩定後可討論延長回診時間</p></div>
+<div class="card c-center"><div class="emo"><img class="ico" src="img/icons/home-call.png" width="96" height="96" alt=""></div><h3>有疑問就問</h3><p>不確定時先來電討論</p></div>
 </div>
 <div class="card" style="margin-top:16px"><ul>
 <li>吃<b>限碘處方飲食</b>的貓咪，<b>全家人都不要偷餵其他食物</b>；家裡有多隻貓時，請把牠們分開餵食。</li>
