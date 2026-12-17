@@ -78,6 +78,11 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
 /* 甲亢頁 */
 .mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,3vw,40px);align-items:start}
+.sym-intro{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}
+.cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.cost b{color:var(--ink)}.cost span{color:var(--g);font-weight:700;font-size:16px;letter-spacing:.05em}
+@media(max-width:760px){.intro,.sym-intro{grid-template-columns:minmax(0,1fr)}.intro .pic,.sym-intro .pic{max-width:420px;margin:0 auto;width:100%}}
 .c-center{text-align:center}.c-center .emo{font-size:30px;line-height:1.2}.c-center h3{margin:.3em 0 .1em}.c-center p{margin:0;color:var(--mute);font-size:15px}
 .freq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px;margin:14px 0;overflow-x:auto}
 .freq table{width:100%;border-collapse:collapse;font-size:15px}
@@ -113,34 +118,45 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <!-- ============ 認識甲亢 ============ -->
 <section class="view band" id="v-learn"><div class="wrap">
 <h2>什麼是甲狀腺亢進？</h2>
-<p class="lead"><b>甲狀腺</b>位在脖子的氣管兩側，負責製造<b>甲狀腺素（T4、T3）</b>，就像身體的「🚗 油門」，控制全身的代謝速度。</p>
-<p class="p2">貓咪的甲狀腺亢進，是因為甲狀腺長出<b>良性的增生或腺瘤</b>，讓甲狀腺素分泌過多。身體就像一直踩著油門，<b>代謝太快，各個器官也被拖累</b>。</p>
-<p>這是<b>中老年貓最常見的內分泌疾病</b>之一，常見於 <b>10 歲以上</b>，不過 7 歲以後就有可能出現；惡性的甲狀腺癌則很少見。</p>
+<div class="intro">
+<div class="i-text">
+<p class="lead"><b>甲狀腺</b>位在脖子的氣管兩側，負責製造<b>甲狀腺素</b>，調控全身的代謝。</p>
+<p class="p2">貓咪的甲狀腺亢進，是因為甲狀腺<b>增生或腺瘤</b>（大部分為良性），讓甲狀腺素分泌過多，身體代謝太快，進而對全身器官產生一系列的影響。</p>
+<p>這是<b>中老年貓最常見的內分泌疾病之一</b>，常見於 <b>10 歲以上</b>，建議 <b>7 歲之後</b>就可以放進健康檢查項目，例行篩檢喔！</p>
+</div>
+<figure class="pic i-fig"><img src="img/thyroid-location.jpg" width="700" height="700" alt="貓咪仰頭的插圖，脖子中間是氣管，氣管兩側各有一個甲狀腺，表面有凸起的增生結節"><figcaption>甲狀腺位在脖子氣管的兩側</figcaption></figure>
+</div>
 
 <h3>為什麼會得到甲狀腺亢進呢？</h3>
-<p>真正的原因目前還沒有完全釐清，可能和<b>年齡、遺傳、環境與飲食中的各種因素</b>有關，<b>不是爸爸媽媽照顧不好造成的</b>喔！</p>
+<p>真正的原因目前還沒有完全釐清，懷疑可能和<b>年齡、遺傳、環境與飲食中的各種因素</b>有關。</p>
 <div class="cards">
 <div class="card c-center"><div class="emo">🎂</div><h3>年紀</h3><p>中老年貓最常見</p></div>
 <div class="card c-center"><div class="emo">🧬</div><h3>遺傳與體質</h3><p>可能影響甲狀腺細胞增生</p></div>
 <div class="card c-center"><div class="emo">🏠</div><h3>環境與飲食因素</h3><p>目前仍在研究，原因尚未確定</p></div>
 </div>
-<div class="tip">研究中觀察到可能相關的因素包括：<b>以罐頭為主食（尤其是魚、肝臟、內臟口味）</b>、罐頭內層的塑膠塗層、飲食中碘過高或過低，以及接觸殺蟲劑、除草劑、阻燃劑等；另外<b>長毛、非純種貓的風險較高</b>，緬甸貓、暹羅貓、波斯貓則較低。<sup class="ref">[3]</sup><br>不過這些多是相關性研究，並未證實因果，<b>請不用自責，也不需要自行改變飲食</b>喔！</div>
+<div class="tip">研究中觀察到可能相關的因素包括：<b>以罐頭為主食（尤其是魚、肝臟、內臟口味）</b>、罐頭內層的塑膠塗層、飲食中碘過高或過低，以及接觸殺蟲劑、除草劑、阻燃劑等；另外<b>長毛、非純種貓的風險較高</b>，緬甸貓、暹羅貓、波斯貓則較低。<sup class="ref">[2]</sup></div>
 <div class="next"><a href="#signs">下一頁：症狀 →</a></div>
 </div></section>
 
 <!-- ============ 症狀 ============ -->
 <section class="view band" id="v-signs"><div class="wrap">
 <h2>甲狀腺亢進會有什麼症狀？</h2>
-<p class="lead">症狀通常是<b>慢慢出現</b>的，很容易被當成「年紀大了」。可能出現一個到多個下列症狀：</p>
+<div class="split sym-intro">
+<div>
+<p class="lead">甲狀腺亢進的症狀通常是<b>慢慢出現</b>的，很容易被誤以為「年紀大了」，也有不少貓咪症狀很輕微、甚至是<b>健康檢查時才發現</b>的。</p>
+<p>可能出現一個到多個下列症狀：</p>
+</div>
+<figure class="pic"><img src="img/symptoms.jpg" width="772" height="772" alt="消瘦、毛髮粗糙的虎斑貓插圖，旁邊標註：脾氣變差容易生氣、臉部消瘦尖尖的、毛髮粗糙毛躁、食慾很好但體重下降、喘呼吸變快、腸胃症狀嘔吐拉肚子" loading="lazy"><figcaption>甲狀腺亢進貓咪常見的樣子</figcaption></figure>
+</div>
 <ul class="sym">
 <li><b>吃很多但越來越瘦</b>食慾變好、一直討食，體重卻持續下降。</li>
 <li><b>喝多、尿多</b>喝水量增加，貓砂結塊變大、變多。</li>
 <li><b>過動、焦躁、半夜大叫</b>比平常更坐不住、愛叫、愛晃來晃去，有些貓咪脾氣變差、變得有攻擊性。</li>
 <li><b>嘔吐、軟便或拉肚子</b>糞便量也可能變多。</li>
 <li><b>毛髮粗糙、凌亂</b>或過度理毛、掉毛。</li>
-<li><b>心跳很快、呼吸比較喘</b>聽診可能有心雜音；指甲也可能長得比較快。</li>
-<li><b>沒精神、不吃（淡漠型）</b>少數貓咪反而變得沒精神、食慾差，更容易被忽略。</li>
-<li><b>常同時發現高血壓</b>和甲狀腺亢進是否直接相關目前尚待釐清，所以獸醫師會幫貓咪量血壓。</li>
+<li><b>心跳很快、呼吸喘</b>聽診可能有心雜音；指甲也可能長得比較快。</li>
+<li><b>沒精神、不吃飯</b>少數貓咪會變得沒精神、不吃飯，反而更容易被忽略。</li>
+<li><b>常同時發現高血壓</b>和甲狀腺亢進是否有直接的關聯，目前尚待釐清，所以獸醫師會幫貓咪量血壓。<sup class="ref">[1]</sup></li>
 </ul>
 
 <h3>各種症狀有多常見？</h3>
@@ -184,40 +200,43 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <!-- ============ 診斷檢查 ============ -->
 <section class="view band" id="v-diagnosis"><div class="wrap">
 <h2>要怎麼知道是不是甲狀腺亢進？</h2>
-<p class="lead">獸醫師會依據症狀、觸診脖子，以及血液中的<b>總甲狀腺素（TT4）</b>來診斷。因為甲狀腺亢進會影響全身，通常會一起安排以下檢查：</p>
+<p class="lead">獸醫師會依據症狀、觸診脖子及血液中的<b>總甲狀腺素（TT4）</b>來診斷。因為甲狀腺亢進會影響全身，所以通常會一起安排：</p>
 <div class="cards">
-<div class="card"><h3>🩸 甲狀腺素檢查</h3><p>TT4 是最重要的指標。早期有一部分貓咪的數值會落在正常偏高，需要過幾週複檢，或加驗<b>游離甲狀腺素（fT4）</b>、<b>促甲狀腺素（TSH）</b>。fT4 在其他疾病時也可能偏高，要搭配判讀。</p></div>
-<div class="card"><h3>🫘 腎臟、肝臟與尿液檢查</h3><p>甲亢貓咪的肝指數常會偏高。腎指數則可能被「假性壓低」，治療後腎臟問題才浮現，所以治療前後都要評估。<sup class="ref">[1]</sup></p></div>
+<div class="card"><h3>🩸 血液檢查、尿液檢查</h3><p>TT4 是最重要的指標，肝指數常會偏高。另外甲亢貓咪的<b>腎指數常假性偏低</b>，治療後腎臟問題可能會浮現，需要在治療後再次檢驗。</p></div>
 <div class="card"><h3>❤️ 血壓與心臟檢查</h3><p>量血壓、聽診，必要時做心臟超音波與眼底檢查。</p></div>
-<div class="card"><h3>📷 其他檢查</h3><p>X 光、腹腔超音波等，排除其他同時存在的疾病。</p></div>
+<div class="card"><h3>📷 影像檢查</h3><p>X 光、腹腔超音波等，排除其他同時存在的疾病。</p></div>
+<div class="card"><h3>🔬 進階甲狀腺檢查</h3><p>若貓咪有症狀但 TT4 正常，或同時有其他疾病把 TT4 壓低，可能會在治療其他疾病後複檢，或加驗<b>游離甲狀腺素（fT4）</b>或<b>促甲狀腺素（TSH）</b>。</p></div>
 </div>
-<div class="tip">貓咪若同時有其他疾病，甲狀腺素有時會被「壓低」，所以<b>一次正常不代表一定沒有</b>，獸醫師可能會建議過一段時間再追蹤。<sup class="ref">[1,2]</sup></div>
 <div class="next"><a href="#treat">下一頁：治療方式 →</a></div>
 </div></section>
 
 <!-- ============ 治療方式 ============ -->
 <section class="view band" id="v-treat"><div class="wrap">
 <h2>甲狀腺亢進要怎麼治療？</h2>
-<p class="lead">治療目標是<b>把甲狀腺素控制在正常範圍</b>、改善症狀，同時照顧好<b>腎臟、心臟、血壓</b>等其他器官。若放著不處理，甲狀腺亢進會持續傷害全身器官。<sup class="ref">[1]</sup></p>
-<p>目前有四種主要方式，沒有哪一種絕對最好，要依貓咪的<b>年紀、腎臟與心臟狀況、個性、家裡能否配合</b>，和獸醫師一起討論喔！</p>
+<p class="lead">治療目標是<b>把甲狀腺素控制在正常範圍</b>、改善症狀，同時照顧好<b>腎臟、心臟、血壓</b>等其他器官。</p>
+<p>目前有四種主要方式，獸醫師會依據貓咪的<b>年紀、身體狀況、個性、家裡能否配合</b>，和飼主討論最適合貓咪的方式！</p>
 <div class="tx">
-<article class="card"><h3>💊 內科藥物</h3><p class="sub">每天口服，或塗抹在耳廓內側（經皮吸收）</p>
-<div class="pro"><b>優點</b><ul><li><b>可逆</b>、容易開始，短期費用較低</li><li>可以先觀察控制甲亢後腎臟的變化</li><li>手術前可先用藥穩定病情</li></ul></div>
-<div class="con"><b>需要留意</b><ul><li>需要<b>終生每天給藥</b>，長期累積費用較高</li><li>要定期抽血追蹤、調整劑量</li><li>藥物只是抑制甲狀腺素合成，<b>腺瘤仍可能慢慢變大</b></li></ul></div>
+<article class="card"><h3>💊 藥物治療</h3>
+<div class="pro"><b>優點</b><ul><li>口服或經皮塗抹吸收</li><li><b>可逆</b>、容易開始</li><li>短期費用較低</li></ul></div>
+<div class="con"><b>缺點</b><ul><li>需<b>終生每天給藥</b>，長期累積費用高</li><li>要定期抽血追蹤</li><li>藥物只是抑制甲狀腺素合成，<b>腺瘤仍可能慢慢變大</b></li></ul></div>
+<p class="cost"><b>費用</b><span>＄–＄＄＄＄</span>須長期維持</p>
 <p class="more"><a href="#drugs">看藥物詳細介紹 →</a></p></article>
-<article class="card"><h3>☢️ 放射性碘治療</h3><p class="sub">注射一次放射性碘，破壞異常的甲狀腺組織</p>
-<div class="pro"><b>優點</b><ul><li>指引中的<b>首選治療</b>，治癒率超過 95%<sup class="ref">[1]</sup></li><li>不需要長期吃藥、不需要麻醉，也不需要特殊飲食</li></ul></div>
-<div class="con"><b>需要留意</b><ul><li>需在<b>有核准的專門機構</b>住院隔離一段時間</li><li>治療前須先確認腎臟狀況</li><li>少數貓咪治療後會變成甲狀腺低下，需要追蹤</li><li>短期花費較高</li></ul></div></article>
-<article class="card"><h3>🔪 外科手術</h3><p class="sub">切除病變的甲狀腺</p>
-<div class="pro"><b>優點</b><ul><li><b>有機會治癒</b></li></ul></div>
-<div class="con"><b>需要留意</b><ul><li>需要<b>麻醉</b>，術前要先用藥把病情穩定下來</li><li>可能傷到副甲狀腺（影響血鈣）、造成甲狀腺低下，或出現聲音改變、霍納氏症候群</li><li>殘留的異位甲狀腺組織可能復發，需要追蹤</li><li>短期花費較高</li></ul></div></article>
-<article class="card"><h3>🥣 限碘處方飲食</h3><p class="sub">只吃碘含量很低的處方飼料</p>
-<div class="pro"><b>優點</b><ul><li><b>不用吃藥</b>，適合不方便給藥的貓咪</li></ul></div>
-<div class="con"><b>需要留意</b><ul><li><b>必須只吃這種飲食</b>，其他食物、零食、營養品都會影響效果</li><li>有些貓咪需要數個月才穩定，少數無法回到正常</li><li><b>不是用來取代手術或放射性碘</b>，腺瘤仍可能慢慢變大</li><li>碳水較高、蛋白質較低，需留意老貓的肌肉量</li></ul></div></article>
+<article class="card"><h3>☢️ 放射性碘治療</h3>
+<div class="pro"><b>優點</b><ul><li><b>治癒率很高</b>（超過 95%）<sup class="ref">[1]</sup></li><li>不需要長期吃藥、不需要麻醉，也不需要特殊飲食</li></ul></div>
+<div class="con"><b>缺點</b><ul><li>需在<b>有核准的專門機構</b>住院一段時間，並非每個地方都能做</li><li>腎臟狀況不佳的病患需注意</li><li>少數貓咪治療後可能變成甲狀腺低下，需要補充甲狀腺素</li></ul></div>
+<p class="cost"><b>費用</b><span>＄＄＄＄</span>短期花費高但可能根治</p></article>
+<article class="card"><h3>🔪 外科手術</h3>
+<div class="pro"><b>優點</b><ul><li>切除病變的甲狀腺，<b>有機會治癒</b></li></ul></div>
+<div class="con"><b>缺點</b><ul><li>需要<b>麻醉</b></li><li>可能傷到副甲狀腺、造成甲狀腺低下，或出現聲音改變、霍納氏症候群</li><li>殘留的異位甲狀腺組織可能仍會亢進，術後需要追蹤</li></ul></div>
+<p class="cost"><b>費用</b><span>＄＄＄＄</span>短期花費高但可能根治</p></article>
+<article class="card"><h3>🥣 限碘處方飲食</h3>
+<div class="pro"><b>優點</b><ul><li><b>不用吃藥</b>，主要適合不方便給藥的貓咪，<b>不是用來取代手術或放射性碘</b></li></ul></div>
+<div class="con"><b>缺點</b><ul><li><b>必須只吃這種飲食</b>，有些貓咪需數個月才穩定，少數無法完全恢復正常</li><li>屬於碳水較高、蛋白質較低，需留意老貓的肌肉量及其他疾病</li></ul></div>
+<p class="cost"><b>費用</b><span>＄–＄＄</span>需長期吃，效果不一定</p></article>
 </div>
-<p style="font-size:14px;color:var(--mute)">費用依醫院與貓咪狀況不同，請直接詢問主治獸醫師。</p>
 
-<div class="alert">💡 <b>治療甲狀腺亢進，也要一起照顧腎臟</b><br>甲狀腺亢進會讓腎臟血流增加，<b>把病情控制好之後，原本被掩蓋的腎臟問題可能浮現</b>。即使治療前腎臟指數正常，治療後也可能出現變化。所以獸醫師會在治療前後追蹤腎臟指數，必要時調整治療方式，這是正常的流程喔！<b>確認腎臟穩定後</b>，才會考慮手術或放射性碘這類無法回復的治療。<sup class="ref">[1,2]</sup></div>
+<div class="alert">💡 <b>治療甲狀腺亢進，也要一起照顧腎臟</b><br>甲狀腺亢進會讓腎臟血流增加，<b>把病情控制好之後，原本被掩蓋的腎臟問題可能浮現</b>。即使治療前腎臟指數正常，治療後也可能出現變化。所以獸醫師會在治療前後追蹤腎臟指數，必要時調整治療方式，這是正常的流程喔！<b>確認腎臟穩定後</b>，才會考慮手術或放射性碘這類無法回復的治療。<sup class="ref">[1,3]</sup></div>
+<p>用藥時請依獸醫師的指示給藥，<b>不要自行調整藥量或停藥</b>。抗甲狀腺藥物有<b>致畸胎</b>的風險，<b>照顧者給藥時請戴手套</b>，孕婦或備孕者請避免接觸藥物，並先和獸醫師討論。</p>
 <div class="next"><a href="#drugs">下一頁：內科藥物 →</a></div>
 </div></section>
 
@@ -238,21 +257,21 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <li>每次<b>左右耳交替</b>塗抹。</li>
 <li>塗下一次之前，先把殘留結痂的藥物清乾淨。</li>
 <li>凝膠出現分離現象就不要使用。</li>
-<li>經皮給藥比較少引起腸胃不適，但吸收效果因貓而異，一樣需要抽血追蹤。<sup class="ref">[2]</sup></li></ul></div>
+<li>經皮給藥比較少引起腸胃不適，但吸收效果因貓而異，一樣需要抽血追蹤。<sup class="ref">[3]</sup></li></ul></div>
 </div>
 
-<div class="alert">🧤 <b>給藥的人要注意</b><br>抗甲狀腺藥物有<b>致畸胎</b>的風險。<b>懷孕、哺乳、備孕中</b>，或本身<b>甲狀腺功能偏低</b>的人，請避免接觸藥物。給藥、塗抹凝膠，以及清理用藥貓咪的<b>貓砂、嘔吐物</b>時，請戴拋棄式手套，結束後用肥皂洗手。<sup class="ref">[5,6]</sup></div>
+<div class="alert">🧤 <b>給藥的人要注意</b><br>抗甲狀腺藥物有<b>致畸胎</b>的風險。<b>懷孕、哺乳、備孕中</b>，或本身<b>甲狀腺功能偏低</b>的人，請避免接觸藥物。給藥、塗抹凝膠，以及清理用藥貓咪的<b>貓砂、嘔吐物</b>時，請戴拋棄式手套，結束後用肥皂洗手。<sup class="ref">[6,7]</sup></div>
 
 <h3>多久會看到效果？</h3>
 <ul class="sym">
-<li><b>約 1–3 週</b>甲狀腺素開始下降，多數貓咪 2–3 週內回到正常範圍。<sup class="ref">[2]</sup></li>
+<li><b>約 1–3 週</b>甲狀腺素開始下降，多數貓咪 2–3 週內回到正常範圍。<sup class="ref">[3]</sup></li>
 <li><b>數週</b>吃很多、喝很多、過動等症狀慢慢改善，體重回升。</li>
 <li><b>停藥 24 小時內</b>藥效就會消失，所以要每天規律給藥，不可自行停藥。</li>
 </ul>
 
 <h3>回診追蹤</h3>
 <div class="card"><ul>
-<li><b>開始用藥或調整劑量後約 2–4 週</b>回診抽血，檢查甲狀腺素、血球、肝腎指數與尿液，確認藥效與身體耐受狀況。<sup class="ref">[1,2]</sup></li>
+<li><b>開始用藥或調整劑量後約 2–4 週</b>回診抽血，檢查甲狀腺素、血球、肝腎指數與尿液，確認藥效與身體耐受狀況。<sup class="ref">[1,3]</sup></li>
 <li>甲狀腺腺瘤會隨時間變化，<b>需要的藥量也可能跟著改變</b>，所以穩定後仍需依獸醫師安排定期追蹤。<sup class="ref">[1]</sup></li>
 <li>藥量過多可能造成<b>甲狀腺低下</b>，反而讓腎臟指數變差，這也是需要定期抽血的原因。</li></ul></div>
 
@@ -262,7 +281,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <li>有自體免疫疾病，或<b>貧血、白血球或血小板過低、凝血異常</b></li>
 <li>懷孕或哺乳中的母貓</li>
 <li>肝臟或腎臟疾病的貓咪需要<b>謹慎使用</b>，請讓獸醫師知道</li></ul>
-<p style="margin-bottom:0">開始用藥前，也請告訴獸醫師貓咪正在使用的<b>所有藥物與保健品</b>。<sup class="ref">[5,6]</sup></p></div>
+<p style="margin-bottom:0">開始用藥前，也請告訴獸醫師貓咪正在使用的<b>所有藥物與保健品</b>。<sup class="ref">[6,7]</sup></p></div>
 
 <h3>忘記給藥怎麼辦？</h3>
 <div class="card"><ul>
@@ -283,7 +302,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <p class="lead">每一種治療都可能有副作用。先了解要注意什麼，出現狀況時就能及早發現、及早處理。</p>
 
 <h3>💊 內科藥物（Methimazole、Carbimazole）</h3>
-<p>副作用<b>多出現在開始用藥的前 4–6 週</b>，3 個月後就比較少見；發生與否和劑量高低沒有明顯關係。<sup class="ref">[2]</sup></p>
+<p>副作用<b>多出現在開始用藥的前 4–6 週</b>，3 個月後就比較少見；發生與否和劑量高低沒有明顯關係。<sup class="ref">[3]</sup></p>
 <div class="se">
 <div class="se-col mild"><h4>常見、通常輕微</h4><ul>
 <li>嘔吐、食慾下降</li><li>精神不振</li><li>叫聲變多</li></ul>
@@ -295,24 +314,24 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <li>完全不吃、嚴重虛弱無力</li></ul>
 <p>出現這類副作用時，通常需要停藥並改用其他治療方式。<sup class="ref">[1]</sup></p></div>
 </div>
-<div class="tip">其他需要靠抽血才能發現的變化：<b>藥量過多造成的甲狀腺低下</b>、<b>原本被掩蓋的腎臟病浮現</b>。極少數貓咪可能出現肌肉無力（重症肌無力）。這些都會在回診抽血時一起評估。<sup class="ref">[2]</sup></div>
+<div class="tip">其他需要靠抽血才能發現的變化：<b>藥量過多造成的甲狀腺低下</b>、<b>原本被掩蓋的腎臟病浮現</b>。極少數貓咪可能出現肌肉無力（重症肌無力）。這些都會在回診抽血時一起評估。<sup class="ref">[3]</sup></div>
 
 <h3>☢️ 放射性碘治療</h3>
 <div class="card"><ul>
-<li><b>甲狀腺低下</b>：治療後一段時間內相當常見，多數是暫時的；少數持續偏低、或合併腎臟問題的貓咪，需要補充<b>甲狀腺素（levothyroxine）</b>。<sup class="ref">[2]</sup></li>
+<li><b>甲狀腺低下</b>：治療後一段時間內相當常見，多數是暫時的；少數持續偏低、或合併腎臟問題的貓咪，需要補充<b>甲狀腺素（levothyroxine）</b>。<sup class="ref">[3]</sup></li>
 <li><b>腎臟問題浮現</b>：甲亢控制後腎臟指數可能上升，需要追蹤。</li>
 <li><b>住院隔離</b>：治療後需依法規在專門機構隔離數天到數週，期間無法探視。</li></ul></div>
 
 <h3>🔪 外科手術</h3>
 <div class="card"><ul>
 <li><b>麻醉風險</b>：甲亢貓咪常合併心臟問題，術前需先用藥穩定。</li>
-<li><b>低血鈣</b>：副甲狀腺受到影響時發生，多為暫時，少數需要長期補鈣。<sup class="ref">[2]</sup></li>
+<li><b>低血鈣</b>：副甲狀腺受到影響時發生，多為暫時，少數需要長期補鈣。<sup class="ref">[3]</sup></li>
 <li><b>甲狀腺低下</b>：雙側切除後可能需要補充甲狀腺素。</li>
 <li>其他：<b>霍納氏症候群</b>（眼皮下垂、瞳孔變小）、喉部神經受損造成<b>聲音改變</b>、殘留的異位甲狀腺組織造成<b>復發</b>。</li></ul></div>
 
 <h3>🥣 限碘處方飲食</h3>
 <div class="card"><ul>
-<li><b>不愛吃</b>：部分貓咪會因為口味不習慣而不吃（最多約 12%）。<sup class="ref">[2]</sup></li>
+<li><b>不愛吃</b>：部分貓咪會因為口味不習慣而不吃（最多約 12%）。<sup class="ref">[3]</sup></li>
 <li><b>控制效果不一</b>：有些貓咪需要數個月才穩定，少數甲狀腺素始終降不下來。<sup class="ref">[1]</sup></li>
 <li><b>營養考量</b>：碳水較高、蛋白質較低，需留意老貓的肌肉量；長期使用的影響還不清楚。</li>
 <li>多貓家庭、會外出的貓咪、需要其他特殊飲食的貓咪，執行起來比較困難。</li></ul></div>
@@ -327,7 +346,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <div class="card c-center"><div class="emo">📝</div><h3>記錄食量、飲水量、嘔吐</h3><p>帶來回診可以幫助獸醫師判斷</p></div>
 <div class="card c-center"><div class="emo">🥫</div><h3>定時、定量給食</h3><p>避免亂換飼料、亂給零食</p></div>
 <div class="card c-center"><div class="emo">💊</div><h3>規律給藥</h3><p>每天固定時間，不漏藥</p></div>
-<div class="card c-center"><div class="emo">🩸</div><h3>定期抽血、量血壓</h3><p>依獸醫師建議回診追蹤</p></div>
+<div class="card c-center"><div class="emo">🩸</div><h3>定期抽血、量血壓</h3><p>依獸醫師建議回診追蹤，穩定後可討論延長回診時間</p></div>
 <div class="card c-center"><div class="emo">☎️</div><h3>有疑問就問</h3><p>不確定時先來電討論</p></div>
 </div>
 <div class="card" style="margin-top:16px"><ul>
@@ -337,18 +356,17 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 
 <h3>甲狀腺亢進醫得好嗎？</h3>
 <div class="card">
-<p style="margin-top:0">只要<b>及早診斷、選對適合的治療並規律追蹤</b>，大部分的貓咪都可以把甲狀腺素控制得很好，症狀改善、體重回升，生活品質也會變好喔！</p>
-<p style="margin-bottom:0">若放著不處理，長期可能傷害<b>心臟、血壓、腎臟</b>，所以越早治療越好。</p></div>
-<div class="tip">💚 照顧甲狀腺亢進的貓咪是一段長期的路，不用一個人煩惱，有疑問隨時和獸醫師討論 🐾</div>
+<p style="margin:0">只要<b>及早診斷、選對適合的治療並規律追蹤</b>，大部分的貓咪都可以把甲狀腺素控制得很好，症狀改善、體重回升，生活品質也會變好喔！</p></div>
 </div></section>
 
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="refs">參考文獻
 <ol>
 <li>Bugbee A, Rucinsky R, Cazabon S, et al. 2023 AAHA Selected Endocrinopathies of Dogs and Cats Guidelines. J Am Anim Hosp Assoc. 2023;59:113-135.</li>
-<li>Carney HC, Ward CR, Bailey SJ, et al. 2016 AAFP Guidelines for the Management of Feline Hyperthyroidism. J Feline Med Surg. 2016;18(5):400-416.</li>
 <li>Crossley VJ, Debnath A, Chang YM, Fowkes RC, Elliott J, Syme HM. Breed, coat color, and hair length as risk factors for hyperthyroidism in cats. J Vet Intern Med. 2017;31:1028-1034.</li>
+<li>Carney HC, Ward CR, Bailey SJ, et al. 2016 AAFP Guidelines for the Management of Feline Hyperthyroidism. J Feline Med Surg. 2016;18(5):400-416.</li>
 <li>Vaske H, Schermerhorn T, Armbrust L, Grauer GF. Diagnosis and management of feline hyperthyroidism: current perspectives. Vet Med (Auckl). 2014;5:85-96.</li>
+<li>Heseltine J. Hyperthyroidism in Animals. Merck Veterinary Manual (Professional Version). Full review May 2024.</li>
 <li>Plumb's® Drug Handouts: Methimazole（改寫精簡）.</li>
 <li>Plumb's® Drug Handouts: Carbimazole（改寫精簡）.</li>
 </ol></div>
