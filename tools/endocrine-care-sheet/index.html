@@ -80,7 +80,7 @@ textarea{min-height:70px}
 <fieldset><legend>其他備註</legend><div id="noteBox"></div><button type="button" class="btn ghost" id="addNote" style="margin-top:8px">＋ 新增備註</button></fieldset>
 
 </form>
-<div class="pw"><div class="act"><button class="btn hide" id="dl" type="button">下載 Word 檔</button><button class="btn hide" id="dlp" type="button">下載 PDF 檔</button><button class="btn ghost" id="rs" type="button">清空表單</button><span id="msg" role="status"></span></div>
+<div class="pw"><div class="act"><button class="btn hide" id="dl" type="button">下載 Word 檔</button><button class="btn hide" id="dlp" type="button">下載 PDF 檔</button><button class="btn ghost" id="rs" type="button" style="border-color:var(--red);color:var(--red)">一鍵清除所有資訊</button><span id="msg" role="status"></span></div>
 <div class="paper" id="paper" aria-live="polite"></div></div>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -166,7 +166,9 @@ $('addNote').onclick=()=>{S.notes.push('');drawForm();upd();const q=$('noteBox')
 $('addSym').onclick=()=>{S.symX.push({n:''});drawForm();upd()};
 $('addDone').onclick=()=>{S.done.push({l:'',subs:null,free:true,sel:[],c:true,n:'',d:''});drawForm();upd()};
 $('addPlan').onclick=()=>{S.plan.push({l:'',subs:null,free:true,sel:[],c:true,n:'',d:''});drawForm();upd()};
-$('rs').onclick=()=>{S={h:S.h,id:'',nm:'',dx:'',dt:today(),sym:mkSym(),symX:[],done:mkEx(),plan:mkEx(),doc:'翁子涵獸醫師',tx:'',rd:'',rt:'',rn:'',notes:['']};drawForm();upd();msg('已清空（醫院資訊保留）')};
+let rsT=0;$('rs').onclick=()=>{const b=$('rs');if(!rsT){b.textContent='再按一次，確定清除';b.style.background='var(--red)';b.style.color='#fff';rsT=setTimeout(()=>{rsT=0;b.textContent='一鍵清除所有資訊';b.style.background='';b.style.color='var(--red)'},3500);return}
+  clearTimeout(rsT);rsT=0;b.textContent='一鍵清除所有資訊';b.style.background='';b.style.color='var(--red)';
+  S={h:S.h,id:'',nm:'',dx:'',dt:today(),sym:mkSym(),symX:[],done:mkEx(),plan:mkEx(),doc:'翁子涵獸醫師',tx:'',rd:'',rt:'',rn:'',notes:['']};drawForm();upd();msg('已清除所有資訊（分院選擇保留）')};
 const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',4000)};
 // ---- docx
 const xe=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
