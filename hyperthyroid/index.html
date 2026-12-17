@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貓咪甲狀腺亢進｜毛路同行</title>
+<meta name="description" content="貓咪甲狀腺亢進衛教：成因、症狀比例、診斷、四種治療方式、內科藥物（Methimazole、Carbimazole）與各種治療副作用、居家照護。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="貓咪甲狀腺亢進｜毛路同行">
+<meta property="og:description" content="陪你看懂健康，伴牠一起走好每一步">
+<meta property="og:image" content="https://drjoyce.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+/* 甲亢頁 */
+.mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.c-center{text-align:center}.c-center .emo{font-size:30px;line-height:1.2}.c-center h3{margin:.3em 0 .1em}.c-center p{margin:0;color:var(--mute);font-size:15px}
+.freq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px;margin:14px 0;overflow-x:auto}
+.freq table{width:100%;border-collapse:collapse;font-size:15px}
+.freq th,.freq td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.freq thead th{color:var(--mute);font-size:13px;font-weight:500}
+.freq tr.grp th{background:var(--g2);color:var(--g);font-size:15px;border-radius:8px}
+.freq td:last-child{white-space:nowrap;width:46%;font-variant-numeric:tabular-nums}
+.freq .bar{display:inline-block;vertical-align:middle;width:calc(100% - 64px);max-width:220px;height:10px;border-radius:99px;margin-right:8px;
+ background:linear-gradient(90deg,var(--g) 0 calc(var(--lo)*1%),color-mix(in srgb,var(--g) 45%,transparent) calc(var(--lo)*1%) calc(var(--hi)*1%),var(--g2) calc(var(--hi)*1%))}
+.freq .src{font-size:12px;color:var(--mute);margin:8px 10px 0}
+.tx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px}
+.tx .card h3{margin-top:0;font-size:20px}.tx .sub{color:var(--mute);font-size:14px;margin:0 0 6px}
+.pro,.con{border-radius:12px;padding:10px 14px;margin-top:10px}
+.pro{background:var(--g2)}.con{background:var(--warn)}
+.pro>b:first-child,.con>b:first-child{display:block;margin-bottom:2px}.pro>b:first-child{color:var(--g)}.con>b:first-child{color:light-dark(#b45f06,#f0a54a)}
+.pro ul,.con ul{margin:0;padding-left:1.2em}
+.more{margin:10px 0 0;text-align:right}.more a{color:var(--g);font-weight:700}
+.se{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:10px 0}
+.se-col{border-radius:14px;padding:14px 18px}.se-col h4{margin:0 0 6px;font-size:16px}
+.se-col ul{margin:0;padding-left:1.2em}.se-col p{font-size:14px;margin:8px 0 0}
+.se-col.mild{background:var(--g2)}.se-col.mild h4{color:var(--g)}
+.se-col.severe{background:var(--warn);border:2px solid var(--warnline)}.se-col.severe h4{color:var(--red)}
+</style>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>貓咪甲狀腺亢進</b><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<nav aria-label="分頁"><div class="scroll">
+<a href="#learn">認識甲亢</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療方式</a><a href="#drugs">內科藥物</a><a href="#side">治療副作用</a><a href="#home">居家照護</a>
+</div></nav>
+
+<main>
+<!-- ============ 認識甲亢 ============ -->
+<section class="view band" id="v-learn"><div class="wrap">
+<h2>什麼是甲狀腺亢進？</h2>
+<p class="lead"><b>甲狀腺</b>位在脖子的氣管兩側，負責製造<b>甲狀腺素（T4、T3）</b>，就像身體的「🚗 油門」，控制全身的代謝速度。</p>
+<p class="p2">貓咪的甲狀腺亢進，是因為甲狀腺長出<b>良性的增生或腺瘤</b>，讓甲狀腺素分泌過多。身體就像一直踩著油門，<b>代謝太快，各個器官也被拖累</b>。</p>
+<p>這是<b>中老年貓最常見的內分泌疾病</b>之一，常見於 <b>10 歲以上</b>，不過 7 歲以後就有可能出現；惡性的甲狀腺癌則很少見。</p>
+
+<h3>為什麼會得到甲狀腺亢進呢？</h3>
+<p>真正的原因目前還沒有完全釐清，可能和<b>年齡、遺傳、環境與飲食中的各種因素</b>有關，<b>不是爸爸媽媽照顧不好造成的</b>喔！</p>
+<div class="cards">
+<div class="card c-center"><div class="emo">🎂</div><h3>年紀</h3><p>中老年貓最常見</p></div>
+<div class="card c-center"><div class="emo">🧬</div><h3>遺傳與體質</h3><p>可能影響甲狀腺細胞增生</p></div>
+<div class="card c-center"><div class="emo">🏠</div><h3>環境與飲食因素</h3><p>目前仍在研究，原因尚未確定</p></div>
+</div>
+<div class="tip">研究中觀察到可能相關的因素包括：<b>以罐頭為主食（尤其是魚、肝臟、內臟口味）</b>、罐頭內層的塑膠塗層、飲食中碘過高或過低，以及接觸殺蟲劑、除草劑、阻燃劑等；另外<b>長毛、非純種貓的風險較高</b>，緬甸貓、暹羅貓、波斯貓則較低。<sup class="ref">[3]</sup><br>不過這些多是相關性研究，並未證實因果，<b>請不用自責，也不需要自行改變飲食</b>喔！</div>
+<div class="next"><a href="#signs">下一頁：症狀 →</a></div>
+</div></section>
+
+<!-- ============ 症狀 ============ -->
+<section class="view band" id="v-signs"><div class="wrap">
+<h2>甲狀腺亢進會有什麼症狀？</h2>
+<p class="lead">症狀通常是<b>慢慢出現</b>的，很容易被當成「年紀大了」。可能出現一個到多個下列症狀：</p>
+<ul class="sym">
+<li><b>吃很多但越來越瘦</b>食慾變好、一直討食，體重卻持續下降。</li>
+<li><b>喝多、尿多</b>喝水量增加，貓砂結塊變大、變多。</li>
+<li><b>過動、焦躁、半夜大叫</b>比平常更坐不住、愛叫、愛晃來晃去，有些貓咪脾氣變差、變得有攻擊性。</li>
+<li><b>嘔吐、軟便或拉肚子</b>糞便量也可能變多。</li>
+<li><b>毛髮粗糙、凌亂</b>或過度理毛、掉毛。</li>
+<li><b>心跳很快、呼吸比較喘</b>聽診可能有心雜音；指甲也可能長得比較快。</li>
+<li><b>沒精神、不吃（淡漠型）</b>少數貓咪反而變得沒精神、食慾差，更容易被忽略。</li>
+<li><b>常同時發現高血壓</b>和甲狀腺亢進是否直接相關目前尚待釐清，所以獸醫師會幫貓咪量血壓。</li>
+</ul>
+
+<h3>各種症狀有多常見？</h3>
+<p>下表整理甲狀腺亢進貓咪出現各種症狀與檢查異常的比例。可以看出<b>「體重減輕」和「脖子摸得到腫大的甲狀腺」</b>是最常見的表現。</p>
+<div class="freq">
+<table>
+<thead><tr><th scope="col">症狀或檢查發現</th><th scope="col">出現比例</th></tr></thead>
+<tbody>
+<tr class="grp"><th colspan="2" scope="rowgroup">🏠 飼主在家觀察到的症狀</th></tr>
+<tr><td>體重減輕</td><td><span class="bar" style="--lo:85;--hi:95"></span>85–95%</td></tr>
+<tr><td>食慾增加、吃很多</td><td><span class="bar" style="--lo:60;--hi:75"></span>60–75%</td></tr>
+<tr><td>喝多、尿多</td><td><span class="bar" style="--lo:45;--hi:60"></span>45–60%</td></tr>
+<tr><td>活動力增加、焦躁不安</td><td><span class="bar" style="--lo:30;--hi:55"></span>30–55%</td></tr>
+<tr><td>嘔吐</td><td><span class="bar" style="--lo:30;--hi:45"></span>30–45%</td></tr>
+<tr><td>呼吸困難、呼吸急促或張口喘氣</td><td><span class="bar" style="--lo:20;--hi:35"></span>20–35%</td></tr>
+<tr><td>腹瀉</td><td><span class="bar" style="--lo:15;--hi:20"></span>15–20%</td></tr>
+<tr><td>糞便量變多</td><td><span class="bar" style="--lo:10;--hi:20"></span>10–20%</td></tr>
+<tr><td>食慾下降</td><td><span class="bar" style="--lo:5;--hi:10"></span>5–10%</td></tr>
+<tr><td>活動力下降</td><td><span class="bar" style="--lo:5;--hi:10"></span>5–10%</td></tr>
+<tr><td>虛弱無力</td><td><span class="bar" style="--lo:5;--hi:10"></span>5–10%</td></tr>
+<tr class="grp"><th colspan="2" scope="rowgroup">🩺 獸醫師身體檢查發現</th></tr>
+<tr><td>甲狀腺腫大（脖子摸得到）</td><td><span class="bar" style="--lo:80;--hi:95"></span>80–95%</td></tr>
+<tr><td>偏瘦（體態評分低）</td><td><span class="bar" style="--lo:60;--hi:70"></span>60–70%</td></tr>
+<tr><td>過動、靜不下來</td><td><span class="bar" style="--lo:50;--hi:65"></span>50–65%</td></tr>
+<tr><td>心跳過快</td><td><span class="bar" style="--lo:50;--hi:60"></span>50–60%</td></tr>
+<tr><td>心雜音</td><td><span class="bar" style="--lo:35;--hi:55"></span>35–55%</td></tr>
+<tr><td>毛髮凌亂、打結、脫毛</td><td><span class="bar" style="--lo:15;--hi:30"></span>15–30%</td></tr>
+<tr><td>奔馬律（心音異常）</td><td><span class="bar" style="--lo:15;--hi:25"></span>15–25%</td></tr>
+<tr><td>具攻擊性</td><td><span class="bar" style="--lo:10;--hi:15"></span>10–15%</td></tr>
+<tr><td>高血壓</td><td><span class="bar" style="--lo:10;--hi:15"></span>10–15%</td></tr>
+<tr><td>指甲長得比較快</td><td><span class="bar" style="--lo:5;--hi:10"></span>5–10%</td></tr>
+<tr><td>鬱血性心衰竭</td><td><span class="bar" style="--lo:1;--hi:2"></span>1–2%</td></tr>
+</tbody></table>
+<p class="src">比例為甲狀腺亢進貓咪中出現該症狀的百分比；綠色長條代表比例範圍。<!-- TABLE_SOURCE --></p>
+</div>
+
+<div class="alert">⚠️ <b>出現這些狀況請盡快就醫！</b><br>如果貓咪<b>呼吸困難、張口呼吸、突然後腳無力或癱瘓、突然看不見、不吃不喝或持續嘔吐</b>，可能是心臟、血壓或其他嚴重併發症，<b>需要緊急處理</b>！</div>
+<div class="next"><a href="#diagnosis">下一頁：診斷檢查 →</a></div>
+</div></section>
+
+<!-- ============ 診斷檢查 ============ -->
+<section class="view band" id="v-diagnosis"><div class="wrap">
+<h2>要怎麼知道是不是甲狀腺亢進？</h2>
+<p class="lead">獸醫師會依據症狀、觸診脖子，以及血液中的<b>總甲狀腺素（TT4）</b>來診斷。因為甲狀腺亢進會影響全身，通常會一起安排以下檢查：</p>
+<div class="cards">
+<div class="card"><h3>🩸 甲狀腺素檢查</h3><p>TT4 是最重要的指標。早期有一部分貓咪的數值會落在正常偏高，需要過幾週複檢，或加驗<b>游離甲狀腺素（fT4）</b>、<b>促甲狀腺素（TSH）</b>。fT4 在其他疾病時也可能偏高，要搭配判讀。</p></div>
+<div class="card"><h3>🫘 腎臟、肝臟與尿液檢查</h3><p>甲亢貓咪的肝指數常會偏高。腎指數則可能被「假性壓低」，治療後腎臟問題才浮現，所以治療前後都要評估。<sup class="ref">[1]</sup></p></div>
+<div class="card"><h3>❤️ 血壓與心臟檢查</h3><p>量血壓、聽診，必要時做心臟超音波與眼底檢查。</p></div>
+<div class="card"><h3>📷 其他檢查</h3><p>X 光、腹腔超音波等，排除其他同時存在的疾病。</p></div>
+</div>
+<div class="tip">貓咪若同時有其他疾病，甲狀腺素有時會被「壓低」，所以<b>一次正常不代表一定沒有</b>，獸醫師可能會建議過一段時間再追蹤。<sup class="ref">[1,2]</sup></div>
+<div class="next"><a href="#treat">下一頁：治療方式 →</a></div>
+</div></section>
+
+<!-- ============ 治療方式 ============ -->
+<section class="view band" id="v-treat"><div class="wrap">
+<h2>甲狀腺亢進要怎麼治療？</h2>
+<p class="lead">治療目標是<b>把甲狀腺素控制在正常範圍</b>、改善症狀，同時照顧好<b>腎臟、心臟、血壓</b>等其他器官。若放著不處理，甲狀腺亢進會持續傷害全身器官。<sup class="ref">[1]</sup></p>
+<p>目前有四種主要方式，沒有哪一種絕對最好，要依貓咪的<b>年紀、腎臟與心臟狀況、個性、家裡能否配合</b>，和獸醫師一起討論喔！</p>
+<div class="tx">
+<article class="card"><h3>💊 內科藥物</h3><p class="sub">每天口服，或塗抹在耳廓內側（經皮吸收）</p>
+<div class="pro"><b>優點</b><ul><li><b>可逆</b>、容易開始，短期費用較低</li><li>可以先觀察控制甲亢後腎臟的變化</li><li>手術前可先用藥穩定病情</li></ul></div>
+<div class="con"><b>需要留意</b><ul><li>需要<b>終生每天給藥</b>，長期累積費用較高</li><li>要定期抽血追蹤、調整劑量</li><li>藥物只是抑制甲狀腺素合成，<b>腺瘤仍可能慢慢變大</b></li></ul></div>
+<p class="more"><a href="#drugs">看藥物詳細介紹 →</a></p></article>
+<article class="card"><h3>☢️ 放射性碘治療</h3><p class="sub">注射一次放射性碘，破壞異常的甲狀腺組織</p>
+<div class="pro"><b>優點</b><ul><li>指引中的<b>首選治療</b>，治癒率超過 95%<sup class="ref">[1]</sup></li><li>不需要長期吃藥、不需要麻醉，也不需要特殊飲食</li></ul></div>
+<div class="con"><b>需要留意</b><ul><li>需在<b>有核准的專門機構</b>住院隔離一段時間</li><li>治療前須先確認腎臟狀況</li><li>少數貓咪治療後會變成甲狀腺低下，需要追蹤</li><li>短期花費較高</li></ul></div></article>
+<article class="card"><h3>🔪 外科手術</h3><p class="sub">切除病變的甲狀腺</p>
+<div class="pro"><b>優點</b><ul><li><b>有機會治癒</b></li></ul></div>
+<div class="con"><b>需要留意</b><ul><li>需要<b>麻醉</b>，術前要先用藥把病情穩定下來</li><li>可能傷到副甲狀腺（影響血鈣）、造成甲狀腺低下，或出現聲音改變、霍納氏症候群</li><li>殘留的異位甲狀腺組織可能復發，需要追蹤</li><li>短期花費較高</li></ul></div></article>
+<article class="card"><h3>🥣 限碘處方飲食</h3><p class="sub">只吃碘含量很低的處方飼料</p>
+<div class="pro"><b>優點</b><ul><li><b>不用吃藥</b>，適合不方便給藥的貓咪</li></ul></div>
+<div class="con"><b>需要留意</b><ul><li><b>必須只吃這種飲食</b>，其他食物、零食、營養品都會影響效果</li><li>有些貓咪需要數個月才穩定，少數無法回到正常</li><li><b>不是用來取代手術或放射性碘</b>，腺瘤仍可能慢慢變大</li><li>碳水較高、蛋白質較低，需留意老貓的肌肉量</li></ul></div></article>
+</div>
+<p style="font-size:14px;color:var(--mute)">費用依醫院與貓咪狀況不同，請直接詢問主治獸醫師。</p>
+
+<div class="alert">💡 <b>治療甲狀腺亢進，也要一起照顧腎臟</b><br>甲狀腺亢進會讓腎臟血流增加，<b>把病情控制好之後，原本被掩蓋的腎臟問題可能浮現</b>。即使治療前腎臟指數正常，治療後也可能出現變化。所以獸醫師會在治療前後追蹤腎臟指數，必要時調整治療方式，這是正常的流程喔！<b>確認腎臟穩定後</b>，才會考慮手術或放射性碘這類無法回復的治療。<sup class="ref">[1,2]</sup></div>
+<div class="next"><a href="#drugs">下一頁：內科藥物 →</a></div>
+</div></section>
+
+<!-- ============ 內科藥物 ============ -->
+<section class="view band" id="v-drugs"><div class="wrap">
+<h2>內科藥物詳細介紹</h2>
+<p class="lead">常用的抗甲狀腺藥物有 <b>Methimazole</b> 和 <b>Carbimazole</b>。兩種藥的作用相同，都是<b>抑制甲狀腺製造甲狀腺素</b>；Carbimazole 進到身體後會轉變成 Methimazole 發揮作用。</p>
+<p>藥物<b>無法治癒</b>甲狀腺亢進，但只要每天規律給藥，就能把病情控制得很好。</p>
+
+<div class="cards">
+<div class="card"><h3>💊 劑型與給藥方式</h3><ul>
+<li>有<b>錠劑、液劑</b>，也可以調製成<b>經皮凝膠</b>。</li>
+<li>給藥時間、頻次、是否隨餐，<b>請依獸醫師指示用藥</b>。</li>
+<li>錠劑可以藏在食物裡，掩蓋藥物的苦味；<b>糖衣錠請勿切開或壓碎</b>。</li>
+<li>液劑請用隨附的針筒量取。</li></ul></div>
+<div class="card"><h3>🐱 經皮凝膠怎麼用？</h3><ul>
+<li>戴上手套，塗在<b>耳廓內側</b>（無毛處）。</li>
+<li>每次<b>左右耳交替</b>塗抹。</li>
+<li>塗下一次之前，先把殘留結痂的藥物清乾淨。</li>
+<li>凝膠出現分離現象就不要使用。</li>
+<li>經皮給藥比較少引起腸胃不適，但吸收效果因貓而異，一樣需要抽血追蹤。<sup class="ref">[2]</sup></li></ul></div>
+</div>
+
+<div class="alert">🧤 <b>給藥的人要注意</b><br>抗甲狀腺藥物有<b>致畸胎</b>的風險。<b>懷孕、哺乳、備孕中</b>，或本身<b>甲狀腺功能偏低</b>的人，請避免接觸藥物。給藥、塗抹凝膠，以及清理用藥貓咪的<b>貓砂、嘔吐物</b>時，請戴拋棄式手套，結束後用肥皂洗手。<sup class="ref">[5,6]</sup></div>
+
+<h3>多久會看到效果？</h3>
+<ul class="sym">
+<li><b>約 1–3 週</b>甲狀腺素開始下降，多數貓咪 2–3 週內回到正常範圍。<sup class="ref">[2]</sup></li>
+<li><b>數週</b>吃很多、喝很多、過動等症狀慢慢改善，體重回升。</li>
+<li><b>停藥 24 小時內</b>藥效就會消失，所以要每天規律給藥，不可自行停藥。</li>
+</ul>
+
+<h3>回診追蹤</h3>
+<div class="card"><ul>
+<li><b>開始用藥或調整劑量後約 2–4 週</b>回診抽血，檢查甲狀腺素、血球、肝腎指數與尿液，確認藥效與身體耐受狀況。<sup class="ref">[1,2]</sup></li>
+<li>甲狀腺腺瘤會隨時間變化，<b>需要的藥量也可能跟著改變</b>，所以穩定後仍需依獸醫師安排定期追蹤。<sup class="ref">[1]</sup></li>
+<li>藥量過多可能造成<b>甲狀腺低下</b>，反而讓腎臟指數變差，這也是需要定期抽血的原因。</li></ul></div>
+
+<h3>哪些貓咪不適合使用？</h3>
+<div class="card"><ul>
+<li>對 Methimazole、Carbimazole 過敏，或過去用藥出現嚴重反應</li>
+<li>有自體免疫疾病，或<b>貧血、白血球或血小板過低、凝血異常</b></li>
+<li>懷孕或哺乳中的母貓</li>
+<li>肝臟或腎臟疾病的貓咪需要<b>謹慎使用</b>，請讓獸醫師知道</li></ul>
+<p style="margin-bottom:0">開始用藥前，也請告訴獸醫師貓咪正在使用的<b>所有藥物與保健品</b>。<sup class="ref">[5,6]</sup></p></div>
+
+<h3>忘記給藥怎麼辦？</h3>
+<div class="card"><ul>
+<li>想起來就補給，之後回到原本的時間。</li>
+<li>如果已經接近下一次給藥時間，就跳過漏掉的那次。</li>
+<li><b>不要一次給兩倍</b>。不確定時請打電話問醫院。</li></ul></div>
+
+<h3>保存與丟棄</h3>
+<div class="card"><ul>
+<li>以原包裝在<b>室溫、避光</b>保存，放在兒童和動物拿不到的地方。</li>
+<li>不要把藥倒進馬桶或水槽；用不完的藥不要留著或給別人用，可以帶回醫院詢問處理方式。</li></ul></div>
+<div class="next"><a href="#side">下一頁：治療副作用 →</a></div>
+</div></section>
+
+<!-- ============ 治療副作用 ============ -->
+<section class="view band" id="v-side"><div class="wrap">
+<h2>各種治療可能的副作用</h2>
+<p class="lead">每一種治療都可能有副作用。先了解要注意什麼，出現狀況時就能及早發現、及早處理。</p>
+
+<h3>💊 內科藥物（Methimazole、Carbimazole）</h3>
+<p>副作用<b>多出現在開始用藥的前 4–6 週</b>，3 個月後就比較少見；發生與否和劑量高低沒有明顯關係。<sup class="ref">[2]</sup></p>
+<div class="se">
+<div class="se-col mild"><h4>常見、通常輕微</h4><ul>
+<li>嘔吐、食慾下降</li><li>精神不振</li><li>叫聲變多</li></ul>
+<p>若症狀嚴重、持續或越來越糟，請聯絡獸醫師。改用經皮凝膠可能減少腸胃不適。<sup class="ref">[1]</sup></p></div>
+<div class="se-col severe"><h4>少見但嚴重：請先停藥並立即聯絡獸醫師</h4><ul>
+<li><b>臉部、脖子猛抓</b>，抓到破皮流血</li>
+<li><b>容易瘀青、出血</b>，或發燒（血球或血小板低下）</li>
+<li><b>皮膚、牙齦或眼白變黃</b>（肝臟異常）</li>
+<li>完全不吃、嚴重虛弱無力</li></ul>
+<p>出現這類副作用時，通常需要停藥並改用其他治療方式。<sup class="ref">[1]</sup></p></div>
+</div>
+<div class="tip">其他需要靠抽血才能發現的變化：<b>藥量過多造成的甲狀腺低下</b>、<b>原本被掩蓋的腎臟病浮現</b>。極少數貓咪可能出現肌肉無力（重症肌無力）。這些都會在回診抽血時一起評估。<sup class="ref">[2]</sup></div>
+
+<h3>☢️ 放射性碘治療</h3>
+<div class="card"><ul>
+<li><b>甲狀腺低下</b>：治療後一段時間內相當常見，多數是暫時的；少數持續偏低、或合併腎臟問題的貓咪，需要補充<b>甲狀腺素（levothyroxine）</b>。<sup class="ref">[2]</sup></li>
+<li><b>腎臟問題浮現</b>：甲亢控制後腎臟指數可能上升，需要追蹤。</li>
+<li><b>住院隔離</b>：治療後需依法規在專門機構隔離數天到數週，期間無法探視。</li></ul></div>
+
+<h3>🔪 外科手術</h3>
+<div class="card"><ul>
+<li><b>麻醉風險</b>：甲亢貓咪常合併心臟問題，術前需先用藥穩定。</li>
+<li><b>低血鈣</b>：副甲狀腺受到影響時發生，多為暫時，少數需要長期補鈣。<sup class="ref">[2]</sup></li>
+<li><b>甲狀腺低下</b>：雙側切除後可能需要補充甲狀腺素。</li>
+<li>其他：<b>霍納氏症候群</b>（眼皮下垂、瞳孔變小）、喉部神經受損造成<b>聲音改變</b>、殘留的異位甲狀腺組織造成<b>復發</b>。</li></ul></div>
+
+<h3>🥣 限碘處方飲食</h3>
+<div class="card"><ul>
+<li><b>不愛吃</b>：部分貓咪會因為口味不習慣而不吃（最多約 12%）。<sup class="ref">[2]</sup></li>
+<li><b>控制效果不一</b>：有些貓咪需要數個月才穩定，少數甲狀腺素始終降不下來。<sup class="ref">[1]</sup></li>
+<li><b>營養考量</b>：碳水較高、蛋白質較低，需留意老貓的肌肉量；長期使用的影響還不清楚。</li>
+<li>多貓家庭、會外出的貓咪、需要其他特殊飲食的貓咪，執行起來比較困難。</li></ul></div>
+<div class="next"><a href="#home">下一頁：居家照護 →</a></div>
+</div></section>
+
+<!-- ============ 居家照護 ============ -->
+<section class="view band" id="v-home"><div class="wrap">
+<h2>在家要注意什麼？</h2>
+<div class="cards mini">
+<div class="card c-center"><div class="emo">⚖️</div><h3>定期量體重</h3><p>每週固定時間、同一台秤</p></div>
+<div class="card c-center"><div class="emo">📝</div><h3>記錄食量、飲水量、嘔吐</h3><p>帶來回診可以幫助獸醫師判斷</p></div>
+<div class="card c-center"><div class="emo">🥫</div><h3>定時、定量給食</h3><p>避免亂換飼料、亂給零食</p></div>
+<div class="card c-center"><div class="emo">💊</div><h3>規律給藥</h3><p>每天固定時間，不漏藥</p></div>
+<div class="card c-center"><div class="emo">🩸</div><h3>定期抽血、量血壓</h3><p>依獸醫師建議回診追蹤</p></div>
+<div class="card c-center"><div class="emo">☎️</div><h3>有疑問就問</h3><p>不確定時先來電討論</p></div>
+</div>
+<div class="card" style="margin-top:16px"><ul>
+<li>吃<b>限碘處方飲食</b>的貓咪，<b>全家人都不要偷餵其他食物</b>；家裡有多隻貓時，請把牠們分開餵食。</li>
+<li>剛開始用藥的前幾週，會比較頻繁地抽血追蹤、調整藥量，穩定後再和獸醫師討論回診的間隔。</li>
+<li>給藥後如果出現<b>嘔吐、不吃、精神變差、臉或脖子猛抓破皮、皮膚或眼白變黃、容易瘀青</b>，請先暫停給藥並來電聯絡獸醫師。</li></ul></div>
+
+<h3>甲狀腺亢進醫得好嗎？</h3>
+<div class="card">
+<p style="margin-top:0">只要<b>及早診斷、選對適合的治療並規律追蹤</b>，大部分的貓咪都可以把甲狀腺素控制得很好，症狀改善、體重回升，生活品質也會變好喔！</p>
+<p style="margin-bottom:0">若放著不處理，長期可能傷害<b>心臟、血壓、腎臟</b>，所以越早治療越好。</p></div>
+<div class="tip">💚 照顧甲狀腺亢進的貓咪是一段長期的路，不用一個人煩惱，有疑問隨時和獸醫師討論 🐾</div>
+</div></section>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="refs">參考文獻
+<ol>
+<li>Bugbee A, Rucinsky R, Cazabon S, et al. 2023 AAHA Selected Endocrinopathies of Dogs and Cats Guidelines. J Am Anim Hosp Assoc. 2023;59:113-135.</li>
+<li>Carney HC, Ward CR, Bailey SJ, et al. 2016 AAFP Guidelines for the Management of Feline Hyperthyroidism. J Feline Med Surg. 2016;18(5):400-416.</li>
+<li>Crossley VJ, Debnath A, Chang YM, Fowkes RC, Elliott J, Syme HM. Breed, coat color, and hair length as risk factors for hyperthyroidism in cats. J Vet Intern Med. 2017;31:1028-1034.</li>
+<li>Vaske H, Schermerhorn T, Armbrust L, Grauer GF. Diagnosis and management of feline hyperthyroidism: current perspectives. Vet Med (Auckl). 2014;5:85-96.</li>
+<li>Plumb's® Drug Handouts: Methimazole（改寫精簡）.</li>
+<li>Plumb's® Drug Handouts: Carbimazole（改寫精簡）.</li>
+</ol></div>
+</div></div>
+</main>
+
+<footer>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+
+<script>
+{
+const views=['learn','signs','diagnosis','treat','drugs','side','home'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
+  for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
+  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+}
+</script>
+</body>
+</html>
