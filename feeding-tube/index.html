@@ -92,7 +92,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 .video:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
 .video .play{flex:none;width:52px;height:52px;border-radius:50%;background:#e0393e;color:#fff;display:grid;place-items:center;font-size:22px}
 .video b{display:block;font-size:17px}.video small{color:var(--mute)}
-.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),340px));gap:16px;justify-content:center}
+.photos{display:grid;grid-template-columns:minmax(0,75fr) minmax(0,129fr);gap:16px;align-items:start}
+@media(max-width:640px){.photos{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -162,7 +163,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 <h2>實際照片</h2>
 <div class="photos">
 <figure class="pic"><img src="img/ng-tube-photo.jpg" width="800" height="1067" alt="戴著頭套的貓咪，鼻孔放著一條細細的鼻餵管，管子沿著鼻樑固定在額頭上" loading="lazy"><figcaption>放置鼻餵管的貓咪</figcaption></figure>
-<!-- 食道餵管照片：待補（原照片有版權問題） -->
+<figure class="pic"><img src="img/e-tube-photo.jpg" width="1000" height="777" alt="虎斑白貓趴在照顧者腿上，脖子圍著布套，食道餵管從頸部接出，連著針筒緩緩灌入食泥" loading="lazy"><figcaption>透過食道餵管灌食泥的貓咪</figcaption></figure>
 </div>
 </div></section>
 </main>
