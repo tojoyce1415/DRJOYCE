@@ -307,8 +307,15 @@ details.q p{margin:0;padding:0 16px 14px}
 </style>
 <section class="view" id="v-monitor"><div class="band"><div class="wrap">
 <h2>居家照顧</h2>
-<div class="card dayrec"><h3>居家照顧紀錄</h3><p style="margin:0 0 6px">每天在家請記錄：</p><ul><li>吃了多少、喝了多少水</li><li>打針時間、劑量</li><li>血糖或葡萄糖數值</li><li>精神、體重、有無嘔吐</li><li>特殊狀況：洗澡、緊迫、運動、出遊或其他特殊狀況</li></ul></div>
+<div class="card dayrec"><h3>居家照顧紀錄</h3><p style="margin:0 0 12px">每天在家請記錄：</p><ul class="rec-tiles"><li style="--c:#fff6d6"><img src="/assets/icons/sun.svg" width="64" height="64" alt=""><span>精神</span></li><li style="--c:#e8f1fb"><img src="/assets/icons/scale.svg" width="64" height="64" alt=""><span>體重</span></li><li style="--c:#fdeee2"><img src="/assets/icons/bowl.svg" width="64" height="64" alt=""><span>進食量</span></li><li style="--c:#e3f3fb"><img src="/assets/icons/drop.svg" width="64" height="64" alt=""><span>飲水量</span></li><li style="--c:#fff1db"><img src="/assets/icons/warn.svg" width="64" height="64" alt=""><span>嘔吐</span></li><li style="--c:#efe8f8"><img src="/assets/icons/eye.svg" width="64" height="64" alt=""><span>便尿狀況</span></li><li style="--c:#e6f2d6"><img src="/assets/icons/chart.svg" width="64" height="64" alt=""><span>血糖或貼片數值紀錄</span></li><li style="--c:#fde8ec"><img src="/assets/icons/microscope.svg" width="64" height="64" alt=""><span>血酮或尿酮</span></li><li class="wide" style="--c:#f3efe6"><img src="/assets/icons/calendar.svg" width="64" height="64" alt=""><span><b>特殊狀況</b>洗澡、緊迫、運動、出遊或其他特殊狀況</span></li></ul></div>
 <style>
+.card ul.rec-tiles{padding:0;margin:0}.card .rec-tiles li{margin:0}
+.rec-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rec-tiles li{background:light-dark(var(--c),#2a3024);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:700;font-size:15px;line-height:1.4}
+.rec-tiles li img{width:40px;height:40px}
+.rec-tiles li.wide{grid-column:1/-1;flex-direction:row;justify-content:center;text-align:left;padding:12px 16px}
+.rec-tiles li.wide b{display:block}.rec-tiles li.wide span{font-weight:500}
+@media(max-width:700px){.rec-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dayrec{margin-bottom:16px}.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:14px;padding:18px 20px;margin:4px 0 22px}
 .rec img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
 .rec .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
