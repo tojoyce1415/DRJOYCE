@@ -37,7 +37,7 @@ textarea{min-height:70px}
 .fl{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
 .fl.d{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .hs{display:flex;flex-wrap:wrap;gap:8px}.hs button{font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}.hs button[aria-checked=true]{border-color:var(--g);background:var(--g);color:#fff}
-.sg{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:0 10px;background:#fbfdf8}.sg>summary{cursor:pointer;font-weight:700;color:var(--g);min-height:44px;display:flex;align-items:center}
+.sg{border:1px solid var(--line);border-radius:12px 8px 13px 9px/8px 13px 9px 12px;margin-bottom:8px;padding:0 10px}.sg>summary{cursor:pointer;font-weight:700;color:var(--g);min-height:44px;display:flex;align-items:center}
 .btn{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer;font-weight:700}
 .btn.ghost{background:#fff;color:var(--g)}
 .btn:disabled{opacity:.5}
@@ -53,6 +53,8 @@ textarea{min-height:70px}
 .paper .v{color:#980000;font-weight:700;text-decoration:underline}
 .paper .info{border:1px solid var(--pb);border-radius:8px;padding:8px 14px;background:#fff}
 .paper .rb{border:2px solid #c8323f;background:#fff5f5;border-radius:10px;padding:8px 14px;margin:14px 0 4px}.paper .ob{border-color:#E8913A;background:#FFF3E2}.paper .sm{font-size:12px;white-space:nowrap;overflow:hidden}.paper .none{color:#111;font-size:14px}
+.crayon{background-color:var(--c,#fbfdf8);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.42'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"),repeating-linear-gradient(118deg,rgba(120,90,60,0) 0 3px,rgba(120,90,60,.06) 3px 4px)}
+.paper .sgrid{display:grid;gap:10px;margin:6px 0 8px;align-items:start}.paper .sgc{padding:8px 12px 6px;border-radius:14px 9px 15px 8px/9px 15px 8px 14px;background-color:var(--c);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.42'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"),repeating-linear-gradient(118deg,rgba(120,90,60,0) 0 3px,rgba(120,90,60,.06) 3px 4px)}.paper .sgc .t{font-weight:700;margin-bottom:2px}.paper .sgc .l{margin:2px 0}.paper .sgrid.c3 .sgc{font-size:14px;padding:8px 9px 6px}
 .paper .ft{margin-top:18px;border-top:2px solid #A9D36E;padding-top:8px;font-size:14px}
 </style>
 <header><a class="home-link" href="https://drjoyce.vercel.app/" target="_blank" rel="noopener" style="color:#fff;font-size:14px;text-decoration:none;opacity:.95;display:inline-block;margin-bottom:6px">← 回到毛路同行首頁</a><h1>內分泌門診指示單</h1><p>勾選症狀與檢查，右邊即時產生給飼主的指示單；沒勾選、沒填的項目不會出現在指示單上。</p></header>
@@ -93,6 +95,7 @@ const SYMG=[{g:'庫欣氏症',l:['多喝水','多尿','食慾增加','喘氣（�
 {g:'狗甲狀腺低下',l:['體重增加','怕冷','嗜睡、活動力下降','對稱性掉毛','皮膚變黑或變厚','皮屑、反覆皮膚或耳朵感染','心跳偏慢','臉部表情看起來憂鬱、眼皮下垂']},
 {g:'貓甲狀腺亢進',l:['體重減輕但食慾好','多喝水、多尿','過動、躁動不安','嘔吐或腹瀉','夜間大聲叫','毛髮凌亂','喘氣或呼吸快','心跳快']},
 {g:'狗腎上腺低下症',l:['精神、食慾差','嘔吐','腹瀉','虛弱、發抖','多喝水、多尿','體重減輕','突然虛弱、倒下（需緊急就醫）']}];
+const CRY=['#F8D3D8','#CFE5F6','#FAEAB0','#D2EBC8','#E2D6F1'];
 const mkSym=()=>SYMG.map(x=>({g:x.g,o:!!x.o,items:x.l.map(l=>({l,c:false,n:''}))}));
 const EX=[{l:'理學檢查'},{l:'血壓測量'},{l:'血液檢查',subs:['全血球分析','生化10項','生化15項','鈉鉀氯離子','SDMA','總甲狀腺素','果糖胺','血酮','可體松'],other:true},{l:'尿液檢查',subs:['尿蛋白','尿比重','尿液試紙','尿渣檢查','尿液細菌培養']},{l:'胸腔X光檢查'},{l:'腹腔X光檢查'},{l:'腹腔超音波檢查'},{l:'心臟超音波檢查'},{l:'電腦斷層檢查'},{l:'內分泌檢查',subs:['尿液UCCR','LDDST','ACTH刺激試驗']},{l:'外送高階甲狀腺'},{l:'其他',free:true}];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -104,11 +107,11 @@ const inc=r=>!!r.c;
 function model(){
   const B=[];B.push({t:'logo'});B.push({t:'title',date:dfmt(S.dt)});
   B.push({t:'info',r:[...(S.doc.trim()?[[['門診醫師：','b'],[S.doc.trim(),'b']]]:[]),[['動物病歷號：','b'],[S.id.trim()||'____','b']],[['名字：','b'],[S.nm.trim()||'____','b']],[['目前診斷或懷疑疾病：','b'],[S.dx.trim()||'____','b']]]});
-  const sy=[];for(const g of S.sym){const it=g.items.filter(s=>s.c);if(!it.length)continue;sy.push([['【'+g.g+'】','b']]);const kf=l=>/^(多喝水|多尿|多喝水、多尿)$/.test(l)?'w':/皮|毛/.test(l)?'s':null;const mg=[];for(const s of it){const k=kf(s.l);const t=k&&mg.find(m=>m.k===k);if(t)t.a.push(s);else mg.push({k,a:[s]})}
-    for(const m of mg){const a=m.a,nn=a.filter(s=>s.n.trim());const lab=a.length>1?a.map(s=>s.l+(s.n.trim()?'（'+s.n.trim()+'）':'')).join('、'):a[0].l;const note=a.length>1?'':(nn[0]?nn[0].n.trim():'');sy.push([['☑ ',''],[lab,'b'],...(note?[['　'+note,'']]:[])])}}
+  const sy=[],grs=[];for(const g of S.sym){const it=g.items.filter(s=>s.c);if(!it.length)continue;const gl=[];grs.push({n:g.g,ci:S.sym.indexOf(g),lines:gl});const kf=l=>/^(多喝水|多尿|多喝水、多尿)$/.test(l)?'w':/皮|毛/.test(l)?'s':null;const mg=[];for(const s of it){const k=kf(s.l);const t=k&&mg.find(m=>m.k===k);if(t)t.a.push(s);else mg.push({k,a:[s]})}
+    for(const m of mg){const a=m.a,nn=a.filter(s=>s.n.trim());const lab=a.length>1?a.map(s=>s.l+(s.n.trim()?'（'+s.n.trim()+'）':'')).join('、'):a[0].l;const note=a.length>1?'':(nn[0]?nn[0].n.trim():'');gl.push([['☑ ',''],[lab,'b'],...(note?[['　'+note,'']]:[])])}}
   const ox=S.symX.filter(s=>s.n.trim());if(ox.length){sy.push([['【其他症狀】','b']]);for(const s of ox)sy.push([['☑ ',''],[s.n.trim(),'b']])}
   B.push({t:'h',text:'目前有的症狀'});
-  if(sy.length)sy.forEach(r=>B.push({t:'l',r}));else B.push({t:'none',text:'（尚未勾選）'});
+  if(grs.length)B.push({t:'sg',gs:grs});if(sy.length)sy.forEach(r=>B.push({t:'l',r}));if(!grs.length&&!sy.length)B.push({t:'none',text:'（尚未勾選）'});
   const rows=(arr,plan)=>{const o=[];for(const r of arr){if(!inc(r))continue;if(r.free&&!r.l.trim()&&!r.n.trim())continue;
     const lab=(r.free&&r.l==='其他'&&!r.n.trim()?'其他':r.l.trim())+(r.sel.length||(r.ot||'').trim()?'（'+r.sel.concat((r.ot||'').trim()?['其他：'+r.ot.trim()]:[]).join('、')+'）':'');
     const run=[['☑ ',''],[lab,'b']];if(plan&&r.d)run.push(['　日期：'+dfmt(r.d),'']);if(r.n.trim())run.push(['　'+r.n.trim(),'']);o.push(run)}return o};
@@ -129,6 +132,7 @@ function preview(B){let h='';for(const b of B){
   else if(b.t==='h')h+=`<div class="hd">${esc(b.text)}</div>`;
   else if(b.t==='box')h+=`<div class="rb${b.c==='o'?' ob':''}">${b.r.map(r=>`<div class="l">${runHtml(r)}</div>`).join('')}</div>`;
   else if(b.t==='sm')h+=`<div class="l sm">${runHtml(b.r)}</div>`;
+  else if(b.t==='sg'){const c=Math.min(3,b.gs.length);h+=`<div class="sgrid c${c}" style="grid-template-columns:repeat(${c},minmax(0,1fr))">${b.gs.map(g=>`<div class="sgc" style="--c:${CRY[g.ci%CRY.length]}"><div class="t">【${esc(g.n)}】</div>${g.lines.map(r=>`<div class="l">${runHtml(r)}</div>`).join('')}</div>`).join('')}</div>`}
   else if(b.t==='none')h+=`<div class="none">${esc(b.text)}</div>`;
   else if(b.t==='l')h+=`<div class="l">${runHtml(b.r)}</div>`}
   return h}
@@ -151,7 +155,7 @@ function rowHtml(r,i,k,plan){
 function drawForm(){
   $('id').value=S.id;$('nm').value=S.nm;$('dx').value=S.dx;$('dt').value=S.dt;$('dc').value=S.doc;$('tx').value=S.tx;$('rd').value=S.rd;$('rt').value=S.rt;$('rn').value=S.rn;
   $('noteBox').innerHTML=S.notes.map((v,i)=>`<div class="r" style="grid-template-columns:minmax(0,1fr)"><input type="text" aria-label="其他備註" placeholder="備註" data-k="notes" data-i="${i}" value="${esc(v)}"></div>`).join('');
-  $('symBox').innerHTML=S.sym.map((g,gi)=>`<details class="sg" data-gi="${gi}"${g.o?' open':''}><summary>${esc(g.g)}</summary>`+g.items.map((s,i)=>`<div class="r"><label class="cb"><input type="checkbox" data-k="sym" data-g="${gi}" data-i="${i}" data-f="c"${s.c?' checked':''}>${esc(s.l)}</label><input type="text" aria-label="補充說明" placeholder="補充說明" data-k="sym" data-g="${gi}" data-i="${i}" data-f="n" value="${esc(s.n)}"></div>`).join('')+`</details>`).join('')+
+  $('symBox').innerHTML=S.sym.map((g,gi)=>`<details class="sg crayon" style="--c:${CRY[gi%CRY.length]}" data-gi="${gi}"${g.o?' open':''}><summary>${esc(g.g)}</summary>`+g.items.map((s,i)=>`<div class="r"><label class="cb"><input type="checkbox" data-k="sym" data-g="${gi}" data-i="${i}" data-f="c"${s.c?' checked':''}>${esc(s.l)}</label><input type="text" aria-label="補充說明" placeholder="補充說明" data-k="sym" data-g="${gi}" data-i="${i}" data-f="n" value="${esc(s.n)}"></div>`).join('')+`</details>`).join('')+
    S.symX.map((s,i)=>`<div class="r"><span class="cb">其他症狀</span><input type="text" aria-label="其他症狀" placeholder="自行填寫症狀" data-k="symX" data-i="${i}" data-f="n" value="${esc(s.n)}"></div>`).join('');
   $('doneBox').innerHTML=S.done.map((r,i)=>rowHtml(r,i,'done',false)).join('');
   $('planBox').innerHTML=S.plan.map((r,i)=>rowHtml(r,i,'plan',true)).join('');
@@ -183,6 +187,12 @@ function docXml(B){let b='';for(const x of B){
   else if(x.t==='box'){const bd=['top','left','bottom','right'].map(k=>`<w:${k} w:val="single" w:sz="16" w:space="0" w:color="${x.c==='o'?'E8913A':'C8323F'}"/>`).join('');
     b+=`<w:p><w:pPr><w:spacing w:after="60"/></w:pPr></w:p><w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="9638"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="9638" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${x.c==='o'?'FFF3E2':'FFF5F5'}"/></w:tcPr>${x.r.map(r=>`<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${r.map(([t,s])=>xr(t,s,26)).join('')}</w:p>`).join('')}</w:tc></w:tr></w:tbl>`}
   else if(x.t==='sm')b+=`<w:p><w:pPr><w:spacing w:after="50"/></w:pPr>${x.r.map(([t,s])=>xr(t,s,Math.max(14,Math.min(26,Math.floor(fitPx(x.r.map(q=>q[0]).join(''),482)*.96*2))))).join('')}</w:p>`;
+  else if(x.t==='sg'){const c=Math.min(3,x.gs.length),cw=Math.floor(9638/c),fz=c===1?26:c===2?24:22,wb=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="48" w:space="0" w:color="FFFFFF"/>`).join('');
+    b+=`<w:p><w:pPr><w:spacing w:after="20"/></w:pPr></w:p><w:tbl><w:tblPr><w:tblW w:w="${cw*c}" w:type="dxa"/><w:tblBorders>${wb}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="140" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${Array(c).fill(`<w:gridCol w:w="${cw}"/>`).join('')}</w:tblGrid>`;
+    for(let i=0;i<x.gs.length;i+=c){b+='<w:tr><w:trPr><w:cantSplit/></w:trPr>';for(let k=0;k<c;k++){const g=x.gs[i+k];if(!g){b+=`<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr><w:p/></w:tc>`;continue}
+      b+=`<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${CRY[g.ci%CRY.length].slice(1)}"/></w:tcPr><w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${xr('【'+g.n+'】','b',fz,'000000')}</w:p>${g.lines.map(r=>`<w:p><w:pPr><w:spacing w:after="30" w:line="280" w:lineRule="auto"/></w:pPr>${r.map(([t,s])=>xr(t,s,fz)).join('')}</w:p>`).join('')}</w:tc>`}
+      b+='</w:tr>'}
+    b+='</w:tbl><w:p><w:pPr><w:spacing w:after="40"/></w:pPr></w:p>'}
   else if(x.t==='none')b+=`<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${xr(x.text,'',22,'000000')}</w:p>`;
   else if(x.t==='l')b+=`<w:p><w:pPr><w:spacing w:after="50" w:line="300" w:lineRule="auto"/></w:pPr>${x.r.map(([t,s])=>xr(t,s,26)).join('')}</w:p>`}
   b+='<w:p/>';
@@ -204,12 +214,21 @@ function renderPages(B,logo){const pages=[];let cv,ctx,y;
   const draw=(line,x,yy,sz)=>{let xx=x;for(const [ch,s,cw] of line){ctx.font=fnt(s,sz);ctx.fillStyle=s==='v'?'#980000':'#111';ctx.fillText(ch,xx,yy);if(s==='v')ctx.fillRect(xx,yy+5,cw,2);xx+=cw}};
   np();ctx.textBaseline='alphabetic';const W=PW-PM*2,SZ=26,LH=42;
   const ensure=h=>{if(y+h>PH-PM)np()};
+  const crayon=(x0,y0,w,h,col)=>{let sd=(Math.round(x0)*7+Math.round(y0)*13+Math.round(w))>>>0;const rnd=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296,j=()=>(rnd()-.5)*5;
+    const pts=[];for(let t=0;t<=w;t+=18)pts.push([x0+t+j(),y0+j()]);for(let t=0;t<=h;t+=18)pts.push([x0+w+j(),y0+t+j()]);for(let t=w;t>=0;t-=18)pts.push([x0+t+j(),y0+h+j()]);for(let t=h;t>=0;t-=18)pts.push([x0+j(),y0+t+j()]);
+    ctx.save();ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.clip();ctx.lineCap='round';
+    for(let i=0;i<w*h/90;i++){const x=x0+rnd()*w,y=y0+rnd()*h,l=10+rnd()*22;ctx.strokeStyle=rnd()<.5?'rgba(255,255,255,.30)':'rgba(120,90,60,.07)';ctx.lineWidth=1+rnd()*1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l*.55,y-l*.45);ctx.stroke()}
+    for(let i=0;i<w*h/60;i++){ctx.fillStyle='rgba(255,255,255,'+(.25+rnd()*.35)+')';ctx.fillRect(x0+rnd()*w,y0+rnd()*h,1+rnd()*1.5,1+rnd()*1.5)}ctx.restore()};
   for(const b of B){
     if(b.t==='logo'){const lh=96,lw=lh*LG().w/LG().h;ctx.drawImage(logo,PW-PM-lw,y,lw,lh);y+=lh+8}
     else if(b.t==='title'){ctx.font=`700 38px ${PF}`;const t1='內分泌門診指示單 ',w1=ctx.measureText(t1).width;ctx.font=`700 24px ${PF}`;const t2='('+b.date+')',w2=ctx.measureText(t2).width;const x0=(PW-w1-w2)/2;
       ctx.font=`700 38px ${PF}`;ctx.fillStyle='#111';ctx.fillText(t1,x0,y+36);ctx.font=`700 24px ${PF}`;ctx.fillStyle='#111';ctx.fillText(t2,x0+w1,y+36);y+=76}
     else if(b.t==='info'||b.t==='box'){const bx=b.t==='box';if(bx)y+=14;const ls=b.r.map(r=>layout(r,SZ,W-40)),n=ls.reduce((a,l)=>a+l.length,0),h=n*LH+24;ensure(h+10);if(bx){ctx.fillStyle=b.c==='o'?'#FFF3E2':'#FFF5F5';ctx.fillRect(PM,y,W,h)}ctx.strokeStyle=bx?(b.c==='o'?'#E8913A':'#C8323F'):T.pb;ctx.lineWidth=3;ctx.strokeRect(PM,y,W,h);let yy=y+12;for(const l of ls)for(const ln of l){draw(ln,PM+20,yy+LH-12,SZ);yy+=LH}y+=h+6}
     else if(b.t==='h'){ensure(LH*3);y+=18;ctx.fillStyle=T.pl;ctx.fillRect(PM,y,W,LH+10);ctx.fillStyle=T.pm;ctx.fillRect(PM,y,10,LH+10);ctx.font=`700 29px ${PF}`;ctx.fillStyle='#111';ctx.fillText(b.text,PM+26,y+LH-8);y+=LH+20}
+    else if(b.t==='sg'){const c=Math.min(3,b.gs.length),gap=14,cw=(W-gap*(c-1))/c,sz=c===1?26:c===2?23:20,lh=sz+14;
+      for(let i=0;i<b.gs.length;i+=c){const row=b.gs.slice(i,i+c).map(g=>({g,ls:[layout([['【'+g.n+'】','b']],sz,cw-30),...g.lines.map(r=>layout(r,sz,cw-30))]}));
+        const h=Math.max(...row.map(o=>o.ls.reduce((a,l)=>a+l.length,0)))*lh+34;ensure(h+12);y+=8;
+        row.forEach((o,k)=>{const x0=PM+k*(cw+gap);crayon(x0,y,cw,h,CRY[o.g.ci%CRY.length]);let yy=y+16;for(const ls of o.ls)for(const ln of ls){draw(ln,x0+15,yy+lh-12,sz);yy+=lh}});y+=h+6}y+=8}
     else if(b.t==='none'){ensure(LH);ctx.font=`400 22px ${PF}`;ctx.fillStyle='#111';ctx.fillText(b.text,PM+10,y+LH-12);y+=LH}
     else if(b.t==='sm'){const fz=Math.min(30,Math.floor(fitPx(b.r.map(q=>q[0]).join(''),W-20)*.99)),ls=layout(b.r,fz,W-20);for(const ln of ls){ensure(36);draw(ln,PM+10,y+28,fz);y+=36}y+=4}
     else if(b.t==='l'){const ls=layout(b.r,SZ,W-20);for(const ln of ls){ensure(LH);draw(ln,PM+10,y+LH-12,SZ);y+=LH}y+=4}}
