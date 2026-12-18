@@ -48,6 +48,7 @@
   a.paw{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;transition:transform .2s;opacity:.88}
   a.paw:hover,a.paw:focus-visible{transform:rotate(-12deg) scale(1.1);opacity:1}
   a.paw svg{width:26px;height:26px}
+  @media(max-width:700px){body{position:relative}a.paw{position:absolute;bottom:18px}footer{padding-bottom:84px!important}}
 
 /* 全站底圖 */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
