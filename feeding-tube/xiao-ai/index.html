@@ -77,6 +77,16 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px
 @media(max-width:520px){.profile{flex-direction:column;text-align:center}.duo.keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
 img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
 
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 </style>
 </head>
 <body>
