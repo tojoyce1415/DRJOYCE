@@ -98,7 +98,7 @@ const SYMG=[{g:'庫欣氏症',l:['多喝水','多尿','食慾增加','喘氣（�
 {g:'狗腎上腺低下症',l:['精神、食慾差','嘔吐','腹瀉','虛弱、發抖','多喝水、多尿','體重減輕','突然虛弱、倒下（需緊急就醫）']}];
 const CRY=['#F8D3D8','#CFE5F6','#FAEAB0','#D2EBC8','#E2D6F1'];
 const mkSym=()=>SYMG.map(x=>({g:x.g,o:!!x.o,items:x.l.map(l=>({l,c:false,n:''}))}));
-const EX=[{l:'理學檢查'},{l:'血壓測量'},{l:'血液檢查',subs:['全血球分析','生化10項','生化15項','鈉鉀氯離子','SDMA','總甲狀腺素','果糖胺','血酮','可體松'],other:true},{l:'尿液檢查',subs:['尿蛋白','尿比重','尿液試紙','尿渣檢查','尿液細菌培養']},{l:'胸腔X光檢查'},{l:'腹腔X光檢查'},{l:'腹腔超音波檢查'},{l:'心臟超音波檢查'},{l:'電腦斷層檢查'},{l:'內分泌檢查',subs:['尿液UCCR','LDDST','ACTH刺激試驗']},{l:'外送高階甲狀腺'},{l:'其他',free:true}];
+const EX=[{l:'理學檢查'},{l:'血壓測量'},{l:'血液檢查',subs:['全血球分析','生化10項','生化15項','鈉鉀氯離子','SDMA','總甲狀腺素','果糖胺','血酮','皮質醇'],other:true},{l:'尿液檢查',subs:['尿蛋白','尿比重','尿液試紙','尿渣檢查','尿液細菌培養']},{l:'胸腔X光檢查'},{l:'腹腔X光檢查'},{l:'腹腔超音波檢查'},{l:'心臟超音波檢查'},{l:'電腦斷層檢查'},{l:'內分泌檢查',subs:['尿液UCCR','LDDST','ACTH刺激試驗']},{l:'外送高階甲狀腺'},{l:'其他',free:true}];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const mkEx=()=>EX.map(e=>({l:e.l,subs:e.subs||null,other:!!e.other,ot:'',free:!!e.free,sel:[],c:false,n:'',d:''}));
 const loadH=()=>{try{const v=+localStorage.getItem('endoHosp');return v>=0&&v<3?v:0}catch(e){return 0}};
