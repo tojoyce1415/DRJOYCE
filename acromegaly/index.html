@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貓生長激素亢進症｜毛路同行</title>
+<meta name="description" content="貓生長激素亢進症（肢端肥大症）衛教：成因、症狀、IGF-1 檢查、治療方式、居家照護與低血糖處理。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="貓生長激素亢進症｜毛路同行">
+<meta property="og:description" content="陪你看懂健康，伴牠一起走好每一步">
+<meta property="og:image" content="https://drjoyce.vercel.app/acromegaly/img/gh-axis.jpg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child>*{border-bottom:0}.tbl thead th{background:var(--g2);color:var(--g)}
+.tbl ul{padding-left:1.2em;margin:0}.tbl li{margin:.2em 0}.tbl tbody th{width:19%}
+@media(max-width:700px){.tbl.stack thead{display:none}.tbl.stack tr,.tbl.stack th,.tbl.stack td{display:block;width:100%}.tbl.stack tbody th{background:var(--g2);color:var(--g);border-bottom:0}.tbl.stack tr:last-child>*:not(:last-child){border-bottom:1px solid var(--line)}.tbl.stack td::before{content:attr(data-t);display:block;font-weight:700;color:var(--g);font-size:14px}}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>貓生長激素亢進症</b><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<nav aria-label="分頁"><div class="scroll">
+<a href="#learn">認識疾病</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療與預後</a><a href="#home">居家照護</a>
+</div></nav>
+
+<main>
+<!-- ============ 認識疾病 ============ -->
+<section class="view band" id="v-learn"><div class="wrap">
+<h2>什麼是生長激素亢進症？</h2>
+<p class="lead"><b>生長激素亢進症（hypersomatotropism）</b>是身體長期製造<b>過多生長激素（GH）</b>的內分泌疾病，會造成兩個主要影響：</p>
+<div class="cards">
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/key.svg" width="64" height="64" alt="">胰島素變得不好用</h3><p>胰島素像一把鑰匙，負責打開細胞的門讓糖分進去；生長激素太多就像門鎖卡住了，血糖降不下來，容易演變成<b>糖尿病</b>。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">身體組織慢慢變大</h3><p>肝臟會製造更多<b>類胰島素生長因子-1（IGF-1）</b>，讓皮膚、骨骼、內臟增生。出現臉變寬、腳掌變大等外觀時，就是大家常聽到的「<b>肢端肥大症（acromegaly）</b>」。</p></div>
+</div>
+<figure class="pic" style="max-width:860px;margin:20px auto"><a href="img/gh-axis.jpg?v=1" target="_blank" rel="noopener"><img src="img/gh-axis.jpg?v=1" width="1536" height="1024" alt="貓咪腦部的下視丘與腦下垂體腫瘤位置，以及腦下垂體分泌生長激素後，刺激肝臟製造 IGF-1 造成組織器官過度生長、並造成胰島素阻抗與脂肪分解的示意圖"></a><figcaption>腦下垂體腫瘤分泌過多生長激素（GH），影響全身（點圖可放大）</figcaption></figure>
+
+<h3>為什麼會得到生長激素亢進症？</h3>
+<div class="card"><ul>
+<li>貓咪最主要的原因是<b>腦下垂體的良性腫瘤</b><sup class="ref">[1,2]</sup>，多見於 <b>6 歲以上的中老年貓</b>，公貓較多<sup class="ref">[2]</sup>。</li>
+<li>狗較少見，通常和黃體素刺激有關。</li></ul></div>
+
+<h3>糖尿病貓咪為什麼要特別注意？</h3>
+<p>依據 2025 年國際貓科照護協會（iCatCare）的糖尿病指引，<b>大約每 3–5 隻糖尿病貓咪，就有 1 隻有生長激素亢進症</b><sup class="ref">[1]</sup>；英國一項 1221 隻糖尿病貓咪的研究，推估比例約為四分之一<sup class="ref">[3]</sup>。不同地區的比例可能不同。</p>
+<ul class="sym">
+<li><b>約 75% 外觀看不出來</b>身體檢查和一般糖尿病貓咪沒有差別。<sup class="ref">[1]</sup></li>
+<li><b>不一定很難控制</b>有些貓咪的胰島素需求量並不高；也有少數貓咪沒有糖尿病。<sup class="ref">[1]</sup></li>
+</ul>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>不用等到血糖控制不好才檢查</b><br>以前多在胰島素打很多、血糖仍降不下來時才懷疑；新的指引建議獸醫師<b>和每一位糖尿病貓咪的飼主討論是否篩檢</b>。<sup class="ref">[1]</sup></div>
+<p>想了解糖尿病的照護，可以看 <a href="/diabetes/" style="color:var(--g);font-weight:700">糖尿病照護小幫手</a>。</p>
+<div class="next"><a href="#signs">下一頁：症狀 →</a></div>
+</div></section>
+
+<!-- ============ 症狀 ============ -->
+<section class="view band" id="v-signs"><div class="wrap">
+<h2>會有什麼症狀呢？</h2>
+<p class="lead">症狀通常是<b>慢慢出現</b>的，不容易發現，可以翻翻以前的照片比較看看。可能出現一個到多個下列症狀：</p>
+<ul class="sym">
+<li><b>喝多、尿多、一直討食</b>有些貓咪會餓到像永遠吃不飽。</li>
+<li><b>糖尿病控制不好，體重卻增加</b>這是重要線索，但也有不少貓咪會變瘦。<sup class="ref">[1,4]</sup></li>
+<li><b>外觀改變</b>臉變寬、下巴突出、牙縫變大、腳掌變大、肚子變大。</li>
+<li><b>打呼、呼吸聲變大</b>有些貓咪會關節不舒服、走路僵硬或有心臟問題。</li>
+<li><b>神經症狀（少數）</b>腫瘤較大時，可能出現精神改變、視力變差、繞圈或抽搐。</li>
+</ul>
+<div class="alert"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>出現這些狀況請立刻就醫！</b><br>呼吸困難、張口呼吸、抽搐、昏倒、非常虛弱，或不吃東西合併嘔吐，可能是心臟、呼吸道問題、低血糖或糖尿病酮酸中毒，<b>需要緊急處理</b>。</div>
+<div class="next"><a href="#diagnosis">下一頁：診斷檢查 →</a></div>
+</div></section>
+
+<!-- ============ 診斷檢查 ============ -->
+<section class="view band" id="v-diagnosis"><div class="wrap">
+<h2>要怎麼確診呢？</h2>
+<p class="lead">通常<b>先抽血檢驗 IGF-1</b>，再評估是否需要影像檢查。</p>
+<ol class="steps">
+<li><div><b class="t">什麼時候驗？</b>剛診斷糖尿病時，體內胰島素不足會讓 IGF-1 <b>假性偏低</b>，所以通常在糖尿病<b>開始治療約 4–8 週後</b>抽血。<sup class="ref">[1,5]</sup></div></li>
+<li><div><b class="t">抽血檢驗 IGF-1</b>數值代表的意義請看下方表格。每家實驗室的方法不同，需由獸醫師搭配症狀判讀。</div></li>
+<li><div><b class="t">電腦斷層（CT）或磁振造影（MRI）</b>確認腦下垂體有沒有變大、幫助選擇治療方式，需要麻醉。少數腫瘤太小，<b>影像正常也不能完全排除</b>。<sup class="ref">[1]</sup></div></li>
+<li><div><b class="t">檢查其他器官</b>血液、尿液、血壓、心臟與腹部超音波等，並排除庫欣氏症、甲狀腺亢進、感染等同樣會影響血糖的疾病。</div></li>
+</ol>
+<h3>IGF-1 數值怎麼看？</h3>
+<table class="tbl stack"><thead><tr><th scope="col">IGF-1（ng/mL）</th><th scope="col">代表什麼？</th><th scope="col">接下來怎麼做？</th></tr></thead><tbody>
+<tr><th scope="row">大於 1000</th><td data-t="代表什麼？"><b>非常可能</b>是生長激素亢進症<sup class="ref">[1,3]</sup></td><td data-t="接下來怎麼做？">討論影像檢查與治療方式</td></tr>
+<tr><th scope="row">700–1000</th><td data-t="代表什麼？"><b>灰色地帶</b>，還不能確定</td><td data-t="接下來怎麼做？">約 2 個月後再驗一次，或安排影像檢查<sup class="ref">[1,4]</sup></td></tr>
+<tr><th scope="row">小於 700</th><td data-t="代表什麼？">可能性較低，但不能完全排除</td><td data-t="接下來怎麼做？">若仍很可疑，再和獸醫師討論是否複驗</td></tr>
+</tbody></table>
+<div class="next"><a href="#treat">下一頁：治療與預後 →</a></div>
+</div></section>
+
+<!-- ============ 治療與預後 ============ -->
+<section class="view band" id="v-treat"><div class="wrap">
+<h2>要怎麼治療？</h2>
+<p class="lead">治療目標是<b>控制糖尿病、減少生長激素的影響、維持好的生活品質</b>。獸醫師會和您討論最適合的方式。</p>
+<table class="tbl stack"><thead><tr><th scope="col">治療方式</th><th scope="col">優點</th><th scope="col">需要注意</th></tr></thead><tbody>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/syringe.svg" width="64" height="64" alt="">胰島素注射</th><td data-t="優點"><ul><li>最容易開始，可改善多喝多尿</li><li>部分貓咪能維持不錯的生活品質</li></ul></td><td data-t="需要注意"><ul><li>不會讓腫瘤變小，IGF-1 仍會偏高</li><li>有些貓咪需要的劑量較高，<b>要小心低血糖</b></li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/pill.svg" width="64" height="64" alt="">口服藥<br>SGLT2 抑制劑</th><td data-t="優點"><ul><li>每天口服一次</li><li>小型研究顯示，單獨使用或搭配胰島素，<b>可能改善血糖控制</b><sup class="ref">[6]</sup></li></ul></td><td data-t="需要注意"><ul><li>研究數量還很少，<b>需經獸醫師審慎評估</b><sup class="ref">[1,5]</sup></li><li>和胰島素併用時，<b>低血糖風險非常高</b><sup class="ref">[5]</sup></li><li>可能發生<b>血糖正常的酮酸中毒</b></li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/brain.svg" width="64" height="64" alt="">抑制生長激素的藥物</th><td data-t="優點"><ul><li>不需麻醉</li><li><b>Pasireotide</b>（針劑）：可降低胰島素需求量<sup class="ref">[1,4]</sup></li><li><b>Cabergoline</b>（口服）：費用較低，部分貓咪改善，腫瘤較小者反應可能較好<sup class="ref">[7]</sup></li></ul></td><td data-t="需要注意"><ul><li>需經獸醫師審慎評估</li><li>Pasireotide 費用高，可能腸胃不適</li><li>Cabergoline 的研究結果不一致<sup class="ref">[4]</sup></li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/radiation.svg" width="64" height="64" alt="">放射線治療</th><td data-t="優點"><ul><li><b>可縮小腫瘤</b>，改善腫瘤壓迫造成的神經症狀</li><li>部分貓咪糖尿病會改善，甚至不再需要胰島素<sup class="ref">[1,8]</sup></li></ul></td><td data-t="需要注意"><ul><li>需轉診到有設備的機構，並需要多次麻醉</li><li>效果出現的時間不一定，IGF-1 常仍偏高，也可能復發</li></ul></td></tr>
+</tbody></table>
+<p>除了控制血糖，也要一起照顧<b>心臟、關節疼痛、血壓和腎臟</b>等問題，貓咪會更舒服喔！</p>
+<h3>醫得好嗎？</h3>
+<div class="card"><p style="margin:0">大多需要<b>長期照顧</b>，每隻貓咪的狀況差異很大。只要把血糖控制好、避免低血糖，並一起照顧心臟和關節，很多貓咪還是可以維持不錯的生活品質喔！</p></div>
+<div class="next"><a href="#home">下一頁：居家照護 →</a></div>
+</div></section>
+
+<!-- ============ 居家照護 ============ -->
+<section class="view band" id="v-home"><div class="wrap">
+<h2>在家要注意什麼呢？</h2>
+<div class="cards">
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/notepad.svg" width="64" height="64" alt="">每天記錄</h3><p>食量、喝水量、精神，並定期量體重。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/drop.svg" width="64" height="64" alt="">血糖監測</h3><p>血糖機或貼片式血糖監測儀。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/bowl.svg" width="64" height="64" alt="">定時、定量給食</h3><p>避免亂換飼料、額外給零食。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/video.svg" width="64" height="64" alt="">拍照、錄影</h3><p>記錄臉型、腳掌的變化和呼吸聲。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/calendar.svg" width="64" height="64" alt="">按時回診</h3><p>調整治療期間約每 2–4 週回診，穩定後依獸醫師建議追蹤。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/phone.svg" width="64" height="64" alt="">有疑問就問</h3><p>不確定時先來電討論。</p></div>
+</div>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>「還是很會吃」不一定代表血糖沒控制好</b><sup class="ref">[2]</sup><br>請搭配喝水量、體重和血糖紀錄一起看，<b>不要因為貓咪一直討食就自行增加胰島素</b>。</div>
+
+<h3>什麼是低血糖？該怎麼辦？</h3>
+<p>這個疾病讓胰島素的效果<b>每天高高低低</b>，治療有效後胰島素需求也可能突然下降，所以就算平常血糖很高，<b>還是可能發生低血糖</b><sup class="ref">[2]</sup>！</p>
+<p>可能的症狀：<b>看起來像喝醉一樣、瞳孔放大、走路搖晃、虛弱、發抖，甚至癲癇、昏迷</b>。</p>
+<ol class="steps">
+<li><div><b class="t">立即測量血糖</b>先確認是不是低血糖，記下數值。沒有血糖機時，有症狀就直接進行下一步。</div></li>
+<li><div><b class="t">意識清楚：趕快給吃的</b>給一些食物（罐頭或好消化的食物）。</div></li>
+<li><div><b class="t">不願意吃或無法進食：糖水塗牙齦</b>把糖水或蜂蜜水塗在牙齦上，不要硬灌，以免嗆到。</div></li>
+<li><div><b class="t">盡快就醫！</b>即使看起來恢復了，也請來電或回診讓獸醫師評估。</div></li>
+</ol>
+<div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>不確定的時候，先不要打胰島素！</b><br>如果貓咪沒有吃飯、吃完吐掉，或是不確定剛剛有沒有打進去，請<b>先不要打（也不要補打）胰島素</b>，並來電和獸醫師討論。</div>
+<p>照顧貓咪是一段長期的路，不用一個人煩惱，隨時和獸醫師討論喔！</p>
+</div></section>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="refs">參考文獻
+<ol>
+<li>Taylor S, Cannon M, Church D, et al. 2025 iCatCare consensus guidelines on the diagnosis and management of diabetes mellitus in cats. J Feline Med Surg. 2025;27(11):1098612X251399103.</li>
+<li>Church D, Niessen SJM. Acromegaly in cats. In: Rand J, ed. Clinical Endocrinology of Companion Animals. Wiley-Blackwell; 2013:427-435.</li>
+<li>Niessen SJM, Forcada Y, Mantis P, et al. Studying cat (Felis catus) diabetes: beware of the acromegalic imposter. PLoS One. 2015;10(5):e0127794.</li>
+<li>Scudder C, Church D. Feline comorbidities: hypersomatotropism-induced diabetes in cats. J Feline Med Surg. 2024;26(2):1098612X241226690.</li>
+<li>2026 AAHA Diabetes Management Guidelines for Cats. J Am Anim Hosp Assoc. 2026;62(3).</li>
+<li>Del Baldo F, Corsini A, Bresciani F, et al. Effects of velagliflozin in 8 cats with diabetes mellitus and hypersomatotropism. J Vet Intern Med. 2025;39(5):e70222.</li>
+<li>Miceli DD, García JD, Pompili GA, et al. Cabergoline treatment in cats with diabetes mellitus and hypersomatotropism. J Feline Med Surg. 2022;24(12):1238-1244.</li>
+<li>Wormhoudt TL, Boss MK, Lunn K, et al. Stereotactic radiation therapy for the treatment of functional pituitary adenomas associated with feline acromegaly. J Vet Intern Med. 2018;32(4):1383-1391.</li>
+</ol></div>
+</div></div>
+</main>
+
+<footer>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+
+<script>
+{
+const views=['learn','signs','diagnosis','treat','home'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
+  for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
+  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+}
+</script>
+</body>
+</html>
