@@ -29,6 +29,8 @@
   a.card{display:block;background:#fff;border-radius:16px;padding:20px;text-decoration:none;color:inherit;border:1px solid #e6eee1;transition:transform .15s,box-shadow .15s}
   a.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(61,110,20,.12)}
   .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--cream);color:#a0522d;margin-bottom:8px}
+  .tag.sp{margin-right:4px;background:#e8f0f7;color:#3a6a94}
+  .tag.sp.cat{background:#fbe9ef;color:#b0486a}
   .card h3{margin:0 0 6px;font-size:18px}
   .card p{margin:0;color:var(--muted);font-size:14px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
@@ -46,12 +48,12 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
   <h2>指示單</h2>
   <div class="grid">
     <a class="card" href="/tools/diabetes-care-sheet/">
-      <span class="tag">內分泌</span>
+      <span class="tag sp">狗</span><span class="tag sp cat">貓</span><span class="tag">內分泌</span>
       <h3>糖尿病居家照顧指示單</h3>
       <p>胰島素、餵食、血糖監測與低血糖處理，可下載 Word 或 PDF</p>
     </a>
     <a class="card" href="/tools/endocrine-care-sheet/">
-      <span class="tag">內分泌</span>
+      <span class="tag sp">狗</span><span class="tag sp cat">貓</span><span class="tag">內分泌</span>
       <h3>內分泌門診指示單</h3>
       <p>勾選目前症狀、已做與預計要做的檢查、回診提醒，可切換分院並下載 Word 或 PDF</p>
     </a>
@@ -60,7 +62,7 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
   <h2>吉米哈利衛教單下載</h2>
   <div class="grid">
     <div class="card">
-      <span class="tag">營養照護・PDF</span>
+      <span class="tag sp">狗</span><span class="tag sp cat">貓</span><span class="tag">營養照護・PDF</span>
       <h3>餵食管的使用時機和比較</h3>
       <p>鼻餵管與食道餵管的優缺點比較。請先選擇要印在衛教單上的分院</p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -80,7 +82,7 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
     s.addEventListener('change',u);u()})();
     </script>
     <div class="card">
-      <span class="tag">內分泌・PDF</span>
+      <span class="tag sp">狗</span><span class="tag">內分泌・PDF</span>
       <h3>狗腎上腺機能亢進症（庫欣氏症）</h3>
       <p>成因、好發族群、症狀、診斷檢查（UCCR、ACTH、LDDST）與治療方式。請先選擇要印在衛教單上的分院</p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -100,7 +102,7 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
     s.addEventListener('change',u);u()})();
     </script>
     <div class="card">
-      <span class="tag">內分泌・PDF</span>
+      <span class="tag sp cat">貓</span><span class="tag">內分泌・PDF</span>
       <h3>貓咪甲狀腺亢進</h3>
       <p>成因、症狀、診斷、四種治療方式比較與居家照護重點。請先選擇要印在衛教單上的分院</p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -120,7 +122,7 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
     s.addEventListener('change',u);u()})();
     </script>
     <div class="card">
-      <span class="tag">內分泌・PDF</span>
+      <span class="tag sp cat">貓</span><span class="tag">內分泌・PDF</span>
       <h3>貓生長激素亢進症（肢端肥大症）</h3>
       <p>成因、症狀、IGF-1 診斷檢查、治療方式比較、預後與低血糖處理。請先選擇要印在衛教單上的分院</p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -140,7 +142,7 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
     s.addEventListener('change',u);u()})();
     </script>
     <div class="card">
-      <span class="tag">內分泌・PDF</span>
+      <span class="tag sp">狗</span><span class="tag">內分泌・PDF</span>
       <h3>狗狗糖尿病</h3>
       <p>成因、症狀、診斷、胰島素治療、居家照顧與低血糖處置。請先選擇要印在衛教單上的分院</p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -160,7 +162,7 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
     s.addEventListener('change',u);u()})();
     </script>
     <div class="card">
-      <span class="tag">內分泌・PDF</span>
+      <span class="tag sp cat">貓</span><span class="tag">內分泌・PDF</span>
       <h3>貓咪糖尿病</h3>
       <p>成因、症狀、診斷、治療與緩解、SGLT2 抑制劑注意事項、低血糖處置。請先選擇要印在衛教單上的分院</p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -184,7 +186,7 @@ div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-deco
   <h2>中文藥物衛教單</h2>
   <div class="grid">
     <a class="card" href="/tools/drug-handouts/">
-      <span class="tag">藥物・PDF</span>
+      <span class="tag sp">狗</span><span class="tag sp cat">貓</span><span class="tag">藥物・PDF</span>
       <h3>中文藥物衛教單（可搜尋）</h3>
       <p>Methimazole、Carbimazole、Trilostane、Fludrocortisone、Levothyroxine、Cabergoline，可搜尋藥名或疾病，下載或列印給飼主</p>
     </a>
