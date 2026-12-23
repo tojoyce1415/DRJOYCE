@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聯絡我們｜毛路同行</title>
+<meta name="description" content="傳訊息給毛路同行：網站內容建議、錯誤回報、著作權問題。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.3;margin:0 0 .4em}p{margin:.5em 0}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0))}
+.top div{position:relative;display:flex;align-items:center;gap:14px;padding:22px max(5vw,16px)}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(60,90,30,.18)}
+.top b{display:block;font-size:19px;line-height:1.4}.top small{font-size:13px;color:#3d5a22;font-weight:500}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg)}.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top div{padding-top:48px;padding-bottom:48px}}
+main{max-width:640px;margin:0 auto;padding:clamp(22px,4vw,48px) 20px}
+.lead{font-size:17px;color:var(--mute)}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:14px 18px;margin:18px 0}.alert b{color:var(--red)}
+form,.ok{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px clamp(16px,4vw,28px);margin:18px 0}
+label{display:block;font-weight:700;margin-bottom:16px}
+input,textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 14px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px}
+textarea{min-height:180px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+[aria-invalid=true]{border-color:var(--red)}
+label em{display:block;font-style:normal;font-weight:500;font-size:14px;color:var(--red)}label em:empty{display:none}
+.hp{position:absolute;left:-9999px}
+button{font:inherit;font-weight:700;min-height:50px;padding:8px 32px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:light-dark(#fff,#141a13);cursor:pointer}button:disabled{opacity:.6;cursor:default}
+#st{font-weight:700;color:var(--red);margin:12px 0 0}#st:empty{display:none}
+.ok{border:2px solid var(--g);outline:0}.ok h2{color:var(--g)}
+.note{font-size:14px;color:var(--mute)}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div><img alt="毛路同行" src="/assets/logo.png"><span><b>聯絡我們</b><small>毛路同行 · 伴牠一起走好每一步</small></span></div></header>
+<main>
+<h2>有話想告訴我們嗎？</h2>
+<p class="lead">內容建議、錯誤回報或著作權問題，都歡迎留言。</p>
+<div class="alert"><b>牠現在不舒服嗎？</b><br>這裡不是即時訊息，也無法提供診斷。請直接聯絡您的獸醫師或就醫。</div>
+<form id="cf" novalidate>
+<label for="cname">名字<input id="cname" name="name" type="text" autocomplete="name" maxlength="60" required><em id="cname-e"></em></label>
+<label for="cmail">Email<input id="cmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required><em id="cmail-e"></em></label>
+<label for="ctitle">標題<input id="ctitle" name="subject" type="text" maxlength="100" required><em id="ctitle-e"></em></label>
+<label for="cbody">內文<textarea id="cbody" name="message" maxlength="4000" required></textarea><em id="cbody-e"></em></label>
+<div class="hp" aria-hidden="true"><input id="cbot" type="checkbox" name="botcheck" tabindex="-1"></div>
+<button type="submit" id="cgo">送出</button>
+<p id="st" role="alert"></p>
+</form>
+<p class="note">您填寫的內容會透過表單服務 Web3Forms 寄到站長信箱，只用來回覆您的訊息。請不要填寫身分證字號、信用卡等資料。</p>
+</main>
+<footer>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。</footer>
+<script>
+{
+// Web3Forms 的 Access Key（這組金鑰可以公開，不會顯示信箱）
+const KEY='c8c09f16-5f73-46ed-acbf-0c49f405aa49';
+const $=i=>document.getElementById(i),f=$('cf'),go=$('cgo'),st=$('st');
+const F=[['cname','請填寫名字。'],['cmail','請填寫正確的 Email，才能回覆您。'],['ctitle','請填寫標題。'],['cbody','請填寫內文。']];
+const check=([i,m])=>{const e=$(i),bad=!e.value.trim()||!e.validity.valid;e.setAttribute('aria-invalid',bad);e.setAttribute('aria-describedby',i+'-e');$(i+'-e').textContent=bad?m:'';return !bad};
+for(const x of F)$(x[0]).addEventListener('input',()=>{if($(x[0]).getAttribute('aria-invalid')==='true')check(x)});
+f.addEventListener('submit',async e=>{e.preventDefault();st.textContent='';
+ const bad=F.filter(x=>!check(x));if(bad.length){$(bad[0][0]).focus();return}
+ if($('cbot').checked)return;
+ if(!KEY){st.textContent='表單還沒開通，訊息沒有送出。';return}
+ go.disabled=true;go.textContent='傳送中…';
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,from_name:'毛路同行 網站留言',subject:'【毛路同行】'+$('ctitle').value.trim(),name:$('cname').value.trim(),email:$('cmail').value.trim(),message:$('cbody').value.trim()})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw 0;
+  const o=document.createElement('div');o.className='ok';o.tabIndex=-1;o.innerHTML='<h2>已經收到您的訊息</h2><p>謝謝您的留言。需要回覆時，會寄到您填寫的 Email。</p>';f.replaceWith(o);o.focus();
+ }catch{st.textContent='訊息沒有送出，請稍後再試一次。您填寫的內容還在。';go.disabled=false;go.textContent='送出'}
+});
+}
+</script>
+</body>
+</html>
