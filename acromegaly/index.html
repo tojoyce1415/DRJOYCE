@@ -105,6 +105,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 @media(min-width:760px){.duo{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:16px;align-items:stretch;margin:14px 0}
 .duo .cards{grid-template-columns:1fr;margin:0}.duo .card{display:flex;flex-direction:column;justify-content:center}.duo .pic{max-width:none;margin:0}
 .duo.mech{grid-template-columns:minmax(0,1fr) 312px}.duo.mech .pic{align-self:start}.duo .sym{grid-template-columns:1fr;gap:9px;margin:0}.duo .sym li{padding:7px 18px;align-content:center}}
+.h3b{font-size:clamp(20px,2.6vw,26px);margin-top:1.6em}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -119,21 +120,27 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <!-- ============ 認識疾病 ============ -->
 <section class="view band" id="v-learn"><div class="wrap">
 <h2>什麼是生長激素亢進症？</h2>
-<p class="lead"><b>生長激素亢進症（hypersomatotropism）</b>是身體長期製造<b>過多生長激素（GH）</b>的內分泌疾病，會造成兩個主要影響：</p>
 <div class="duo">
-<div class="cards">
-<div class="card"><h3><img class="emo-ic" src="/assets/icons/cross.svg" width="64" height="64" alt="">胰島素作用不佳</h3><p>造成胰島素無法良好作用，血糖升高（<b>胰島素阻抗</b>）及增加<b>分解脂肪</b>。</p></div>
-<div class="card"><h3><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">組織器官過度生長</h3><p>肝臟會製造更多<b>類胰島素生長因子-1（IGF-1）</b>，讓皮膚、骨骼、內臟增生。出現臉變寬、腳掌變大等外觀時，就是大家常聽到的「<b>肢端肥大症（acromegaly）</b>」。</p></div>
-</div>
-<figure class="pic"><a href="img/cat-pituitary.jpg?v=1" target="_blank" rel="noopener"><img src="img/cat-pituitary.jpg?v=1" width="606" height="620" alt="貓咪腦部剖面圖，標示下視丘與腦下垂體腫瘤的位置"></a><figcaption>腦下垂體腫瘤的位置：大腦下方、下視丘旁</figcaption></figure>
-</div>
-
+<div class="txt"><p class="lead"><b>生長激素亢進症（hypersomatotropism）</b>是身體長期製造<b>過多生長激素（GH）</b>的內分泌疾病。</p>
 <h3>為什麼會得到生長激素亢進症？</h3>
 <div class="card"><ul>
 <li>貓咪最主要的原因是<b>腦下垂體的良性腫瘤</b><sup class="ref">[1,2]</sup>，多見於 <b>6 歲以上的中老年貓</b>，公貓較多<sup class="ref">[2]</sup>。</li>
 <li>狗較少見，通常和黃體素刺激有關。</li></ul></div>
+</div>
+<figure class="pic"><a href="img/cat-pituitary.jpg?v=1" target="_blank" rel="noopener"><img src="img/cat-pituitary.jpg?v=1" width="606" height="620" alt="貓咪腦部剖面圖，標示下視丘與腦下垂體腫瘤的位置"></a><figcaption>腦下垂體腫瘤的位置：大腦下方、下視丘旁</figcaption></figure>
+</div>
 
-<h3>糖尿病貓咪為什麼要特別注意？</h3>
+<h3 class="h3b">生長激素分泌過多會怎麼樣呢？</h3>
+<p>生長激素分泌過多主要會造成<b>兩個影響</b>：</p>
+<div class="duo mech">
+<div class="cards">
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/cross.svg" width="64" height="64" alt="">胰島素作用不佳</h3><p>造成胰島素無法良好作用，血糖升高（<b>胰島素阻抗</b>）及增加<b>分解脂肪</b>。</p></div>
+<div class="card"><h3><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">組織器官過度生長</h3><p>肝臟會製造更多<b>類胰島素生長因子-1（IGF-1）</b>，讓皮膚、骨骼、內臟增生。出現臉變寬、腳掌變大等外觀時，就是大家常聽到的「<b>肢端肥大症（acromegaly）</b>」。</p></div>
+</div>
+<figure class="pic"><a href="img/gh-mechanism.jpg?v=1" target="_blank" rel="noopener"><img src="img/gh-mechanism.jpg?v=1" width="1013" height="1124" alt="腦下垂體腫瘤大量分泌生長激素，刺激肝臟製造 IGF-1 造成心臟、骨骼、腳掌、腎臟、肌肉過度生長，並造成胰島素阻抗與分解脂肪"></a><figcaption>生長激素過多對身體的影響（點圖可放大）<br>虛線是原本的回饋調控</figcaption></figure>
+</div>
+
+<h3 class="h3b">糖尿病貓咪為什麼要特別注意？</h3>
 <p>依據 2025 年國際貓科照護協會（iCatCare）的糖尿病指引，<b>大約每 3–5 隻糖尿病貓咪，就有 1 隻有生長激素亢進症</b><sup class="ref">[1]</sup>；英國一項 1221 隻糖尿病貓咪的研究，推估比例約為四分之一<sup class="ref">[3]</sup>。需注意不同地區的盛行率可能不同，但這暗示著本疾病並不少見，特別注意的是：</p>
 <ul class="sym hl">
 <li><b>約 75% 外觀看不出來</b>身體檢查和一般糖尿病貓咪沒有差別。<sup class="ref">[1]</sup></li>
@@ -148,7 +155,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-signs"><div class="wrap">
 <h2>會有什麼症狀呢？</h2>
 <p class="lead">症狀通常是<b>慢慢出現</b>的，不容易發現，可以翻翻以前的照片比較看看。可能出現一個到多個下列症狀：</p>
-<div class="duo mech">
 <ul class="sym">
 <li><b>喝多、尿多、一直討食</b>有些貓咪會餓到像永遠吃不飽。</li>
 <li><b>糖尿病控制不好，體重卻增加</b>這是重要線索，但也有不少貓咪會變瘦。<sup class="ref">[1,4]</sup></li>
@@ -156,8 +162,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li><b>打呼、呼吸聲變大</b>有些貓咪會關節不舒服、走路僵硬或有心臟問題。</li>
 <li><b>神經症狀（少數）</b>腫瘤較大時，可能出現精神改變、視力變差、繞圈或抽搐。</li>
 </ul>
-<figure class="pic"><a href="img/gh-mechanism.jpg?v=1" target="_blank" rel="noopener"><img src="img/gh-mechanism.jpg?v=1" width="1013" height="1124" alt="腦下垂體腫瘤大量分泌生長激素，刺激肝臟製造 IGF-1 造成心臟、骨骼、腳掌、腎臟、肌肉過度生長，並造成胰島素阻抗與分解脂肪"></a><figcaption>生長激素過多如何造成這些症狀（點圖可放大）<br>虛線是原本的回饋調控</figcaption></figure>
-</div>
 <div class="alert"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>出現這些狀況請立刻就醫！</b><br>呼吸困難、張口呼吸、抽搐、昏倒、非常虛弱，或不吃東西合併嘔吐，可能是心臟、呼吸道問題、低血糖或糖尿病酮酸中毒，<b>需要緊急處理</b>。</div>
 <div class="next"><a href="#diagnosis">下一頁：診斷檢查 →</a></div>
 </div></section>
