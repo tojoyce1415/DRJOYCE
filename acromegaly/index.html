@@ -103,7 +103,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .sym.hl li b{color:light-dark(#8A5200,#ffc977)}
 .duo .pic{max-width:460px;margin:20px auto}
 @media(min-width:760px){.duo{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:16px;align-items:stretch;margin:14px 0}
-.duo .cards{grid-template-columns:1fr;margin:0}.duo .card{display:flex;flex-direction:column;justify-content:center}.duo .pic{max-width:none;margin:0}}
+.duo .cards{grid-template-columns:1fr;margin:0}.duo .card{display:flex;flex-direction:column;justify-content:center}.duo .pic{max-width:none;margin:0}
+.duo.mech{grid-template-columns:minmax(0,1fr) 312px}.duo.mech .pic{align-self:start}.duo .sym{grid-template-columns:1fr;gap:9px;margin:0}.duo .sym li{padding:7px 18px;align-content:center}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -147,6 +148,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-signs"><div class="wrap">
 <h2>會有什麼症狀呢？</h2>
 <p class="lead">症狀通常是<b>慢慢出現</b>的，不容易發現，可以翻翻以前的照片比較看看。可能出現一個到多個下列症狀：</p>
+<div class="duo mech">
 <ul class="sym">
 <li><b>喝多、尿多、一直討食</b>有些貓咪會餓到像永遠吃不飽。</li>
 <li><b>糖尿病控制不好，體重卻增加</b>這是重要線索，但也有不少貓咪會變瘦。<sup class="ref">[1,4]</sup></li>
@@ -154,8 +156,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li><b>打呼、呼吸聲變大</b>有些貓咪會關節不舒服、走路僵硬或有心臟問題。</li>
 <li><b>神經症狀（少數）</b>腫瘤較大時，可能出現精神改變、視力變差、繞圈或抽搐。</li>
 </ul>
-<h3>為什麼會出現這些症狀？</h3>
-<figure class="pic" style="max-width:620px;margin:20px auto"><a href="img/gh-mechanism.jpg?v=1" target="_blank" rel="noopener"><img src="img/gh-mechanism.jpg?v=1" width="1013" height="1124" alt="腦下垂體腫瘤大量分泌生長激素，刺激肝臟製造 IGF-1 造成心臟、骨骼、腳掌、腎臟、肌肉過度生長，並造成胰島素阻抗與分解脂肪"></a><figcaption>腦下垂體腫瘤大量分泌生長激素（GH），造成組織器官過度生長、胰島素阻抗與分解脂肪。虛線是原本的回饋調控。點圖可放大。</figcaption></figure>
+<figure class="pic"><a href="img/gh-mechanism.jpg?v=1" target="_blank" rel="noopener"><img src="img/gh-mechanism.jpg?v=1" width="1013" height="1124" alt="腦下垂體腫瘤大量分泌生長激素，刺激肝臟製造 IGF-1 造成心臟、骨骼、腳掌、腎臟、肌肉過度生長，並造成胰島素阻抗與分解脂肪"></a><figcaption>生長激素過多如何造成這些症狀（點圖可放大）<br>虛線是原本的回饋調控</figcaption></figure>
+</div>
 <div class="alert"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>出現這些狀況請立刻就醫！</b><br>呼吸困難、張口呼吸、抽搐、昏倒、非常虛弱，或不吃東西合併嘔吐，可能是心臟、呼吸道問題、低血糖或糖尿病酮酸中毒，<b>需要緊急處理</b>。</div>
 <div class="next"><a href="#diagnosis">下一頁：診斷檢查 →</a></div>
 </div></section>
