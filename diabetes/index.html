@@ -50,7 +50,7 @@ nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img id="logo" alt="毛路同行" src="/assets/logo.png"></a><div><b>糖尿病照護小幫手</b><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識糖尿病</a><a href="#inject">胰島素注射</a><a href="#drugs">常用胰島素</a><a href="#sglt2">SGLT2i 口服藥</a><a href="#monitor">居家照顧</a>
+<a href="#learn">認識糖尿病</a><a href="#inject">胰島素注射</a><a href="#drugs">常用胰島素</a><a href="#sglt2">SGLT2i 口服藥</a><a href="#monitor">居家照顧</a><a href="#hypo">低血糖緊急處置</a>
 </div></nav>
 
 <!-- ============ 認識糖尿病 ============ -->
@@ -387,13 +387,33 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <div class="conv"><label>mg/dL<input id="cv_mg" type="number" inputmode="decimal" value="70"></label><span class="eq">=</span><label>mmol/L<input id="cv_mm" type="number" inputmode="decimal" step="0.1" value="3.9"></label></div>
 </div></div></section>
 
+
+<!-- ============ 低血糖緊急處置 ============ -->
+<section class="view" id="v-hypo"><div class="band"><div class="wrap">
+<h2>低血糖緊急處置</h2>
+<p style="color:var(--mute);max-width:46em">低血糖比高血糖更容易造成立即性的危險。先記住下面四個步驟，萬一遇到才不會慌。</p>
+<div class="alert"><b>低血糖可能出現的症狀</b><br><b>不正常的害怕、躲藏、看起來像喝醉了一樣、瞳孔放大、搖晃、虛弱、發抖、扭曲，甚至癲癇、昏迷</b>。</div>
+<ol class="steps">
+<li><div><b class="t">立即測量血糖</b>先確認是不是低血糖，並記下數值。</div></li>
+<li><div><b class="t">意識清楚：趕快給吃的</b>餵少量高碳水食物，例如白飯、麵包、義大利麵或平常的食物。</div></li>
+<li><div><b class="t">不願意吃或無法進食：玉米糖漿塗牙齦</b>用棉花棒或針筒，把玉米糖漿塗在牙齦上（狗狗約 1–2 茶匙、貓咪約 1 茶匙；沒有的話可用糖漿、蜂蜜）。<b>不要硬灌，也不要把手指伸進嘴巴</b>，以免嗆到或被咬傷。</div></li>
+<li><div><b class="t">盡快就醫</b>即使看起來恢復了，也請來電或回診讓獸醫師評估。</div></li>
+</ol>
+<div class="alert"><b>不確定的時候，先不要打胰島素</b><br>
+<b>狗狗</b>：吃不到一半的餐量，只打一半的劑量；完全沒吃、吃完吐掉，或不確定剛剛有沒有打進去，先不要打（也不要補打），請來電討論。<br>
+<b>貓咪</b>：沒有吃飯、吃完吐掉，或不確定剛剛有沒有打進去，先不要打（也不要補打），請來電討論。</div>
+<div class="cards">
+<div class="card"><h3>貓咪特別提醒</h3><p>貓咪逐漸進入緩解時，原本的胰島素劑量可能變得太多，更容易發生低血糖，請規律監測血糖。</p></div>
+<div class="card"><h3>使用 SGLT2 抑制劑的貓咪</h3><p>低血糖風險很低，但要注意酮酸中毒：血糖正常時也可能發生。食慾下降、嘔吐、精神變差時請立即停藥並回診。</p></div>
+</div>
+</div></div></section>
 </main>
 <footer style="text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)">© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
 // ---------- routing ----------
-const views=['learn','inject','drugs','sglt2','monitor'];
+const views=['learn','inject','drugs','sglt2','monitor','hypo'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
   for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
   for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page');
