@@ -88,6 +88,26 @@
     function u(){var k=s.value,n=s.options[s.selectedIndex].text,f='/tools/handouts/feline-hyperthyroidism-'+k+'.pdf';d.href=f;d.download='衛教單-貓咪甲狀腺亢進-'+n+'.pdf';o.href=f}
     s.addEventListener('change',u);u()})();
     </script>
+    <div class="card">
+      <span class="tag">內分泌・PDF</span>
+      <h3>貓生長激素亢進症（肢端肥大症）</h3>
+      <p>成因、症狀、IGF-1 診斷檢查、治療方式比較、預後與低血糖處理。請先選擇要印在衛教單上的分院</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <select id="acroBranch" aria-label="選擇分院" style="flex:1 1 150px;padding:8px 10px;border:1px solid #cfd9c6;border-radius:10px;font:inherit;font-size:14px;background:#fff">
+          <option value="jimi">吉米哈利動物醫院</option>
+          <option value="gaze">凝視犬貓專科醫院</option>
+          <option value="dogist">狗意思犬專科醫院</option>
+          <option value="catism">凱特森貓專科醫院</option>
+        </select>
+        <a id="acroDl" href="/tools/handouts/feline-acromegaly-jimi.pdf" download="衛教單-貓生長激素亢進症-吉米哈利動物醫院.pdf" style="padding:8px 16px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-size:14px;font-weight:500">下載 PDF</a>
+        <a id="acroOpen" href="/tools/handouts/feline-acromegaly-jimi.pdf" target="_blank" rel="noopener" style="padding:8px 16px;border-radius:10px;background:var(--green-soft);color:var(--green);text-decoration:none;font-size:14px;font-weight:500">開啟列印</a>
+      </div>
+    </div>
+    <script>
+    (function(){var s=document.getElementById('acroBranch'),d=document.getElementById('acroDl'),o=document.getElementById('acroOpen');
+    function u(){var k=s.value,n=s.options[s.selectedIndex].text,f='/tools/handouts/feline-acromegaly-'+k+'.pdf';d.href=f;d.download='衛教單-貓生長激素亢進症-'+n+'.pdf';o.href=f}
+    s.addEventListener('change',u);u()})();
+    </script>
   </div>
 
   <h2>其他實用工具</h2>
