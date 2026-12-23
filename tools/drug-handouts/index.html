@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文藥物衛教單｜門診小工具｜毛路同行</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#3D6E14;--green-soft:#e6f2d6;--pink:#E07A8F;--cream:#fff3e2;--bg:#f6f8f2;--ink:#2b2b2b;--muted:#6b6b6b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  header{background:#dfe9b8 url(/assets/hero-portrait.jpg) 80% 58%/cover no-repeat;color:#2f5412;padding:36px 20px 60px;text-align:center;position:relative}
+  @media(min-width:700px){header{background-image:url(/assets/hero.jpg);background-position:center 48%;padding:52px 20px 76px}}
+  header::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 50% 45%,rgba(250,252,240,.7),rgba(250,252,240,.15) 70%,transparent);pointer-events:none}
+  header>*{position:relative}
+  header h1,header a.back{text-shadow:0 1px 0 #fff,0 0 12px rgba(255,255,255,.9)}
+  header p{text-shadow:0 0 10px rgba(255,255,255,.95);font-weight:500}
+  main{position:relative;z-index:1}
+  header a.back{display:inline-block;color:#2f5412;font-weight:500;opacity:.9;text-decoration:none;font-size:14px;margin-bottom:8px}
+  header h1{margin:0 0 6px;font-size:clamp(26px,6vw,34px);letter-spacing:.1em}
+  header p{margin:0;opacity:.92;font-size:15px}
+  main{max-width:880px;margin:-24px auto 0;padding:0 16px 48px}
+  h2{font-size:18px;color:var(--green);margin:32px 4px 12px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--pink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  a.card{display:block;background:#fff;border-radius:16px;padding:20px;text-decoration:none;color:inherit;border:1px solid #e6eee1;transition:transform .15s,box-shadow .15s}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(61,110,20,.12)}
+  .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--cream);color:#a0522d;margin-bottom:8px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
+div.card{display:block;background:#fff;border-radius:16px;padding:20px;text-decoration:none;color:inherit;border:1px solid #e6eee1;transition:transform .15s,box-shadow .15s}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e6eee1;border-radius:16px;padding:14px;margin-bottom:16px}
+  .tools input,.tools select{flex:1 1 220px;padding:10px 12px;border:1px solid #cfd9c6;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+  .btn{padding:8px 16px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+  .btn.alt{background:var(--green-soft);color:var(--green)}
+  .count{color:var(--muted);font-size:14px;margin:0 4px 10px}
+  .empty{display:none;text-align:center;color:var(--muted);padding:24px}
+  .note{color:var(--muted);font-size:13px;margin:20px 4px 0}
+  .alias{font-size:13px;color:var(--muted);margin-top:4px}
+  @media print{header,.tools,.count,footer,.btn{display:none}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <a class="back" href="/tools/">← 門診小工具</a>
+  <h1>中文藥物衛教單</h1>
+  <p>可搜尋藥名或疾病，下載或列印給飼主</p>
+</header>
+<main>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜尋藥名、疾病或用途（例如：甲亢、庫欣、Trilostane）" aria-label="搜尋藥物衛教單">
+    <select id="sel" aria-label="選擇藥物">
+      <option value="">全部藥物</option>
+      <option value="cabergoline">Cabergoline（降低泌乳激素濃度的藥物）</option>
+      <option value="carbimazole">Carbimazole（抗甲狀腺藥物）</option>
+      <option value="fludrocortisone">Fludrocortisone（礦物皮質素（荷爾蒙））</option>
+      <option value="levothyroxine">Levothyroxine（甲狀腺素補充劑）</option>
+      <option value="methimazole">Methimazole（抗甲狀腺藥物）</option>
+      <option value="trilostane">Trilostane（腎上腺荷爾蒙抑制劑）</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="list">
+    <div class="card" data-name="cabergoline 降低泌乳激素濃度的藥物 誘導發情、乳腺炎、假孕、終止妊娠等 dostinex®、galastop® 泌乳激素 發情 乳腺炎 假孕 終止妊娠 prolactin" data-id="cabergoline">
+      <span class="tag">降低泌乳激素濃度的藥物</span>
+      <h3>Cabergoline</h3>
+      <p>誘導發情、乳腺炎、假孕、終止妊娠等</p>
+      <div class="alias">其他名稱：Dostinex®、Galastop®</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" href="/tools/drug-handouts/pdf/cabergoline.pdf" download="藥物衛教單-Cabergoline.pdf">下載 PDF</a>
+        <a class="btn alt" href="/tools/drug-handouts/pdf/cabergoline.pdf" target="_blank" rel="noopener">開啟列印</a>
+      </div>
+    </div>
+    <div class="card" data-name="carbimazole 抗甲狀腺藥物 貓甲狀腺功能亢進（甲亢） neo-carbimazole®、carbazole®、neo-mercazole® 甲亢 甲狀腺功能亢進 抗甲狀腺 貓" data-id="carbimazole">
+      <span class="tag">抗甲狀腺藥物</span>
+      <h3>Carbimazole</h3>
+      <p>貓甲狀腺功能亢進（甲亢）</p>
+      <div class="alias">其他名稱：Neo-Carbimazole®、Carbazole®、Neo-Mercazole®</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" href="/tools/drug-handouts/pdf/carbimazole.pdf" download="藥物衛教單-Carbimazole.pdf">下載 PDF</a>
+        <a class="btn alt" href="/tools/drug-handouts/pdf/carbimazole.pdf" target="_blank" rel="noopener">開啟列印</a>
+      </div>
+    </div>
+    <div class="card" data-name="fludrocortisone 礦物皮質素（荷爾蒙） 愛迪生氏症（腎上腺皮質功能低下） florinef® 愛迪生 腎上腺皮質功能低下 礦物皮質素 狗 貓 雪貂" data-id="fludrocortisone">
+      <span class="tag">礦物皮質素（荷爾蒙）</span>
+      <h3>Fludrocortisone</h3>
+      <p>愛迪生氏症（腎上腺皮質功能低下）</p>
+      <div class="alias">其他名稱：Florinef®</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" href="/tools/drug-handouts/pdf/fludrocortisone.pdf" download="藥物衛教單-Fludrocortisone.pdf">下載 PDF</a>
+        <a class="btn alt" href="/tools/drug-handouts/pdf/fludrocortisone.pdf" target="_blank" rel="noopener">開啟列印</a>
+      </div>
+    </div>
+    <div class="card" data-name="levothyroxine 甲狀腺素補充劑 犬甲狀腺功能低下 levoxyl、synthroid、thyrokare、thyro-tabs canine、thyquidity、tirosint 甲狀腺功能低下 甲狀腺素 補充 狗 犬" data-id="levothyroxine">
+      <span class="tag">甲狀腺素補充劑</span>
+      <h3>Levothyroxine</h3>
+      <p>犬甲狀腺功能低下</p>
+      <div class="alias">其他名稱：Levoxyl、Synthroid、ThyroKare、Thyro-Tabs Canine、Thyquidity、Tirosint</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" href="/tools/drug-handouts/pdf/levothyroxine.pdf" download="藥物衛教單-Levothyroxine.pdf">下載 PDF</a>
+        <a class="btn alt" href="/tools/drug-handouts/pdf/levothyroxine.pdf" target="_blank" rel="noopener">開啟列印</a>
+      </div>
+    </div>
+    <div class="card" data-name="methimazole 抗甲狀腺藥物 貓甲狀腺功能亢進（甲亢） felanorm、felimazole、tapazole 甲亢 甲狀腺功能亢進 抗甲狀腺 貓" data-id="methimazole">
+      <span class="tag">抗甲狀腺藥物</span>
+      <h3>Methimazole</h3>
+      <p>貓甲狀腺功能亢進（甲亢）</p>
+      <div class="alias">其他名稱：Felanorm、Felimazole、Tapazole</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" href="/tools/drug-handouts/pdf/methimazole.pdf" download="藥物衛教單-Methimazole.pdf">下載 PDF</a>
+        <a class="btn alt" href="/tools/drug-handouts/pdf/methimazole.pdf" target="_blank" rel="noopener">開啟列印</a>
+      </div>
+    </div>
+    <div class="card" data-name="trilostane 腎上腺荷爾蒙抑制劑 犬庫欣氏症（皮質醇過高） vetoryl 庫欣 庫欣氏症 皮質醇 腎上腺 狗 犬" data-id="trilostane">
+      <span class="tag">腎上腺荷爾蒙抑制劑</span>
+      <h3>Trilostane</h3>
+      <p>犬庫欣氏症（皮質醇過高）</p>
+      <div class="alias">其他名稱：Vetoryl</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" href="/tools/drug-handouts/pdf/trilostane.pdf" download="藥物衛教單-Trilostane.pdf">下載 PDF</a>
+        <a class="btn alt" href="/tools/drug-handouts/pdf/trilostane.pdf" target="_blank" rel="noopener">開啟列印</a>
+      </div>
+    </div>
+  </div>
+  <p class="empty" id="empty">找不到符合的藥物，請換個關鍵字試試。</p>
+  <p class="note">本頁衛教單翻譯自 Plumb’s® Drug Handouts（©2026 Educational Concepts, LLC, a division of Instinct）。</p>
+</main>
+<footer>© 2026 翁子涵獸醫師｜版權所有</footer>
+<script>
+(function(){
+  var q=document.getElementById('q'),sel=document.getElementById('sel'),cards=[].slice.call(document.querySelectorAll('#list .card')),
+      count=document.getElementById('count'),empty=document.getElementById('empty');
+  function run(){
+    var t=q.value.trim().toLowerCase(),id=sel.value,n=0;
+    cards.forEach(function(c){
+      var ok=(!id||c.dataset.id===id)&&(!t||c.dataset.name.indexOf(t)>-1);
+      c.style.display=ok?'':'none'; if(ok)n++;
+    });
+    count.textContent='共 '+n+' 份';
+    empty.style.display=n?'none':'block';
+  }
+  q.addEventListener('input',run);sel.addEventListener('change',run);run();
+})();
+</script>
+</body>
+</html>
