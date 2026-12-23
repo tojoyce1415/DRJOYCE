@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牠的生活品質評分表｜毛路同行</title>
+<meta name="description" content="狗貓生活品質評分表：24 題線上計分，協助飼主觀察牠的變化，並和獸醫師討論。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="牠的生活品質評分表｜毛路同行">
+<meta property="og:description" content="陪你看懂健康，伴牠一起走好每一步">
+<meta property="og:image" content="https://drjoyce.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+/* 餵食管頁 */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.tube{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tube img{width:100%;height:auto;display:block}
+.tube .body{padding:16px 20px 20px}
+.tube h3{margin:0 0 4px;font-size:21px}
+.tube .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.pro,.con{border-radius:12px;padding:10px 14px;margin-top:10px}
+.pro{background:var(--g2)}.con{background:var(--warn)}
+.pro b,.con b{display:block;margin-bottom:2px}.pro b{color:var(--g)}.con b{color:light-dark(#b45f06,#f0a54a)}
+.pro ul,.con ul{margin:0;padding-left:1.2em}
+.video{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid #e0393e;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-top:12px}
+.video.read{border-left-color:var(--g)}.video.read .play{background:var(--g2)}
+.video.story{border-left-color:#e07a8f}.video.story .play{background:#fdeef1}
+.video:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.video .play{flex:none;width:52px;height:52px;border-radius:50%;background:#e0393e;color:#fff;display:grid;place-items:center;font-size:22px}
+.video b{display:block;font-size:17px}.video small{color:var(--mute)}
+.photos{display:grid;grid-template-columns:minmax(0,75fr) minmax(0,133fr);gap:16px;align-items:start}
+@media(max-width:640px){.photos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+.cx{margin-top:10px;background:light-dark(#f1e4f5,#2f2436);border-radius:12px;padding:12px 14px}.cx>b{display:block;margin-bottom:4px;color:light-dark(#9a5aa3,#d7aee0)}.cx p{margin:0;font-size:15px}
+
+.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}
+footer .cta{display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid var(--g);border-radius:99px;color:var(--g);font-size:15px;font-weight:700;text-decoration:none}
+.src{font-size:12px;line-height:1.7;color:var(--mute);margin:0}.q small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.you{background:light-dark(#fbf0e4,#33281f);border-radius:18px;overflow:hidden;margin:32px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) 270px}.you>div{padding:26px clamp(18px,4vw,32px);align-self:center}.you>img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.you{grid-template-columns:minmax(0,1fr)}.you>img{order:-1;height:auto;aspect-ratio:1/1;object-position:50% 45%}}.you h2{font-size:24px;margin-bottom:.5em}.you p{font-size:17px;line-height:1.9;margin:.7em 0 0}
+html{scroll-padding-bottom:70px}
+.nar{max-width:760px}.note{font-size:14px;color:var(--mute)}.hide{display:none!important}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(12px,3vw,26px);margin:14px 0}.tool fieldset{border:0;padding:12px 0;margin:0}.tool legend{font-weight:700;padding:0;margin-bottom:8px;line-height:1.5}
+.tool h3{color:var(--g);border-top:1px solid var(--line);padding-top:18px;margin:20px 0 4px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}.who label{font-weight:700;font-size:15px}.who input{display:block;width:100%;min-height:46px;margin-top:4px;padding:6px 10px;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px}
+.fq{display:flex;gap:6px}.fq label{flex:1 1 0;position:relative}.fq input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fq span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line);border-radius:12px;min-height:74px;height:100%;padding:4px 2px;font-size:14px;line-height:1.3}.fq span b{font-size:18px}
+.fq input:checked+span{border-color:var(--g);background:var(--g2);color:var(--g);font-weight:700}.fq input:focus-visible+span,.btns button:focus-visible,.who input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.q.miss legend,.err{color:var(--red);font-weight:700}
+.prog{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--g)}.prog i{flex:1;height:8px;border-radius:9px;background:var(--g2);overflow:hidden}.prog u{display:block;height:100%;background:var(--g)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btns button{font:inherit;font-weight:700;min-height:48px;padding:8px 22px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:light-dark(#fff,#141a13);cursor:pointer}.btns button.w{background:none;color:var(--g)}.btns button:disabled{opacity:.6}
+.rs{border:2px solid var(--g);border-radius:16px;background:var(--card);padding:18px clamp(14px,3vw,26px);margin:16px 0;scroll-margin-top:12px;outline:0}.rs h3{margin:0;color:var(--g);font-size:20px}.big2{font-size:40px}.rs h4{margin:1.1em 0 .3em;font-size:17px;color:var(--g)}.rs ul{padding-left:1.2em;margin:.3em 0}.rs textarea{width:100%;height:10em;margin-top:12px;font:inherit}
+.mt2{position:relative;display:flex;gap:3px;margin:36px 0 4px}.mt2 i{height:14px;background:var(--g2);border-radius:0 9px 9px 0}.mt2 i:first-child{background:var(--warnline);border-radius:9px 0 0 9px}.mt2 i:nth-child(2){background:var(--g)}.mt2 em{position:absolute;top:-28px;transform:translateX(-50%);font-style:normal;font-weight:700}.mt2 em::after{content:"";display:block;width:3px;height:20px;background:var(--ink);margin:0 auto}
+.rec{display:grid;grid-template-columns:6em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;font-size:15px}.rec+.rec{border-top:1px solid var(--line)}.rec i{height:12px;border-radius:9px;background:var(--g2);overflow:hidden}.rec u{display:block;height:100%;background:var(--g)}.rec u.lo{background:var(--warnline)}.rec button{font:inherit;font-size:14px;min-height:44px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>牠的生活品質評分表</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<main><section class="band"><div class="wrap nar">
+<h2>牠，最近過得好嗎？</h2>
+<p class="lead">請回想牠<b>健康時的樣子</b>，和現在比較。共 24 題計分，最後加 1 題整體比較，約 5 分鐘。</p>
+<form class="tool" id="f" novalidate>
+<div class="btns" style="margin:0 0 14px;justify-content:flex-end"><button type="button" class="w" id="clr2">一鍵清除</button></div>
+<div class="who"><label for="nm">牠的名字<input type="text" id="nm" maxlength="20" autocomplete="off" placeholder="可不填"></label><label for="dt">填表日期<input type="date" id="dt"></label></div>
+<p class="note">想想這些狀況多常出現。像體重減輕這類不好用次數回答的，可以改想成程度：1 分是嚴重，3 分是輕微，5 分是沒有。</p>
+<div id="qs"></div>
+<div class="prog" id="prog"><span id="pt">已填 0 / 25 題</span><i><u id="pb" style="width:0"></u></i></div>
+<p class="err" id="er" role="alert" hidden></p>
+<div class="btns"><button type="submit">看總分</button><button type="button" class="w" id="clr">一鍵清除</button></div>
+</form>
+<div id="out" aria-live="polite"></div>
+<div id="hist"></div>
+<h3>分數怎麼看？</h3>
+<div class="card"><ul>
+<li>總分 24–120 分，<b>分數越高，生活品質越好</b></li>
+<li><b>低於 60 分</b>：生活品質可能不佳，請盡快和獸醫師討論。60 分是國內使用的參考值，原量表沒有訂標準</li>
+<li><b>不要只看總分</b>：即使其他項目都不錯，單單一項（例如疼痛）也可能代表牠過得不好</li>
+<li>單次分數只是參考，<b>多次評估的變化</b>更重要。請盡量由同一位家人填寫</li>
+</ul></div>
+<p class="note">這份評分表用來協助觀察和討論，不能取代獸醫師的診斷。作答和紀錄只存在這個瀏覽器裡，不會上傳。</p>
+<section class="you"><div><h2><img class="emo-ic" src="/assets/icons/heart.svg" width="64" height="64" alt="">你，最近過得好嗎？</h2>
+<p>照顧毛孩子是一段漫長的路，我可以理解不管經過多久，永遠都不會有準備好道別的一天。</p>
+<p>在慢性病和生命末期長照的路上，有時候不只是牠們的生活品質，飼主的身心健康也是很重要的。如果你在照顧的過程中遇到了任何困難，請勇敢地告訴你的主治獸醫師，我們都會很願意和你一起想辦法。</p>
+<p>希望我們都能好好的，陪牠們走最後一段路。</p></div><img src="/quality-of-life/img/hand-paw.jpg" width="900" height="1200" loading="lazy" alt="陽光下，一隻手輕輕托著狗狗的腳掌"></section>
+<p class="src" lang="en">Survey items translated from <i>How Do I Know When It’s Time?</i>, Honoring the Bond Program, The Ohio State University Veterinary Medical Center, which credits Dr. Alice Villalobos, Dr. David Vail, and University of Tennessee Veterinary Social Work. All rights remain with the original rights holders. This is an unofficial, unvalidated Chinese translation, not reviewed or endorsed by OSU. The 60-point reference is not part of the original.</p>
+<p class="src" style="margin-top:8px">若有侵權，請<a href="/contact/" style="color:var(--g);font-weight:700">來信告知</a>，我們會立即下架。<span lang="en">Rights holders: please <a href="/contact/" style="color:var(--g);font-weight:700">contact us</a> and we will remove this page.</span></p>
+</div></section></main>
+<footer><a class="cta" href="/contact/">聯絡我們</a>本頁內容僅供動物醫療衛教參考，部分內容及圖片使用 AI 輔助創作。</footer>
+<script>
+{
+// 題目譯自 OSU「How Do I Know When It's Time?」：24 題每題 1–5 分加總（24–120），第 25 題整體比較不計分；60 分為國內參考值，非原量表標準
+const G=[['精神與互動',['不想玩','對我的反應或互動和以前不同','對以前喜歡的活動失去興趣','會躲起來','個性或行為和生病前不一樣','看起來過得不開心','狀況差的日子比好的日子多','睡得比平常多','看起來沒精神、悶悶不樂']],
+['身體舒適度',['看起來會痛，或確實在痛','休息時也在喘','身體發抖','嘔吐，或看起來想吐']],
+['吃喝與排泄',['吃得不好<small>例如只吃零食，或要用手餵才吃</small>','水喝得不好','體重減輕','常常拉肚子','尿尿狀況不好']],
+['活動能力',['走路或動作不正常','活動量比平常少','該走動時不太走動','需要我幫忙才能走動']],
+['清潔',['大小便弄髒後，沒辦法自己清理乾淨','毛髮油膩、打結或粗糙']],['整體比較（不列入總分）',['和剛生病或剛確診時相比，現在的整體健康']]];
+const A=['一直<br>都是','大多<br>時候','有時候','偶爾','從不'],B=['變差','稍微<br>變差','差不多','稍微<br>變好','變好'];
+const Q=G.flatMap(g=>g[1]),N=Q.length,LOW=60,PAIN=10,BREATH=11;
+const $=i=>document.getElementById(i),f=$('f'),out=$('out'),er=$('er');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const D='qol2-draft',H='qol2-records';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},sl=s=>s.replaceAll('-','/');
+let k=0;
+$('qs').innerHTML=G.map(([t,a])=>`<h3>${t}</h3>`+a.map(q=>{const i=++k;return `<fieldset class="q" id="q${i}"><legend>${i}. ${q}</legend><div class="fq">${(i===N?B:A).map((x,j)=>`<label><input type="radio" name="a${i}" id="a${i}-${j+1}" value="${j+1}"><span><b>${j+1}</b>${x}</span></label>`).join('')}</div></fieldset>`}).join('')).join('');
+const vals=()=>Q.map((_,i)=>Number(f.elements['a'+(i+1)].value)||0);
+const prog=()=>{const n=vals().filter(Boolean).length;$('pt').textContent=`已填 ${n} / ${N} 題`;$('pb').style.width=n/N*100+'%'};
+const draft=()=>put(D,{nm:$('nm').value,dt:$('dt').value,v:vals()});
+const clear=()=>{out.innerHTML='';er.hidden=true};
+const same=(r,nm)=>(r.nm||'')===nm;
+const before=(nm,dt)=>get(H,[]).filter(r=>same(r,nm)&&r.dt<dt).sort((a,b)=>a.dt<b.dt?1:-1)[0];
+function hist(){const h=get(H,[]).sort((a,b)=>a.dt<b.dt?1:-1);
+ if(!h.length){$('hist').innerHTML='';return}
+ $('hist').innerHTML='<h3>之前的紀錄</h3><div class="card">'+h.map(r=>`<div class="rec"><span>${esc(sl(r.dt))}${r.nm?'<br>'+esc(r.nm):''}</span><i><u class="${r.t<LOW?'lo':''}" style="width:${(r.t-24)/96*100}%"></u></i><b>${Number(r.t)} 分</b><button type="button" data-id="${esc(r.id)}">刪除</button></div>`).join('')+'</div>'}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='刪除'}},4000);return}
+ put(H,get(H,[]).filter(r=>String(r.id)!==b.dataset.id));hist()});
+f.addEventListener('submit',e=>{e.preventDefault();clear();const v=vals(),miss=[];
+ v.forEach((x,i)=>{$('q'+(i+1)).classList.toggle('miss',!x);if(!x)miss.push(i+1)});
+ if(miss.length){er.textContent=`還有 ${miss.length} 題沒有回答：第 ${miss.join('、')} 題。`;er.hidden=false;$('q'+miss[0]).scrollIntoView({block:'center'});return}
+ const T=v.slice(0,N-1).reduce((a,b)=>a+b,0),nm=$('nm').value.trim(),dt=$('dt').value||today(),lo=T<LOW,p=before(nm,dt);
+ const low=Q.map((q,i)=>[q.replace(/<small>.*/,''),v[i],i+1]).filter(x=>x[1]<=2&&x[2]<N).sort((a,b)=>a[1]-b[1]);
+ const alert=[v[BREATH-1]<=2&&'休息時也在喘',v[PAIN-1]<=2&&'疼痛'].filter(Boolean);
+ const diff=p?T-p.t:0,dl=p?(diff?`比 ${sl(p.dt)} ${diff>0?'增加':'減少'} ${Math.abs(diff)} 分`:`和 ${sl(p.dt)} 相同`):'';
+ const text=`【生活品質評分】${sl(dt)}${nm?' '+nm:''}\n總分 ${T} / 120${lo?'（低於 60 分）':''}${dl?'\n'+dl:''}\n${low.length?'需要留意：\n'+low.map(x=>`・${x[0]}（${x[1]} 分）`).join('\n'):'沒有 1–2 分的項目'}\n和剛生病時相比：${B[v[N-1]-1].replace('<br>','')}`;
+ out.innerHTML=`<div class="rs" tabindex="-1">${alert.length?`<div class="alert" style="margin-top:0"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>請先聯絡獸醫師</b><br>您提到牠有「${alert.join('」和「')}」。不管總分多少，都請先處理。<b>張口呼吸、呼吸很用力、牙齦發白或發紫，請立刻就醫。</b></div>`:''}
+<h3>${nm?esc(nm)+'的':''}總分 <span class="big2">${T}</span> / 120</h3><div class="mt2" aria-hidden="true"><i style="width:37.5%"></i><i style="width:62.5%"></i><em style="left:${Math.min(97,Math.max(3,(T-24)/96*100))}%">${T}</em></div><p class="note" style="margin-top:4px">左段：低於 60 分　右段：60 分以上${dl?`　｜　<b>${dl}</b>`:''}</p>
+${lo?'<p><b>目前的生活品質可能不佳。</b>請盡快和獸醫師討論：還有哪些不舒服可以改善，以及接下來的照顧方向，其中也包括安樂死這個選項。</p>':'<p><b>總分在 60 分以上。</b>請繼續觀察，並和獸醫師討論下面分數較低的項目。</p>'}
+<h4>需要留意的項目</h4>${low.length?`<ul>${low.map(x=>`<li>${x[0]}（${x[1]} 分）</li>`).join('')}</ul>`:'<p>沒有 1–2 分的項目。</p>'}
+<h4>不論幾分，這些情況都請提早和獸醫師討論</h4><ul><li>分數一次比一次低</li><li>疼痛、喘或噁心一直控制不下來</li><li>疾病只會越來越嚴重</li><li>照顧上已經超過家裡能負擔的程度</li></ul>
+<p>可以一起討論的方向，包括調整治療、安寧照護，以及安樂死。</p>
+<p>分數是幫助討論的工具，不是替您做決定。不管怎麼選擇，都不需要一個人承擔。</p>
+<div class="btns"><button type="button" id="sv">儲存這次紀錄</button><button type="button" class="w" id="cp">複製給獸醫師</button></div><textarea id="tx" class="hide" readonly aria-label="結果文字"></textarea><p id="ms" role="status"></p></div>`;
+ $('tx').value=text;
+ $('sv').onclick=()=>{const h=get(H,[]);h.push({id:Date.now(),nm,dt,t:T,v});if(put(H,h)){$('sv').disabled=true;$('sv').textContent='已儲存';$('ms').textContent='下次用這個瀏覽器填寫時，可以比較分數。';hist()}else $('ms').textContent='這個瀏覽器無法儲存，請改用「複製給獸醫師」。'};
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('ms').textContent='已複製，可以貼到訊息或筆記。'}catch{$('tx').classList.remove('hide');$('tx').select();$('ms').textContent='請長按上方文字複製。'}};
+ const r=out.firstChild;r.focus({preventScroll:true});r.scrollIntoView({block:'start'})});
+f.addEventListener('input',e=>{clear();const q=e.target.closest('.q');if(q)q.classList.remove('miss');prog();draft()});
+$('clr').onclick=$('clr2').onclick=()=>{f.reset();$('dt').value=today();clear();f.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));prog();draft();f.scrollIntoView({block:'start'})};
+const d=get(D,null);$('dt').value=today();
+if(d&&Array.isArray(d.v)&&d.v.some(Boolean)&&d.dt===today()){$('nm').value=d.nm||'';d.v.forEach((x,i)=>{const r=$(`a${i+1}-${x}`);if(r)r.checked=true})}
+prog();hist();
+}
+</script>
+</body>
+</html>
