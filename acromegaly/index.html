@@ -101,6 +101,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 .sym.hl li{background:light-dark(#FFF3D6,#3a2f17);border-left-color:#E59A2F}
 .sym.hl li b{color:light-dark(#8A5200,#ffc977)}
+.duo .pic{max-width:460px;margin:20px auto}
+@media(min-width:760px){.duo{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:16px;align-items:stretch;margin:14px 0}
+.duo .cards{grid-template-columns:1fr;margin:0}.duo .card{display:flex;flex-direction:column;justify-content:center}.duo .pic{max-width:none;margin:0}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -116,11 +119,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-learn"><div class="wrap">
 <h2>什麼是生長激素亢進症？</h2>
 <p class="lead"><b>生長激素亢進症（hypersomatotropism）</b>是身體長期製造<b>過多生長激素（GH）</b>的內分泌疾病，會造成兩個主要影響：</p>
+<div class="duo">
 <div class="cards">
 <div class="card"><h3><img class="emo-ic" src="/assets/icons/cross.svg" width="64" height="64" alt="">胰島素作用不佳</h3><p>造成胰島素無法良好作用，血糖升高（<b>胰島素阻抗</b>）及增加<b>分解脂肪</b>。</p></div>
 <div class="card"><h3><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">組織器官過度生長</h3><p>肝臟會製造更多<b>類胰島素生長因子-1（IGF-1）</b>，讓皮膚、骨骼、內臟增生。出現臉變寬、腳掌變大等外觀時，就是大家常聽到的「<b>肢端肥大症（acromegaly）</b>」。</p></div>
 </div>
-<figure class="pic" style="max-width:460px;margin:20px auto"><a href="img/cat-pituitary.jpg?v=1" target="_blank" rel="noopener"><img src="img/cat-pituitary.jpg?v=1" width="606" height="620" alt="貓咪腦部剖面圖，標示下視丘與腦下垂體腫瘤的位置"></a><figcaption>腦下垂體腫瘤的位置：在大腦下方、下視丘旁邊。</figcaption></figure>
+<figure class="pic"><a href="img/cat-pituitary.jpg?v=1" target="_blank" rel="noopener"><img src="img/cat-pituitary.jpg?v=1" width="606" height="620" alt="貓咪腦部剖面圖，標示下視丘與腦下垂體腫瘤的位置"></a><figcaption>腦下垂體腫瘤的位置：在大腦下方、下視丘旁邊。</figcaption></figure>
+</div>
 
 <h3>為什麼會得到生長激素亢進症？</h3>
 <div class="card"><ul>
