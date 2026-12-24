@@ -138,6 +138,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 #kimg{width:min(94vw,640px);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:0 16px 16px;background:var(--card);color:var(--ink)}#kimg::backdrop{background:rgba(20,30,15,.6)}#kimg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}#kimg p{font-size:14px}.kbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;background:var(--card);padding:14px 0 8px}.kbar a,.kbar button{font:inherit;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:6px 16px;border-radius:12px;border:2px solid #4f8f1f;background:#4f8f1f;color:#fff;text-decoration:none;cursor:pointer}.kbar [hidden]{display:none}.kbar button.w{background:none;color:var(--g);margin-left:auto}
 
 .mdg .mr,.mdr .mg{display:none}.md span{flex-direction:column;line-height:1.35;padding:8px}.md small{font-weight:500;font-size:13px}.okk{color:var(--g)}.fw{font-size:14px;margin:10px 0 0;color:var(--red);font-weight:700}.fw[hidden]{display:none}
+.hc{margin-top:14px}.hc p{margin:0 0 6px;font-weight:500;font-size:15px}.hc .pick span{font-size:15px;padding:4px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.tabs button{flex:1 1 90px;font:inherit;font-weight:700;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--g);background:var(--g2);color:var(--g)}.tabs button:focus-visible,.lk:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .kc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 0}.kc div{background:var(--g2);border-radius:12px;padding:10px 14px}.kc small{display:block;color:var(--mute);font-size:13px;line-height:1.4}.kc b{font-size:22px;color:var(--g);line-height:1.3}.kc b i{font-style:normal;font-size:14px}
 .lk{font:inherit;font-size:14px;font-weight:700;color:var(--g);background:none;border:0;padding:8px 0;min-height:40px;text-decoration:underline;cursor:pointer;text-align:left}
@@ -154,7 +155,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>營養計算小幫手</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>給獸醫師使用</small></div></div></header>
 <main><section class="band"><div class="wrap nar">
 <h2>營養計算小幫手</h2>
-<p class="lead">先填基本資料算出每日熱量，再選下面的項目。適用成年、幼齡、老齡、懷孕和哺乳，也可以選慢性腎病或糖尿病貓。</p>
+<p class="lead">先填基本資料算出每日熱量，再選下面的項目。適用成年、幼齡、老齡、懷孕和哺乳，也可以選慢性腎病、糖尿病和胰臟炎。</p>
 <form class="tool" id="nf" novalidate autocomplete="off">
 <fieldset><legend><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">基本資料與每日熱量</legend>
 <div class="pick"><label><input type="radio" name="sp" value="dog" checked><span>狗</span></label><label><input type="radio" name="sp" value="cat"><span>貓</span></label></div>
@@ -162,9 +163,9 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <div class="f"><label for="ls">生活階段<sup class="ref">[1]</sup></label><div><select id="ls" class="w"></select></div></div>
 <div class="f"><label for="fa">係數（可自行修改）</label><div><input id="fa" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 1.4"></div></div>
 <div class="f hide" id="bgw"><label for="bg">預期成年體重</label><div><select id="bg" class="w"><option value="n">未達 32 kg</option><option value="y">32 kg (70 磅) 以上</option></select></div><p class="hint">大型幼犬的鈣上限較嚴格</p></div>
-<div class="f"><label for="hs">健康狀況</label><div><select id="hs" class="w"></select></div></div>
-<div class="f hide" id="ksw"><label for="ks">IRIS 期別</label><div><select id="ks" class="w"><option value="0">尚未分期</option><option value="1">第 1 期</option><option value="2">第 2 期</option><option value="3">第 3 期</option><option value="4">第 4 期</option></select></div></div>
 <div class="f"><label for="kc">自訂每日熱量 (kcal)</label><div><input id="kc" type="number" inputmode="decimal" min="0" step="any" placeholder="不填就用公式"></div><p class="hint">知道實際吃進的熱量時填這裡，優先採用</p></div></div>
+<div class="hc" role="group" aria-label="健康狀況"><p>健康狀況（可複選，健康就不用選）</p><div class="pick"><label><input type="checkbox" id="h-ckd"><span>慢性腎病</span></label><label><input type="checkbox" id="h-dm"><span>糖尿病</span></label><label><input type="checkbox" id="h-pan"><span>胰臟炎</span></label></div></div>
+<div class="f hide" style="margin-top:12px" id="ksw"><label for="ks">IRIS 期別</label><div><select id="ks" class="w"><option value="0">尚未分期</option><option value="1">第 1 期</option><option value="2">第 2 期</option><option value="3">第 3 期</option><option value="4">第 4 期</option></select></div></div>
 <div id="eo" aria-live="polite"></div></fieldset>
 <div class="tabs" role="tablist" aria-label="計算項目"><button type="button" role="tab" id="t-food" aria-controls="p-food" aria-selected="true">食物克數</button><button type="button" role="tab" id="t-nut" aria-controls="p-nut" aria-selected="false">營養素</button><button type="button" role="tab" id="t-oil" aria-controls="p-oil" aria-selected="false">魚油</button></div>
 
@@ -210,7 +211,10 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <table class="tbl stack"><thead><tr><th scope="col">狀況</th><th scope="col">目標</th></tr></thead><tbody>
 <tr><th scope="row"><span class="sp2">狗</span>慢性腎病</th><td data-t="目標">處方範圍（每 100 kcal）：磷 40–120 mg、蛋白質 2.5–5.5 g<sup class="ref">[3]</sup></td></tr>
 <tr><th scope="row"><span class="sp2 cat">貓</span>慢性腎病</th><td data-t="目標">處方範圍（每 100 kcal）：磷 80–135 mg、蛋白質 5.8–8.2 g<sup class="ref">[3]</sup>。磷的目標：第 1–2 期 ≤150 mg，第 3–4 期理想 ≤120 mg<sup class="ref">[15]</sup></td></tr>
-<tr><th scope="row"><span class="sp2 cat">貓</span>糖尿病</th><td data-t="目標">碳水約占熱量 12%，低於 12–15%（每 100 kcal 低於 3 g）；蛋白質 40–45% 以上（每 100 kcal 超過 10 g）<sup class="ref">[17]</sup>。iCatCare 建議碳水低於 15%，理想 ≤12%<sup class="ref">[18]</sup></td></tr></tbody></table>
+<tr><th scope="row"><span class="sp2 cat">貓</span>糖尿病</th><td data-t="目標">碳水約占熱量 12%，低於 12–15%（每 100 kcal 低於 3 g）；蛋白質 40–45% 以上（每 100 kcal 超過 10 g）<sup class="ref">[17]</sup>。iCatCare 建議碳水低於 15%，理想 ≤12%<sup class="ref">[18]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span>糖尿病</th><td data-t="目標">沒有固定數字；完整均衡、固定時間和份量，可考慮較高纖維<sup class="ref">[21]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span>胰臟炎</th><td data-t="目標">脂肪每 1000 kcal 低於 30 g<sup class="ref">[19]</sup>，較嚴格是低於 20 g<sup class="ref">[20]</sup>；至少約 14 g</td></tr>
+<tr><th scope="row"><span class="sp2 cat">貓</span>胰臟炎</th><td data-t="目標">一般不需要限制脂肪，重點是及早進食、不要禁食<sup class="ref">[19,22]</sup></td></tr></tbody></table>
 <ul class="note"><li>靜止熱量 RER ＝ 70 × 體重(kg)<sup>0.75</sup>；每日熱量 ＝ RER × 係數<sup class="ref">[1]</sup>。實際需求個體差異大，請依體重和體態調整。</li><li>碳水（NFE）＝ 100 − 蛋白質 − 脂肪 − 纖維 − 水分 − 灰分。</li><li>熱量估算（修正 Atwater）：每公斤 kcal ＝ 10 ×（3.5 × 蛋白質 ＋ 8.5 × 脂肪 ＋ 3.5 × 碳水）<sup class="ref">[11]</sup>。</li><li>疾病處方可能刻意低於上面的最低標準。老齡沒有另外的 AAFCO 標準，沿用成年值<sup class="ref">[12]</sup>。</li></ul></div>
 <p class="note">輸入的數值只在您的手機或電腦上計算，不會儲存或上傳。結果供獸醫師參考，請依病情調整。</p>
 <div class="refs">參考文獻<ol>
@@ -231,7 +235,11 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <li>Summers S. From diet to binders: targeted management of hyperphosphatemia in cats with CKD. Feline Veterinary Medical Association.</li>
 <li>Schauf S, Coltherd JC, Atwal J, et al. Clinical progression of cats with early-stage chronic kidney disease fed diets with varying protein and phosphorus contents and calcium to phosphorus ratios. J Vet Intern Med. 2021;35(6):2797-2811.</li>
 <li>2026 AAHA Diabetes Management Guidelines for Cats. Section 8: Dietary Management.</li>
-<li>Taylor S, Cannon M, Church D, et al. 2025 iCatCare consensus guidelines on the diagnosis and management of diabetes mellitus in cats. J Feline Med Surg. 2025. doi:10.1177/1098612X251399103.</li></ol></div>
+<li>Taylor S, Cannon M, Church D, et al. 2025 iCatCare consensus guidelines on the diagnosis and management of diabetes mellitus in cats. J Feline Med Surg. 2025. doi:10.1177/1098612X251399103.</li>
+<li>To feed or not to feed? Controversies in the nutritional management of pancreatitis. ACVN Nutrition Notes. Today’s Veterinary Practice. 2016;November/December.</li>
+<li>Merck Veterinary Manual. Pancreatitis in dogs and cats.（低於 20 g/1000 kcal，引自其他整理）</li>
+<li>2026 AAHA Diabetes Management Guidelines for Dogs. Section 6: Dietary Management in Diabetic Dogs.</li>
+<li>Forman MA, Steiner JM, Armstrong PJ, et al. ACVIM consensus statement on pancreatitis in cats. J Vet Intern Med. 2021;35(2):703-723.</li></ol></div>
 <p class="back"><a href="/kidney/#diet">慢性腎病・食物選擇 →</a><a href="/diabetes/">糖尿病衛教 →</a><a href="/tools/">看其他門診小工具 →</a></p>
 </div></section></main>
 <footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
@@ -241,21 +249,21 @@ const $=i=>document.getElementById(i),F=$('nf');
 // [名稱, 係數, 標準 a=成年 g=生長繁殖]；係數：2021 AAHA Box 1，範圍取低值
 const LS={dog:[['已絕育成犬（1.4–1.6）',1.4,'a'],['未絕育成犬（1.6–1.8）',1.6,'a'],['不活動或易胖（1.0–1.2）',1,'a'],['減重（1.0）',1,'a','w'],['老齡（先用成年係數，再個別調整）',1.4,'a','s'],['幼犬未滿 4 個月（3.0）',3,'g','p'],['幼犬 4 個月以上（2.0）',2,'g','p'],['懷孕最後 21 天（3.0）',3,'g','m'],['哺乳（3.0 到 6.0 以上）',3,'g','l'],['自訂係數','','a']],
 cat:[['已絕育成貓（1.2–1.4）',1.2,'a'],['未絕育成貓（1.4–1.6）',1.4,'a'],['不活動或易胖（1.0）',1,'a'],['減重（0.8）',.8,'a','w'],['老齡（先用成年係數，再個別調整）',1.2,'a','s'],['幼貓（2.5）',2.5,'g','p'],['懷孕（1.6–2.0）',1.6,'g','m'],['哺乳（2.0–6.0）',2,'g','l'],['自訂係數','','a']]};
-const HS={dog:[['健康或其他','ok'],['慢性腎病','ckd']],cat:[['健康或其他','ok'],['慢性腎病','ckd'],['糖尿病','dm']]};
 // AAFCO，每 1000 kcal 克數
 const STD={dog:{a:{p:45,f:13.8,ca:1.25,ph:1,caMax:6.25,phMax:4},g:{p:56.3,f:21.3,ca:3,ph:2.5,ep:.1,caMax:6.25,phMax:4}},cat:{a:{p:65,f:22.5,ca:1.5,ph:1.25},g:{p:75,f:22.5,ca:2.5,ph:2,ep:.03}}};
 // 腎臟處方範圍，每 100 kcal（ACVN Nutrition Notes 2016）
 const REN={dog:{ph:[40,120],p:[2.5,5.5]},cat:{ph:[80,135],p:[5.8,8.2]}};
 const n=i=>{const e=$(i);if(!e||e.value.trim()==='')return null;const v=Number(e.value);return Number.isFinite(v)&&v>=0?v:null};
 const r=(v,d=0)=>v.toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:0});
-const sp=()=>F.elements.sp.value,L=()=>LS[sp()][$('ls').selectedIndex],hs=()=>$('hs').value;
+const sp=()=>F.elements.sp.value,L=()=>LS[sp()][+$('ls').value],hs=x=>$('h-'+x).checked;
 const emp=t=>`<p class="emp">${t}</p>`,ref=x=>`<sup class="ref">[${x}]</sup>`,hot=t=>`<span class="hot">${t}</span>`;
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>h.replace(/<sup class="ref">.*?<\/sup>/g,'').replace(/<[^>]+>/g,'');
 const K1=['fn','ft','fk','fu','fg','fp','fa_','fq'],K2=['np','nl','nw','nb','na','nc','nh','ne'],MX=5,MD=()=>F.elements.md.value;
 let E={},FD=[],M=null,foods=1,FT='',NT='',OT='';
 const opts=(id,a,keep)=>{const o=$(id),v=o.value;o.innerHTML=a.map(([t,x])=>`<option value="${x}">${t}</option>`).join('');if(keep&&a.some(x=>String(x[1])===v))o.value=v};
-function lsFill(){$('ls').innerHTML=LS[sp()].map(x=>`<option>${x[0]}</option>`).join('');$('fa').value=LS[sp()][0][1];opts('hs',HS[sp()],1)}
+const GP=x=>x[3]==='p'?'幼年':x[3]==='s'?'老年':x[3]==='m'||x[3]==='l'?'懷孕與哺乳':x[1]===''?'其他':'成年';
+function lsFill(){const g={};LS[sp()].forEach((x,i)=>(g[GP(x)]=g[GP(x)]||[]).push(`<option value="${i}">${x[0]}</option>`));$('ls').innerHTML=['幼年','成年','老年','懷孕與哺乳','其他'].filter(k=>g[k]).map(k=>`<optgroup label="${k}">${g[k].join('')}</optgroup>`).join('');$('ls').value='0';$('fa').value=LS[sp()][0][1]}
 const fi=(id,l,ph,h='')=>`<div class="f"><label for="${id}">${l}</label><div><input id="${id}" type="number" inputmode="decimal" min="0" step="any" placeholder="${ph}"></div>${h?`<p class="hint">${h}</p>`:''}</div>`;
 function food(i){return `<div class="food"><b><span>食物 ${i}</span>${i>1?`<button type="button" class="lk" data-del="${i}">移除</button>`:''}</b><div class="fs">
 <div class="f"><label for="ft${i}">種類</label><div><select id="ft${i}" class="w"><option value="d">乾糧</option><option value="w">罐頭或濕食</option><option value="o">鮮食或其他</option><option value="s">零食</option></select></div></div>
@@ -266,19 +274,22 @@ function food(i){return `<div class="food"><b><span>食物 ${i}</span>${i>1?`<bu
 <div class="f mg"><label for="fa_${i}">每天給多少<span id="fz${i}"> (g)</span></label><div><input id="fa_${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 40"><select id="fq${i}" aria-label="食物 ${i} 給予量單位"><option value="g">g</option><option value="c">罐或包</option></select></div></div></div><p class="fw hot" id="fw${i}" hidden></p></div>`}
 function ana(i){return `<div class="food"><b><span id="nt${i}">食物 ${i}</span></b><div class="fs n2">${fi('np'+i,'粗蛋白 (%)','例如 26')}${fi('nl'+i,'粗脂肪 (%)','例如 14')}${fi('nw'+i,'水分 (%)','例如 10')}${fi('nb'+i,'粗纖維 (%)','例如 3')}${fi('na'+i,'灰分 (%)','例如 7')}${fi('nc'+i,'鈣 (%)','例如 1.0')}${fi('nh'+i,'磷 (%)','例如 0.8')}${fi('ne'+i,'EPA＋DHA (%)','有標示再填')}</div></div>`}
 function addFood(){foods++;$('fds').insertAdjacentHTML('beforeend',food(foods));$('nds').insertAdjacentHTML('beforeend',ana(foods));$('addf').hidden=foods>=MX}
-function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math.pow(w,.75):null,grow:x[2]==='g',st:x[3]||''};E.h=hs();E.ckd=E.h==='ckd'&&!E.grow;E.dm=E.h==='dm'&&!E.grow;E.k=+$('ks').value||0;
+function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math.pow(w,.75):null,grow:x[2]==='g',st:x[3]||''};E.c=['ckd','dm','pan'].filter(hs);const on=q=>hs(q)&&!E.grow;E.ckd=on('ckd');E.dm=on('dm')&&s==='cat';E.dmd=on('dm')&&s==='dog';E.pan=on('pan');E.k=+$('ks').value||0;
  E.rer=w?70*E.m:null;E.kc=c||(E.rer&&f?E.rer*f:null);
- $('ksw').classList.toggle('hide',E.h!=='ckd');$('bgw').classList.toggle('hide',!(s==='dog'&&E.st==='p'));
+ $('ksw').classList.toggle('hide',!hs('ckd'));$('bgw').classList.toggle('hide',!(s==='dog'&&E.st==='p'));
  $('bwh').innerHTML=E.grow?'填<b>目前體重</b>，成長中請常常重新量、重新算':'過重或肥胖時，請填<b>理想體重</b>';
  const N=[];
- if(E.grow&&E.h!=='ok')N.push(hot('幼齡、懷孕或哺乳同時有疾病，請個別評估')+'，這裡只用生長與繁殖標準，不套用疾病飲食的範圍');
+ if(E.grow&&E.c.length)N.push(hot('幼齡、懷孕或哺乳同時有疾病，請個別評估')+'，這裡只用生長與繁殖標準，不套用疾病飲食的範圍');
  if(E.st==='s')N.push(s==='cat'?`貓的熱量需求大約在 10 歲前逐漸下降，之後可能增加，個體差異很大${ref(12)}，請依體重和肌肉量調整`:`老犬的熱量需求差異很大，請依體重和肌肉量調整`,`AAFCO 沒有另訂老齡標準${ref(12)}，沿用成年最低值；最低值不等於最適合，請留意肌肉流失`);
  if(E.st==='m'&&s==='dog')N.push('懷孕前段先用成年係數，最後 21 天再提高');
  if(E.st==='l')N.push('需求隨胎數和哺乳週數變化，請依母體體重調整係數');
  if(E.dm)N.push(`${n('fa')<1?'血糖還不穩定或體重一直下降時，先不要減重。':''}改變飲食時胰島素需求可能下降，請加強監測血糖。<a class="in" href="/diabetes/">糖尿病衛教 →</a>`);
+ if(E.dmd)N.push(`糖尿病狗：每天固定時間、固定份量，配合胰島素${ref(21)}。<a class="in" href="/diabetes/">糖尿病衛教 →</a>`);
+ if(E.pan)N.push(s==='cat'?`貓胰臟炎：<b>不要禁食</b>，吃不夠時及早考慮<a class="in" href="/feeding-tube/">餵食管</a>${ref(22)}`:'急性胰臟炎恢復期請少量多餐，再慢慢增加到每日熱量');
+ if(E.dm&&E.ckd)N.push(`糖尿病合併慢性腎病：先以腎病安排飲食${ref(18)}，蛋白質用腎臟處方範圍比較，碳水仍看糖尿病目標`);
  if(E.ckd&&E.st==='w')N.push('慢性腎病不建議貿然減重，請先確認肌肉量');
  $('eo').innerHTML=(E.rer||E.kc?`<div class="kc">${E.rer?`<div><small>靜止熱量 RER</small><b>${r(E.rer)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>${c?'每日熱量（自訂）':`每日熱量（RER × ${f}）`}</small><b>${r(E.kc)} <i>kcal</i></b></div>`:''}</div>`:'')+(N.length?`<ul class="note">${N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
- E.t=E.kc?`${s==='dog'?'狗':'貓'}${w?` ${w} kg`:''}（${x[0].replace(/（.*/,'')}${E.h==='ckd'?'、慢性腎病'+(E.k?`第 ${E.k} 期`:''):E.h==='dm'?'、糖尿病':''}），每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
+ E.t=E.kc?`${s==='dog'?'狗':'貓'}${w?` ${w} kg`:''}（${x[0].replace(/（.*/,'')}${E.c.map(q=>'、'+({ckd:'慢性腎病'+(E.k?`第 ${E.k} 期`:''),dm:'糖尿病',pan:'胰臟炎'})[q]).join('')}），每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
 function read(){FD=[];for(let i=1;i<=foods;i++){const u=$('fu'+i).value,t=$('ft'+i).value,k=n('fk'+i),g=n('fg'+i);$('fgw'+i).classList.toggle('hide',u!=='c');
   const ty={d:'乾糧',w:'罐頭',o:'鮮食',s:'零食'}[t],x={i,ty,nm:$('fn'+i).value.trim()||(foods>1?`食物 ${i}（${ty}）`:ty),t,sh:n('fp'+i),u,k,g};
   $('nt'+i).textContent=`食物 ${i}：${$('fn'+i).value.trim()||ty}`;$('nw'+i).placeholder=t==='d'?'例如 10':'例如 78';
@@ -330,6 +341,7 @@ function judge(key,g,me){const s=sp(),S={...STD[s][E.grow?'g':'a']};if(s==='dog'
   return `<span class="ok">範圍內</span>${sm}`}
  if(E.dm&&key==='c'){const m=me&&me.c;if(m==null)return '—';return `<span class="${m<=12?'ok':m<=15?'wa':'lo'}">${m<=12?'符合':m<=15?'接近':'過高'}</span><small>占熱量 ${r(m)}%<br>目標約 12%，低於 15%</small>`}
  if(E.dm&&key==='p'){const m=me&&me.p;if(m!=null)return `<span class="${m>=40?'ok':'lo'}">${m>=40?'符合':'偏低'}</span><small>占熱量 ${r(m)}%<br>目標 40–45% 以上</small>`}
+ if(E.pan&&s==='dog'&&key==='f'){const t=g<13.8?['lo','不足']:g<20?['ok','低脂']:g<30?['wa','略高']:['lo','過高'];return `<span class="${t[0]}">${t[1]}</span><small>胰臟炎目標低於 3 g，<br>較嚴格低於 2 g<br>每 100 kcal</small>`}
  const a=S[key],b=S[key+'Max'];if(key==='c')return '<small>沒有最低需求</small>';if(!a)return '—';
  const q=v=>key==='ca'||key==='ph'||key==='ep'?r(v*1000)+' mg':r(v,1)+' g',sm=`<small>最低 ${q(a/10)}${b?`<br>最高 ${q(b/10)}`:''}<br>每 100 kcal</small>`;
  return g<a*.995?`<span class="lo">不足</span>${sm}`:b&&g>b?`<span class="lo">超過</span>${sm}`:`<span class="ok">足夠</span>${sm}`}
@@ -339,10 +351,10 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
  for(const [k] of NU){const no=act.filter(x=>x.bad||!x.kg||x[k]===null);if(no.length===act.length)continue;if(no.length||!tot){miss[k]=no;continue}mix[k]=act.reduce((a,x)=>a+g(x,k)*x.sh/tot,0)}
  M=mix;const one=act.length===1,X=act[0];
  let me=null;if(mix.p!=null&&mix.f!=null&&mix.c!=null){const P=3.5*mix.p,A=8.5*mix.f,C=3.5*mix.c,t=P+A+C;me={p:P/t*100,f:A/t*100,c:C/t*100}}
- const rows=[],tx=[];
+ const rows=[],tx=[],cat0=sp()==='cat';
  for(const [k,nm,mg] of NU){if(mix[k]==null)continue;const v=mix[k],day=E.day?v*E.day/1000:null,dm=one&&X.w!==null&&X.w<100?X[k]*100/(100-X.w):null,j=judge(k,v,me);
   rows.push(`<tr><th scope="row">${nm}${dm!==null?`<small>乾物 ${r(dm,mg?2:1)}%</small>`:''}</th><td>${U(v/10,mg)}</td><td>${day!==null?U(day,mg):'—'}</td><td>${j}</td></tr>`);tx.push(`${nm} ${U(v/10,mg)}/100 kcal${day!==null?`、每天 ${U(day,mg)}`:''}`)}
- const std=E.grow?'生長與繁殖標準':E.ckd?'腎臟處方與成年標準':E.dm?'糖尿病貓與成年標準':'成年標準';
+ const ds=[E.ckd&&'腎病',E.dm&&'糖尿病',E.pan&&!cat0&&'胰臟炎'].filter(Boolean),std=E.grow?'生長與繁殖標準':ds.length?ds.join('、')+'與成年標準':'成年標準';
  let h=`<h3>${one?'營養素分析':'混合後整體'}</h3>${er}`;
  if(one)h+=`<p style="margin-top:0">${esc(X.nm)}：<b>${r(X.kg)} kcal/kg</b>${X.est?'（公式估算）':''}</p>`;
  if(rows.length)h+=`<table class="tbl num nt"><thead><tr><th scope="col">營養素</th><th scope="col">每 100 kcal</th><th scope="col">每天吃進</th><th scope="col">對照<small>${std}</small></th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
@@ -357,7 +369,9 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
   if(cat&&E.k<3)li.push(`${E.k?'':'第 1–2 期'}早期貓血磷正常時，太早嚴格限磷可能<b>血鈣過高</b>${ref(16)}，換食前後請驗血磷和血鈣`);
   if(mix.p!=null&&mix.p/10>REN[sp()].p[1])li.push('蛋白質較高不一定不好，請一起看蛋白尿、氮血症和肌肉量');
   li.push('<a class="in" href="/kidney/#diet">慢性腎病的食物選擇 →</a>')}
- if(E.dm){li.push(`糖尿病貓：蛋白質占熱量 40–45% 以上（每 100 kcal 超過 10 g），碳水低於 12–15%（每 100 kcal 低於 3 g）${ref(17)}`,`罐頭優先，或罐頭混搭乾糧${ref(17)}`,`同時有慢性腎病時，請先以腎病等共病安排飲食${ref(18)}`)}
+ if(E.dm){li.push(E.ckd?`糖尿病合併腎病：蛋白質不套用糖尿病的高蛋白目標，碳水仍以低於 12–15% 為參考${ref('17,18')}`:`糖尿病貓：蛋白質占熱量 40–45% 以上（每 100 kcal 超過 10 g），碳水低於 12–15%（每 100 kcal 低於 3 g）${ref(17)}`,`罐頭優先，或罐頭混搭乾糧${ref(17)}`)}
+ if(E.dmd)li.push(`糖尿病狗沒有固定的碳水或脂肪數字；完整均衡、固定份量，纖維較高的飲食可減少餐後血糖上升，但太瘦的狗不適合低熱量高纖飲食${ref(21)}`);
+ if(E.pan)li.push(cat?`貓胰臟炎一般<b>不需要限制脂肪</b>${ref('19,22')}`:`狗胰臟炎：脂肪每 1000 kcal 低於 30 g${ref(19)}，較嚴格是低於 20 g${ref(20)}；不能完全無脂，至少約 14 g${ref(19)}。零食也要算進去`)
  const na=act.filter(x=>x.full&&(x.a===null||x.b===null));if(na.length)li.push(`${na.map(x=>esc(x.nm)).join('、')}沒有填灰分或纖維，<b>碳水會高估</b>`);
  o.innerHTML=h+`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;if(tx.length)NT=(one?'食物營養：':'混合後營養：')+tx.join('；')}
 function goals(){const s=sp(),c=E.ckd,t=c?'':'・慢性腎病';let a=[];
@@ -382,14 +396,14 @@ function oil(){OT='';goals();const o=$('oo'),g=$('og').value,s=sp(),w=E.w;$('ocw
   h+=`<p class="big">每天 ${r(x,2)} ${u}</p>`;const it=v=>`<b>${r(v,1)} ${u}</b>：補 ${r(v*a)} mg，合計 ${r(diet+v*a)} mg${wt?`，約 ${r(v*wt/1000*9)} kcal`:''}${top&&diet+v*a>top*1.005?' '+hot('（超過 140 mg/kg^0.75）'):''}`;
   if(lo>0)Z.push(`<li>取 ${it(lo)}</li>`);if(Math.abs(hi-lo)>1e-6)Z.push(`<li>取 ${it(hi)}</li>`);tot=diet+hi*a;
   if(u!=='mL'&&x<.75)Z.push('<li>不到一整份，可考慮改用液態魚油，比較好量</li>');OT+=`，約 ${r(x,2)} ${u}/天（每${u} ${r(a)} mg）`}
- if(top){const nr=370*E.m;Z.push(tot>nr?`<li class="hot">合計超過健康成犬安全上限 ${r(nr)} mg（370 mg/kg^0.75）</li>`:`<li>健康成犬安全上限 ${r(nr)} mg，目前沒有超過</li>`)}
+ if(top){const nr=370*E.m;if(E.pan)Z.push('<li class="hot">魚油也是脂肪，胰臟炎的狗要算進脂肪總量，急性期先不要加</li>');Z.push(tot>nr?`<li class="hot">合計超過健康成犬安全上限 ${r(nr)} mg（370 mg/kg^0.75）</li>`:`<li>健康成犬安全上限 ${r(nr)} mg，目前沒有超過</li>`)}
  o.innerHTML=h+`<ul>${cap}${note}${Z.join('')}</ul>`}
 function all(){const gm=MD()==='g';$('fds').className=gm?'mdg':'mdr';$('mlw').classList.toggle('hide',gm);$('mdh').innerHTML=gm?'填每種食物的熱量和每天給的量，算出總熱量夠不夠。最多 5 種，零食也可以加進去。':'填每種食物的熱量和想要的比例，算出各要給幾克。最多 5 種。';energy();read();grams();nutri();oil()}
 const TB=['food','nut','oil'];
 function tab(k){for(const x of TB){const on=x===k;$('t-'+x).setAttribute('aria-selected',on);$('t-'+x).tabIndex=on?0:-1;$('p-'+x).hidden=!on}$('ref-oil').hidden=k!=='oil';$('ref-nut').hidden=k==='oil'}
 function init(){lsFill();foods=1;$('fds').innerHTML=food(1);$('nds').innerHTML=ana(1);$('addf').hidden=false;goals.s='';all()}
 F.addEventListener('submit',e=>e.preventDefault());
-F.addEventListener('input',e=>{const t=e.target,m=/^ft(\d)$/.exec(t.id);if(t.name==='sp')lsFill();if(t.id==='ls')$('fa').value=L()[1];if(t.id==='hs'&&t.value==='dm'&&sp()!=='cat')t.value='ok';if(m&&$('fk'+m[1]).value==='')$('fu'+m[1]).value=t.value==='w'?'c':t.value==='d'?'kg':'h';$('cpm').textContent='';all()});
+F.addEventListener('input',e=>{const t=e.target,m=/^ft(\d)$/.exec(t.id);if(t.name==='sp')lsFill();if(t.id==='ls')$('fa').value=L()[1];if(m&&$('fk'+m[1]).value==='')$('fu'+m[1]).value=t.value==='w'?'c':t.value==='d'?'kg':'h';$('cpm').textContent='';all()});
 for(const x of TB)$('t-'+x).addEventListener('click',()=>{tab(x);history.replaceState(null,'','#'+x)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{const i=TB.findIndex(x=>$('t-'+x).getAttribute('aria-selected')==='true'),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const k=TB[(i+d+3)%3];tab(k);$('t-'+k).focus()}});
 $('addf').addEventListener('click',()=>{if(foods<MX){addFood();if(foods===2&&$('ft1').value==='d'){$('ft2').value='w';$('fu2').value='c'}all()}});
