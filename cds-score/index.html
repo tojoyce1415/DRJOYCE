@@ -193,7 +193,7 @@ f.addEventListener('submit',e=>{e.preventDefault();clear();
  const warn=rf.length?'<div class="alert" style="margin-top:0"><b>請立刻聯絡獸醫師或就醫</b><br>您勾選了：'+rf.join('、')+'。這些不像單純的認知功能障礙，請不要等，也不要只看下面的結果。</div>':'';
  const rt=rf.length?'\n需要留意：'+rf.join('、'):'';
  if(sp==='cat'){const c=checked('ct');
-  const h=c.length?`<h3>貓咪有 ${c.length} 項改變</h3><p>這<b>不代表一定是認知功能障礙</b>，但建議和獸醫師討論。</p>${li(c)}<h4>接下來可以怎麼做？</h4>${li(['檢查<a class="in" href="/hyperthyroid/">甲狀腺</a>、腎臟、血糖和<b>血壓</b>。這些疾病也常讓老貓半夜嚎叫或亂尿。','檢查關節、牙齒疼痛，以及視力和聽力。','把半夜嚎叫或走動的樣子錄下來。'])}`
+  const h=c.length?`<h3>貓咪有 ${c.length} 項改變</h3><p>這<b>不代表一定是認知功能障礙</b>，但建議和獸醫師討論。</p>${li(c)}<h4>接下來可以怎麼做？</h4>${li(['檢查<a class="in" href="/hyperthyroid/">甲狀腺</a>、<a class="in" href="/kidney/">腎臟</a>、血糖和<b>血壓</b>。這些疾病也常讓老貓半夜嚎叫或亂尿。','檢查關節、牙齒疼痛，以及視力和聽力。','把半夜嚎叫或走動的樣子錄下來。'])}`
    :'<h3>目前沒有勾選到改變</h3><p>10 歲以上的貓咪，建議每次健康檢查時再填一次，並和以前比較。</p>';
   return show(warn+h,`【貓咪行為改變勾選】${day}\n${c.length?c.map(x=>'・'+x).join('\n'):'沒有勾選到改變'}${rt}\n（毛路同行症狀勾選表，未計分，非診斷）`)}
  const v=[],miss=[];for(let i=1;i<=17;i++){const x=f.elements['c'+i].value;$('cq'+i).classList.toggle('miss',x==='');if(x==='')miss.push(i);v[i]=Number(x)}

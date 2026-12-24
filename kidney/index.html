@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>犬貓慢性腎病｜毛路同行</title>
+<meta name="description" content="犬貓慢性腎病衛教：成因、症狀、2026 年 IRIS 分期、治療方式、腎臟處方飲食與居家照護。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="犬貓慢性腎病｜毛路同行">
+<meta property="og:description" content="陪你看懂健康，伴牠一起走好每一步">
+<meta property="og:image" content="https://drjoyce.vercel.app/kidney/img/ckd-kidney.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child>*{border-bottom:0}.tbl thead th{background:var(--g2);color:var(--g)}
+.tbl ul{padding-left:1.2em;margin:0}.tbl li{margin:.2em 0}.tbl tbody th{width:19%}
+@media(max-width:700px){.tbl.stack thead{display:none}.tbl.stack tr,.tbl.stack th,.tbl.stack td{display:block;width:100%}.tbl.stack tbody th{background:var(--g2);color:var(--g);border-bottom:0}.tbl.stack tr:last-child>*:not(:last-child){border-bottom:1px solid var(--line)}.tbl.stack td::before{content:attr(data-t);display:block;font-weight:700;color:var(--g);font-size:14px}}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+.sym.hl li{background:light-dark(#FFF3D6,#3a2f17);border-left-color:#E59A2F}
+.sym.hl li b{color:light-dark(#8A5200,#ffc977)}
+.duo .pic{max-width:460px;margin:20px auto}
+@media(min-width:760px){.duo{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:16px;align-items:stretch;margin:14px 0}
+.duo .cards{grid-template-columns:1fr;margin:0}.duo .card{display:flex;flex-direction:column;justify-content:center}.duo .pic{max-width:none;margin:0}
+.duo.mech{grid-template-columns:minmax(0,1fr) 312px}.duo.mech .pic{align-self:start}.duo.look .pic{align-self:center}.duo .sym{grid-template-columns:1fr;gap:9px;margin:0}.duo .sym li{padding:7px 18px;align-content:center}}
+.h3b{font-size:clamp(20px,2.6vw,26px);margin-top:1.6em}
+@media(min-width:960px){.duo.look{grid-template-columns:minmax(0,1fr) 470px}}
+.figk{max-width:460px;margin:0 auto}.sp2{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;margin-right:6px;white-space:nowrap}.sp2.cat{background:#fbe9ef;color:#b0486a}
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.stg div{border-radius:12px;padding:12px 10px;text-align:center;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.5}.stg img{display:block;width:100%;max-width:190px;height:auto;margin:8px auto;border-radius:10px;background:#fdf5e9}.stg b{display:block;color:var(--g);font-size:16px}.stg i{display:block;height:8px;border-radius:9px;background:var(--g2);margin:8px 4px;overflow:hidden}.stg i::before{content:"";display:block;height:100%;width:var(--w);background:var(--g);border-radius:9px}
+@media(max-width:560px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl.num th,.tbl.num td{padding:10px 8px;font-size:14px}}
+.tbl.num tbody th{width:auto}.tbl.num th .sp2{display:table;margin-bottom:4px}a.in{color:var(--g);font-weight:700}
+
+.big4{min-width:860px;font-size:14.5px;line-height:1.55}.big4 th,.big4 td{padding:9px 12px;border-right:1px solid var(--line);vertical-align:middle}.big4 tr>*:last-child{border-right:0}.big4 thead th{text-align:center}.big4 tbody th{width:15%;background:var(--g2);color:var(--g);position:sticky;left:0}.big4 tr.p td{background:light-dark(#FFF3D6,#3a2f17)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,3vw,26px);margin:14px 0}
+.tool fieldset{border:0;padding:0;margin:0 0 14px}.tool legend{font-weight:700;color:var(--g);padding:0;margin-bottom:8px}
+.pick{display:flex;gap:10px}.pick label{flex:1;position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.pick span{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:17px}.pick input:checked+span{border-color:var(--g);background:var(--g2);color:var(--g)}.pick input:focus-visible+span{outline:2px solid var(--g);outline-offset:2px}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.f label{display:block;font-weight:500;font-size:15px;margin-bottom:4px}.f div{display:flex;gap:6px}.f input,.f select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:8px 12px;width:100%}.f select{width:auto;flex:none}.f input:focus-visible,.f select:focus-visible{outline:2px solid var(--g)}
+.hint{font-size:13px;line-height:1.55;color:var(--mute);margin:5px 0 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns button{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:light-dark(#fff,#141a13);cursor:pointer}.btns button.w{background:none;color:var(--g)}
+.err{color:var(--red);font-weight:700}.rs{border:2px solid var(--g);border-radius:16px;background:var(--card);padding:18px clamp(14px,3vw,26px);margin:16px 0}.rs{scroll-margin-top:64px}.rs h3{margin-top:0;font-size:24px;color:var(--g)}.rs h4{margin:1.1em 0 .3em;font-size:17px;color:var(--g)}.rs ul{padding-left:1.2em;margin:.3em 0}.rs .hot{color:var(--red);font-weight:700}
+.ev{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 11px;margin:0 0 6px;background:var(--g2);color:var(--g)}.ev.m{background:light-dark(#FFF3D6,#3a2f17);color:light-dark(#8A5200,#ffc977)}.ev.n{background:light-dark(#eceeea,#30382c);color:var(--mute)}
+.sup .card h3{margin-bottom:4px}.sup .card p{margin:.4em 0}
+.big4{overflow:visible}.big4 thead th:first-child{position:sticky;left:0;z-index:2;border-top-left-radius:13px}.big4 thead th:last-child{border-top-right-radius:13px}.big4 tbody th{z-index:1}.big4 tbody tr:last-child th{border-bottom-left-radius:13px}.iris{min-width:900px;table-layout:fixed}.iris tbody th{width:auto}.iris thead th:first-child{width:104px;position:sticky;left:0;z-index:1}.iris thead th{font-size:17px}.iris small{display:block;font-weight:400;font-size:12px}.iris td{vertical-align:top!important}.iris .im td{text-align:center}.iris img{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 8px;border-radius:10px}.iris .v{font-size:16px;font-weight:700;white-space:nowrap;margin:3px 0}.iris .tbl th .sp2,.iris td .sp2{display:inline-block;margin-bottom:0}.iris td p{margin:0 0 4px;color:var(--g)}
+@media(max-width:700px){.iris td[colspan] ul{position:sticky;left:88px;width:255px}.iris{min-width:760px}.iris thead th:first-child{width:80px}.iris th,.iris td{padding:9px 8px}}
+.card li.hot{list-style:none;margin:8px 0 0 -1.2em;padding:8px 14px;border-radius:10px;background:light-dark(#fde4e4,#4a1f22);border:1px solid light-dark(#e9a3a6,#8a3d42);color:light-dark(#a51f2b,#ffb3b8)}.card li.hot span{display:block;font-weight:700}
+.toolbtn{display:flex;align-items:center;gap:12px;max-width:560px;margin:16px 0;padding:14px 16px;border-radius:16px;background:#4f8f1f;color:#fff;text-decoration:none;box-shadow:0 4px 12px rgba(60,90,30,.28)}.toolbtn:hover{background:#437a1a}.toolbtn:focus-visible{outline:3px solid var(--warnline);outline-offset:2px}.toolbtn .emo-ic{flex:none;width:56px!important;height:56px!important;margin:0;padding:5px;border-radius:12px;background:#fff}.toolbtn span{flex:1}.toolbtn b{display:block;font-size:19px;line-height:1.35}.toolbtn small{display:block;font-size:14px;line-height:1.5}.toolbtn i{flex:none;font-style:normal;font-weight:700;font-size:15px;background:#fff;color:#3d6e14;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.svb{margin:12px 0}.svb button{font:inherit;font-weight:700;min-height:48px;padding:8px 22px;border-radius:12px;border:0;background:#4f8f1f;color:#fff;cursor:pointer}.svb button:focus-visible{outline:3px solid var(--warnline);outline-offset:2px}
+#kimg{width:min(94vw,640px);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:0 16px 16px;background:var(--card);color:var(--ink)}#kimg::backdrop{background:rgba(20,30,15,.6)}#kimg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}#kimg p{font-size:14px}.kbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;background:var(--card);padding:14px 0 8px}.kbar a,.kbar button{font:inherit;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:6px 16px;border-radius:12px;border:2px solid #4f8f1f;background:#4f8f1f;color:#fff;text-decoration:none;cursor:pointer}.kbar [hidden]{display:none}.kbar button.w{background:none;color:var(--g);margin-left:auto}
+.wn{display:block;margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--warn);border:1px solid var(--warnline);font-weight:700}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>犬貓慢性腎病</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<nav aria-label="分頁"><div class="scroll">
+<a href="#learn">認識疾病</a><a href="#signs">症狀</a><a href="#diagnosis">診斷</a><a href="#staging">腎病分級</a><a href="#treat">治療與預後</a><a href="#diet">飲食與喝水</a><a href="#supplement">保健品</a><a href="#home">居家照護</a>
+</div></nav>
+
+<main>
+<!-- ============ 認識疾病 ============ -->
+<section class="view band" id="v-learn"><div class="wrap">
+<h2>什麼是慢性腎病？</h2>
+<div class="split"><div>
+<p class="lead">腎臟裡有許多稱為<b>「腎單位」</b>的小過濾器，負責排出廢物、保留水分、調節血壓與電解質，也會製造幫助造血的激素。</p>
+<p><b>慢性腎病（CKD）</b>是腎臟的構造或功能<b>長期受損，通常持續 3 個月以上</b><sup class="ref">[1]</sup>。受損的腎單位無法再生，所以治療的重點是<b>保護還在工作的腎單位、延緩惡化、維持生活品質</b>。</p>
+<p>腎臟的備用能力很強，早期幾乎沒有症狀；等到看得出不舒服，通常已經損失不少功能，因此<b>定期健康檢查</b>很重要。</p></div>
+<figure class="pic"><img src="img/ckd-kidney.jpg" width="780" height="980" alt="慢性腎病的腎臟剖面圖：表面凹凸不平，皮質出現淺色疤痕" style="max-width:320px;margin:0 auto"><figcaption>慢性腎病的腎臟：表面凹凸不平、出現疤痕（示意圖）</figcaption></figure></div>
+<h3 class="h3b">為什麼會得到慢性腎病？</h3>
+<p>很多毛孩確診時已經找不到最初的原因，貓咪更是如此<sup class="ref">[1]</sup>。常見的相關因素：</p>
+<div class="cards">
+<div class="card"><h3><span class="sp2">狗</span>狗狗</h3><ul><li>年紀增長、腎臟慢慢退化</li><li><b>腎絲球疾病</b>：蛋白質從尿液流失</li><li>先天或遺傳性腎臟病，年輕狗狗也可能發生</li><li>腎盂腎炎、鉤端螺旋體感染、結石或阻塞</li><li>曾經急性腎損傷，例如中毒或嚴重脫水</li></ul></div>
+<div class="card"><h3><span class="sp2 cat">貓</span>貓咪</h3><ul><li><b>年紀</b>是最主要的風險因素<sup class="ref">[1]</sup></li><li>波斯貓的<b>多囊腎</b>；阿比西尼亞、索馬利、暹羅、東方貓的腎臟類澱粉沉積症<sup class="ref">[1]</sup></li><li>輸尿管結石反覆阻塞<sup class="ref">[1]</sup></li><li><a class="in" href="/hyperthyroid/">甲狀腺亢進</a>、持續蛋白尿、腎臟反覆缺血<sup class="ref">[1]</sup></li><li>牙周病也可能有關<sup class="ref">[1]</sup></li></ul></div></div>
+<h3 class="h3b">哪些毛孩要特別注意？</h3>
+<ul class="sym hl"><li><b><span class="sp2">狗</span>中老年犬</b>英國的研究中，超過六成病犬確診時已大於 12 歲；可卡犬、查理斯王騎士犬風險較高，也較常同時有高血壓或心臟病。<sup class="ref">[5]</sup></li>
+<li><b><span class="sp2 cat">貓</span>7 歲以上的貓咪</b>12 歲以上貓咪，不同研究的盛行率為 28–81%。指引建議 7–10 歲每年檢查一次，超過 10 歲每年兩次。<sup class="ref">[1]</sup></li></ul><div class="next"><a href="#signs">下一頁：症狀 →</a></div>
+</div></section>
+
+<!-- ============ 症狀 ============ -->
+<section class="view band" id="v-signs"><div class="wrap">
+<h2>會有什麼症狀呢？</h2>
+<p class="lead">症狀多半<b>慢慢出現</b>，很容易被當成「年紀大了」。可能出現一個到多個下列症狀：</p>
+<ul class="sym"><li><b>喝多、尿多</b>貓砂尿塊變大變多、狗狗尿液變淡或開始漏尿。<span class="wn"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt="警示">原本不愛喝水的狗貓突然開始主動喝水，也可能是一個警訊喔！</span></li><li><b>體重減輕、肌肉變少</b>貓咪可能在確診前約 3 年就開始變瘦。<sup class="ref">[1]</sup></li><li><b>食慾變差、噁心、嘔吐</b>英國的研究中，約一半的病犬有嘔吐、約四成食慾下降。<sup class="ref">[5]</sup></li><li><b>口臭、口腔潰瘍</b>較嚴重時，體內廢物累積造成。</li><li><b>沒精神、牙齦蒼白</b>可能和貧血有關。</li><li><b>便祕（貓咪較常見）</b>可能是慢性脫水或血鉀過低的警訊。<sup class="ref">[1]</sup></li><li><b>沒力氣、頭抬不起來（貓咪）</b>可能是血鉀過低。<sup class="ref">[1]</sup></li></ul>
+<div class="alert"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>出現這些狀況請立刻就醫！</b><br>完全不吃不喝、持續嘔吐、尿很少或尿不出來、非常虛弱、抽搐、突然看不見或瞳孔放大，可能是腎病急性惡化、輸尿管阻塞或嚴重高血壓，<b>需要緊急處理</b>。</div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>誤食這些東西，還沒有症狀也要馬上就醫</b><br><span class="sp2">狗</span>葡萄、葡萄乾、抗凍劑、人用止痛藥<br><span class="sp2 cat">貓</span>百合（花、葉、花粉、花瓶的水）、抗凍劑、人用止痛藥</div><div class="next"><a href="#diagnosis">下一頁：診斷 →</a></div>
+</div></section>
+
+<!-- ============ 診斷 ============ -->
+<section class="view band" id="v-diagnosis"><div class="wrap">
+<h2>要怎麼確診呢？</h2>
+<p class="lead">需要把多項檢查放在一起看，並確認變化是<b>持續存在</b>的。單次指數偏高，可能是脫水、急性腎損傷或泌尿道阻塞，不一定是慢性腎病。</p>
+<ol class="steps">
+<li><div><b class="t">血液檢查</b><b>肌酸酐</b>和 <b>SDMA</b> 評估腎功能，兩項一起看更準確<sup class="ref">[4]</sup>。<b>肌肉量過少</b>時，肌酸酐可能偏低，而低估腎病。也會檢查血磷、血鉀、血鈣和貧血；老貓建議一併檢查<a class="in" href="/hyperthyroid/#diagnosis">甲狀腺</a>。</div></li>
+<li><div><b class="t">完整尿液檢查</b>包含<b>尿比重、試紙、尿渣和尿蛋白（UPC）</b>，必要時做<b>細菌培養</b>。<ul><li><b>尿比重</b>：看濃縮能力，狗低於 1.030、貓低於 1.035 值得進一步檢查<sup class="ref">[4]</sup></li><li><b>試紙</b>：初步看尿糖、潛血、蛋白質等</li><li><b>尿渣</b>：用顯微鏡看細胞、細菌、結晶和圓柱體</li><li><b>尿蛋白／肌酸酐比（UPC）</b>：看有沒有蛋白尿，以及嚴重程度</li></ul></div></li>
+<li><div><b class="t">血壓測量</b>收縮壓 160 mmHg 以上屬於高血壓<sup class="ref">[4]</sup>。緊張會讓血壓升高，所以需要在安靜的環境多次測量。高血壓的貓咪最多有八成會傷到眼睛<sup class="ref">[1]</sup>，常會一起檢查眼底。</div></li>
+<li><div><b class="t">影像檢查</b>超音波、X 光看腎臟大小和構造，也檢查結石、阻塞、多囊腎或腫瘤。</div></li>
+</ol>
+<div class="next"><a href="#staging">下一頁：腎病分級 →</a></div>
+</div></section>
+
+<!-- ============ 腎病分級 ============ -->
+<section class="view band" id="v-staging"><div class="wrap">
+<h2>慢性腎病分成幾期？</h2>
+<p>採用國際腎臟權益協會（IRIS）2026 年的標準<sup class="ref">[4]</sup>。要在<b>水分充足、病情穩定</b>時，<b>至少檢查兩次</b>才能確定期別。</p>
+<a class="toolbtn" href="#stage"><img class="emo-ic" src="/assets/icons/kidney.svg" width="64" height="64" alt=""><span><b>腎病分級小工具</b><small>輸入檢查報告數值，看參考分期和建議</small></span><i aria-hidden="true">開始 →</i></a>
+<p style="font-size:14px;color:var(--mute)">手機可以左右滑動看完整表格。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="IRIS 分期、數值與建議治療大表"><table class="tbl big4 iris"><thead><tr><th scope="col">分期</th><th scope="col">第 1 期</th><th scope="col">第 2 期</th><th scope="col">第 3 期</th><th scope="col">第 4 期</th></tr></thead><tbody>
+<tr class="im"><th scope="row">腎臟變化</th><td><img src="img/stage1.jpg" width="420" height="670" alt="第 1 期：腎臟表面平滑，只有少數小疤痕" loading="lazy">通常沒有症狀，但已有腎臟異常</td><td><img src="img/stage2.jpg" width="420" height="670" alt="第 2 期：腎臟稍微縮小，疤痕變多" loading="lazy">沒有症狀或很輕微</td><td><img src="img/stage3.jpg" width="420" height="670" alt="第 3 期：腎臟縮小，表面凹凸不平" loading="lazy">開始出現多種症狀</td><td><img src="img/stage4.jpg" width="420" height="670" alt="第 4 期：腎臟明顯縮小，布滿疤痕" loading="lazy">症狀明顯，尿毒危象風險高</td></tr>
+<tr><th scope="row">肌酸酐<br>CREA<small>mg/dL</small></th><td><div class="v"><span class="sp2">狗</span>&lt;1.4</div><div class="v"><span class="sp2 cat">貓</span>&lt;1.6</div></td><td><div class="v"><span class="sp2">狗</span>1.4–2.8</div><div class="v"><span class="sp2 cat">貓</span>1.6–2.8</div></td><td><div class="v"><span class="sp2">狗</span>2.9–5.0</div><div class="v"><span class="sp2 cat">貓</span>2.9–5.0</div></td><td><div class="v"><span class="sp2">狗</span>&gt;5.0</div><div class="v"><span class="sp2 cat">貓</span>&gt;5.0</div></td></tr>
+<tr><th scope="row">SDMA<small>µg/dL</small></th><td><div class="v"><span class="sp2">狗</span>&lt;18</div><div class="v"><span class="sp2 cat">貓</span>&lt;18</div></td><td><div class="v"><span class="sp2">狗</span>18–35</div><div class="v"><span class="sp2 cat">貓</span>18–25</div></td><td><div class="v"><span class="sp2">狗</span>36–54</div><div class="v"><span class="sp2 cat">貓</span>26–38</div></td><td><div class="v"><span class="sp2">狗</span>&gt;54</div><div class="v"><span class="sp2 cat">貓</span>&gt;38</div></td></tr>
+<tr class="tx"><th scope="row">建議治療</th><td><ul><li>找出並治療原因，例如感染、結石</li><li>停用可能傷腎的藥物</li><li>通常尚不需要更換處方飼料；<b>有蛋白尿時使用</b></li><li><span class="sp2 cat">貓</span>血磷正常時，避免太早嚴格限磷</li></ul></td><td><p><b>第 1 期的項目，再加上：</b></p><ul><li><b>可考慮腎臟處方飲食</b>；貓先看血磷和血鈣</li><li>血磷控制在<br><span class="sp2">狗</span>2.7–4.6 mg/dL<br><span class="sp2 cat">貓</span>2.7–4.5 mg/dL</li><li><span class="sp2 cat">貓</span>血鉀過低時補充鉀</li><li><b>注意貧血</b>，血容比達到下面標準時討論治療<sup class="ref">[2,3]</sup><br><span class="sp2">狗</span>&lt;30%，或持續 30–35%<br><span class="sp2 cat">貓</span>&lt;25%，或持續 25–28%</li><li><b>噁心、食慾差</b>時，用止吐或促進食慾的藥物</li></ul></td><td><p><b>第 2 期的項目，再加上：</b></p><ul><li><b>建議使用腎臟處方飲食</b></li><li>血磷目標改為 2.7–5.0 mg/dL</li><li>檢查並治療酸中毒</li><li>部分毛孩需要長期補充水分</li><li>用藥後仍吃不夠時，討論<b>餵食管</b></li></ul></td><td><p><b>第 3 期的項目，再加上：</b></p><ul><li>血磷目標改為 2.7–6.0 mg/dL</li><li>加強預防營養不良和脫水，考慮<b>餵食管</b></li><li>可討論透析</li><li>定期評估生活品質</li></ul></td></tr>
+<tr><th scope="row">每一期<br>都要</th><td colspan="4"><ul><li><b>量血壓</b>：收縮壓持續 160 mmHg 以上需要治療</li><li><b>驗尿蛋白（UPC）</b>：狗大於 0.5、貓大於 0.4 時，找原因並治療</li><li>隨時有乾淨的水，<b>脫水時輸液</b>；零食不超過一天總熱量的 10%</li></ul></td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)">分期與治療依 IRIS 2026 年資料整理<sup class="ref">[2,3,4]</sup>。插圖示意腎臟逐漸縮小、出現疤痕的過程；每隻毛孩的腎臟外觀不同，<b>期別要看抽血數值，不能只看腎臟的大小或外形</b>。</p>
+<p style="font-size:14px;color:var(--mute)">肌肉量過少的毛孩，肌酸酐可能低估腎病，請搭配 SDMA 判讀。不同檢驗方法可能有差異，請由獸醫師判讀。</p>
+<h3>分期之外，還要看蛋白尿和血壓</h3>
+<div class="cards"><div class="card"><h3><img class="emo-ic" src="/assets/icons/drop.svg" width="64" height="64" alt="">蛋白尿（UPC）<sup class="ref">[4]</sup></h3><ul><li>正常：小於 0.2</li><li>臨界：狗 0.2–0.5、貓 0.2–0.4</li><li class="hot">蛋白尿：<b>狗大於 0.5、貓大於 0.4</b><span>持續偏高，要找原因並開始治療</span></li></ul></div><div class="card"><h3><img class="emo-ic" src="/assets/icons/heart.svg" width="64" height="64" alt="">收縮壓（mmHg）<sup class="ref">[4]</sup></h3><ul><li>正常：小於 140</li><li>偏高：140–159</li><li class="hot">高血壓：<b>160–179</b><span>持續偏高，要開始治療</span></li><li class="hot">嚴重高血壓：<b>180 以上</b><span>要盡快開始治療</span></li></ul></div></div><a class="toolbtn" href="#stage"><img class="emo-ic" src="/assets/icons/kidney.svg" width="64" height="64" alt=""><span><b>腎病分級小工具</b><small>輸入檢查報告數值，看參考分期和建議</small></span><i aria-hidden="true">開始 →</i></a>
+<div class="next"><a href="#treat">下一頁：治療與預後 →</a></div>
+</div></section>
+
+<!-- ============ 分級小工具 ============ -->
+<section class="view band" id="v-stage"><div class="wrap">
+<p style="margin-top:0"><a class="in" href="#staging">← 回到腎病分級</a></p>
+<h2>慢性腎病分級小工具</h2>
+<p class="lead">輸入檢查報告上的數值，了解大概的 IRIS 分期，以及接下來可以和獸醫師討論的照顧重點。<sup class="ref">[2,3,4]</sup></p>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>使用前請先確認</b><br>適用於<b>已由獸醫師確認為慢性腎病</b>，而且<b>水分充足、狀況穩定</b>的狗貓。脫水、急性生病、泌尿道阻塞或住院中的數值，不能用來分期。</div>
+<form class="tool" id="kf" novalidate>
+<div class="btns" style="margin:0 0 14px;justify-content:flex-end"><button type="reset" class="w">一鍵清除</button></div>
+<fieldset><legend>1. 毛孩是？</legend><div class="pick"><label><input type="radio" name="sp" value="dog"><span>狗</span></label><label><input type="radio" name="sp" value="cat"><span>貓</span></label></div><div class="fs" style="margin-top:12px"><div class="f"><label for="knm">毛孩名字（可不填）</label><div><input id="knm" type="text" maxlength="20" autocomplete="off" placeholder="例如 咪咪"></div></div><div class="f"><label for="kdt">檢查日期（可不填）</label><div><input id="kdt" type="date"></div></div></div><p class="hint">名字和日期會顯示在儲存的圖片上。</p></fieldset>
+<fieldset><legend>2. 腎臟數值（至少填一項）</legend><div class="fs"><div class="f"><label for="kcr">肌酸酐 CREA</label><div><input id="kcr" aria-describedby="kcrh" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 2.1"><select id="kcru" aria-label="肌酸酐 CREA單位"><option>mg/dL</option><option>µmol/L</option></select></div><p class="hint" id="kcrh"><b>肌肉量過少</b>的毛孩，肌酸酐可能偏低，而<b>低估腎病</b>的程度，建議一起看 SDMA。</p></div><div class="f"><label for="ksd">SDMA (µg/dL)</label><div><input id="ksd" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 20"></div></div></div></fieldset>
+<fieldset><legend>3. 其他數值（有就填）</legend><div class="fs"><div class="f"><label for="kph">血磷 PHOS</label><div><input id="kph" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 4.8"><select id="kphu" aria-label="血磷 PHOS單位"><option>mg/dL</option><option>mmol/L</option></select></div></div><div class="f"><label for="kup">尿蛋白／肌酸酐比 UPC</label><div><select id="kups" aria-label="UPC 符號：等於、小於或大於"><option value="=">＝</option><option value="&lt;">＜</option><option value="&gt;">＞</option></select><input id="kup" aria-describedby="kuph" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 0.3"></div><p class="hint" id="kuph">報告寫「&lt;0.2」時，左邊選「＜」，再輸入 0.2。</p></div><div class="f"><label for="kbp">收縮壓 (mmHg)</label><div><input id="kbp" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 150"></div></div><div class="f"><label for="kht">血容比 HCT／PCV (%)</label><div><input id="kht" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 32"></div></div></div></fieldset>
+<p class="err" id="kerr" role="alert" hidden></p>
+<div class="btns"><button type="submit">看分期與建議</button><button type="reset" class="w">一鍵清除</button></div>
+</form>
+<div id="kout" aria-live="polite"></div>
+<dialog id="kimg" aria-label="分級結果圖片"><div class="kbar"><a id="kimgd" href="#" download>下載圖片</a><button type="button" id="kimgs" hidden>分享或存到相簿</button><button type="button" id="kimgx" class="w">關閉</button></div><p>手機也可以<b>長按圖片</b>，電腦可以按右鍵，選「儲存影像」。</p><img id="kimgv" alt="腎病分級參考結果圖片"></dialog>
+<p style="font-size:14px;color:var(--mute)">輸入的數值只在您的手機或電腦上計算，不會儲存或上傳。結果是衛教參考，<b>不能取代獸醫師的診斷</b>，也不要依結果自行用藥或停藥。</p>
+<div class="next"><a href="#treat">下一頁：治療與預後 →</a></div>
+</div></section>
+
+<!-- ============ 治療與預後 ============ -->
+<section class="view band" id="v-treat"><div class="wrap">
+<h2>要怎麼治療？</h2>
+<p class="lead">慢性腎病<b>無法根治，但可以控制</b>。獸醫師會依期別、尿蛋白和血壓，安排毛孩需要的項目，不是每隻都需要全部。</p>
+<h3 class="h3b">各期別的治療建議總表</h3>
+<p>期別越高，需要一起照顧的項目越多。<b>黃底是目前建議的血磷控制數值</b>。手機可以左右滑動看完整表格。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="各期別治療建議總表"><table class="tbl big4"><thead><tr><th scope="col">項目</th><th scope="col">第 1 期</th><th scope="col">第 2 期</th><th scope="col">第 3 期</th><th scope="col">第 4 期</th></tr></thead><tbody>
+<tr><th scope="row">肌酸酐 (mg/dL)</th><td>狗 &lt;1.4<br>貓 &lt;1.6</td><td>狗 1.4–2.8<br>貓 1.6–2.8</td><td>狗、貓<br>2.9–5.0</td><td>狗、貓<br>&gt;5.0</td></tr>
+<tr><th scope="row">SDMA (µg/dL)</th><td>狗、貓 &lt;18</td><td>狗 18–35<br>貓 18–25</td><td>狗 36–54<br>貓 26–38</td><td>狗 &gt;54<br>貓 &gt;38</td></tr>
+<tr><th scope="row">常見狀況</th><td>多半沒有症狀，但尿比重、蛋白尿或影像已有異常</td><td>沒有症狀或輕微，可能喝多尿多、變瘦</td><td>可能食慾差、嘔吐、變瘦、貧血</td><td>症狀明顯，尿毒危象風險高</td></tr>
+<tr><th scope="row">基礎照顧</th><td colspan="4">找出並治療可處理的原因（感染、結石阻塞、脫水）；停用可能傷腎的藥物；隨時有乾淨的水</td></tr>
+<tr><th scope="row">腎臟處方飲食</th><td>通常尚不需要更換處方飼料；<b>有蛋白尿時使用</b><br>貓血磷正常時，避免太早嚴格限磷</td><td><b>可考慮開始</b><br>貓先看血磷和血鈣，血磷正常可選中度限磷的早期處方</td><td><b>建議使用</b></td><td><b>建議使用</b>；吃不夠時考慮餵食管</td></tr>
+<tr class=p><th scope="row">血磷控制目標<br>(mg/dL)</th><td>未另訂目標，追蹤是否逐漸上升</td><td><b>狗 2.7–4.6<br>貓 2.7–4.5</b></td><td><b>2.7–5.0</b><br>（能低於 4.5 更理想）</td><td><b>2.7–6.0</b><br>（能低於 4.5 更理想）</td></tr>
+<tr><th scope="row">血磷超過目標</th><td>先檢查飲食與零食</td><td colspan="3">先用處方飲食；約 4–6 週後仍偏高，加<b>磷結合劑</b>並和食物一起給</td></tr>
+<tr><th scope="row">血壓</th><td colspan="4">收縮壓目標 <b>&lt;160 mmHg</b>（貓理想 &lt;140），避免 &lt;120。持續 ≥160 需治療；已傷到眼、腦、心時立即治療。脫水先矯正再用藥</td></tr>
+<tr><th scope="row">蛋白尿 (UPC)</th><td colspan="4">狗 &gt;0.5、貓 &gt;0.4：找原因，用處方飲食加 RAAS 抑制劑；臨界值（狗 0.2–0.5、貓 0.2–0.4）密切追蹤</td></tr>
+<tr><th scope="row">貧血（血容比）</th><td>通常不明顯，仍要檢查</td><td colspan="3">狗 &lt;30% 或持續 30–35%；貓 &lt;25% 或持續 25–28%：建議治療（造血針、口服促進造血藥物、輸血）</td></tr>
+<tr><th scope="row">噁心與食慾</th><td>有症狀就找原因</td><td colspan="3">止吐、促進食慾的藥物；仍吃不夠時討論餵食管</td></tr>
+<tr><th scope="row">水分</th><td>鼓勵喝水、濕食</td><td>脫水時輸液</td><td>脫水時輸液，部分需要長期補充</td><td>輸液或經餵食管補水；可討論透析</td></tr>
+<tr><th scope="row">電解質與酸鹼</th><td>依檢查結果</td><td>貓低血鉀時補鉀</td><td colspan="2">貓低血鉀時補鉀；碳酸氫根狗 &lt;18、貓 &lt;16 mmol/L 時矯正</td></tr>
+<tr><th scope="row">調整期回診</th><td colspan="4">期別不一致 2–4 週複驗；加磷結合劑後每 4–6 週驗鈣、磷至穩定；貓調整血壓藥後 1–2 週量血壓</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)">只適用於<b>水分充足、病情穩定</b>，並已確認為慢性腎病的狗貓；至少兩次檢查結果一致才分期。肌酸酐與 SDMA 期別不同時，先考慮肌肉量並於 2–4 週複驗，仍不一致則考慮採較高期別。<sup class="ref">[1,2,3,4]</sup></p>
+<h3 class="h3b">每個項目怎麼做？</h3>
+<table class="tbl stack"><thead><tr><th scope="col">照顧項目</th><th scope="col">怎麼做</th><th scope="col">需要注意</th></tr></thead><tbody>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/bowl.svg" width="64" height="64" alt="">腎臟處方飲食<br><a class="in" href="#diet" style="font-size:14px">看飲食與喝水 →</a></th><td data-t="怎麼做"><ul><li>第 2 期可考慮開始，<b>第 3、4 期建議使用</b><sup class="ref">[2,3]</sup></li><li>狗狗的隨機試驗顯示可減少尿毒危象、降低死亡率<sup class="ref">[7]</sup>；貓咪指引也指出可延長存活<sup class="ref">[1]</sup></li></ul></td><td data-t="需要注意"><ul><li>趁食慾還好時開始，比較容易接受<sup class="ref">[2,3]</sup></li><li><span class="sp2 cat">貓</span>第 1–2 期而且血磷正常時，<b>太早嚴格限磷可能讓血鈣過高</b><sup class="ref">[28]</sup> <a class="in" href="#diet">看說明 →</a></li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/drop.svg" width="64" height="64" alt="">控制血磷</th><td data-t="怎麼做"><ul><li>先靠飲食；仍偏高時加上<b>磷結合劑</b><sup class="ref">[2,3]</sup></li></ul></td><td data-t="需要注意"><ul><li><b>要和食物一起給</b>，沒吃飯就沒有效果</li><li>開始限磷後，血鈣、血磷要一起追蹤；一項 71 隻第 2–3 期貓咪的研究，過半數換處方後血鈣呈上升趨勢<sup class="ref">[30]</sup></li><li>血鈣過高的貓咪要避開含鈣的磷結合劑<sup class="ref">[1]</sup></li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/heart.svg" width="64" height="64" alt="">控制血壓</th><td data-t="怎麼做"><ul><li>收縮壓目標<b>低於 160 mmHg</b><sup class="ref">[2,3]</sup>；貓咪理想是低於 140<sup class="ref">[1]</sup></li><li>常用鈣離子阻斷劑或 RAAS 抑制劑</li></ul></td><td data-t="需要注意"><ul><li>避免腦、眼睛、心臟和腎臟受傷</li><li>開始或調整藥物後，貓咪約 1–2 週回診量血壓<sup class="ref">[1]</sup></li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/pill.svg" width="64" height="64" alt="">減少蛋白尿</th><td data-t="怎麼做"><ul><li>處方飲食，加上 <b>RAAS 抑制劑</b>（例如 telmisartan、benazepril）<sup class="ref">[1,2,3]</sup></li></ul></td><td data-t="需要注意"><ul><li><b>脫水時使用可能傷腎</b><sup class="ref">[2,3]</sup></li><li>用藥後需抽血確認腎指數和血鉀<sup class="ref">[1]</sup></li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/syringe.svg" width="64" height="64" alt="">改善貧血</th><td data-t="怎麼做"><ul><li><b>造血針</b>（darbepoetin）、口服促進造血藥物（molidustat）或輸血<sup class="ref">[2,3]</sup></li></ul></td><td data-t="需要注意"><ul><li>需定期抽血並量血壓</li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/stetho.svg" width="64" height="64" alt="">止吐、促進食慾</th><td data-t="怎麼做"><ul><li>依獸醫師指示使用止吐或促進食慾的藥物<sup class="ref">[2,3]</sup></li><li>吃不夠時可討論<a class="in" href="/feeding-tube/">餵食管</a><sup class="ref">[2,3]</sup></li></ul></td><td data-t="需要注意"><ul><li>不要等到完全不吃才處理</li></ul></td></tr>
+<tr><th scope="row"><img class="emo-ic" src="/assets/icons/drop.svg" width="64" height="64" alt="">補充水分與電解質</th><td data-t="怎麼做"><ul><li>脫水時<b>輸液</b>；貓咪血鉀過低時補充鉀<sup class="ref">[3]</sup></li><li>部分貓咪可由獸醫師教導居家皮下輸液<sup class="ref">[1]</sup></li></ul></td><td data-t="需要注意"><ul><li>皮下輸液<b>不是每隻都需要</b><sup class="ref">[1]</sup></li><li>有心臟病的毛孩更要小心，請勿自行增加輸液量</li></ul></td></tr>
+</tbody></table>
+<div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>嘔吐、腹瀉、不吃東西時，先來電再給藥</b><br>降血壓和減少蛋白尿的藥物，在<b>脫水</b>時可能讓腎功能突然變差<sup class="ref">[2,3]</sup>。請先聯絡獸醫師，確認要不要暫停；平常也不要自行停藥或改劑量。</div>
+<h3>調整期多久回診？</h3>
+<div class="card"><ul><li><span class="sp2 cat">貓</span>剛確診或病情明顯變化：約每 <b>2–4 週</b>評估<sup class="ref">[1]</sup></li><li>期別還不確定、指數不一致：<b>2–4 週</b>內複驗<sup class="ref">[4]</sup></li><li>開始使用磷結合劑：每 <b>4–6 週</b>檢查血鈣、血磷，直到穩定<sup class="ref">[2,3]</sup></li><li>穩定之後，再和獸醫師討論延長回診時間</li></ul></div>
+<h3>聽說有新藥？</h3>
+<div class="cards">
+<div class="card"><h3><span class="sp2 cat">貓</span>AIM（FeliAIM）</h3><p>日本研發中的貓慢性腎病針劑，<b>2026 年 4 月 24 日向日本農林水產省申請核准</b><sup class="ref">[9]</sup>。依 2026 年 12 月查到的資料仍在審查中，<b>還不能在一般診療使用</b><sup class="ref">[10]</sup>。</p><p>目前發表的研究規模很小（治療組 11 隻貓）<sup class="ref">[11]</sup>，效果和適合的期別仍需要更多資料。等待新藥的同時，現有的治療還是最重要。</p></div>
+<div class="card"><h3>SGLT2 抑制劑</h3><p>在人的慢性腎病有保護效果，但<b>沒有糖尿病的犬貓是否受益，目前證據不足</b><sup class="ref">[12]</sup>，需經獸醫師審慎評估。它目前主要用在<a class="in" href="/diabetes/#sglt2">糖尿病貓咪</a>。</p></div></div>
+<h3>醫得好嗎？</h3>
+<div class="card"><p style="margin-top:0">每隻毛孩惡化的速度差很多。整體來說，<b>越早期發現、病情越穩定，存活時間越長</b>。</p>
+<ul><li><span class="sp2 cat">貓</span>一項 211 隻貓咪的研究，確診時第 2 期後段、第 3 期、第 4 期的存活時間中位數，約為 <b>3 年、2 年和 3 個月</b><sup class="ref">[8]</sup>。指引引用的資料中，病情穩定的貓咪約 894 天，持續惡化的約 287 天<sup class="ref">[1]</sup>。</li>
+<li><span class="sp2">狗</span>一項 27 隻狗狗的研究，第 2、3、4 期分別約為 <b>15、11 和 2 個月</b><sup class="ref">[6]</sup>，隻數少，數字僅供參考。血磷過高、蛋白尿、過瘦和肌肉流失和存活較短有關<sup class="ref">[6]</sup>。</li></ul>
+<p style="margin-bottom:0">這些是過去的統計，<b>不代表您的毛孩一定會如此</b>。也請定期和獸醫師一起評估生活品質，以及照顧上的壓力。</p></div><div class="next"><a href="#diet">下一頁：飲食與喝水 →</a></div>
+</div></section>
+
+<!-- ============ 飲食與喝水 ============ -->
+<section class="view band" id="v-diet"><div class="wrap">
+<h2>腎病毛孩要怎麼吃？</h2>
+<p class="lead">最重要的原則：<b>有吃，比吃什麼更重要</b>。長期吃不夠，會讓肌肉流失、體力變差。</p>
+<h3>什麼時候開始吃腎臟處方飲食？</h3>
+<div class="stg"><div><b>第 1 期</b>通常尚不需要更換處方飼料；有蛋白尿時使用</div><div><b>第 2 期</b>可考慮開始；貓先看血磷和血鈣</div><div><b>第 3 期</b>建議使用</div><div><b>第 4 期</b>建議使用，吃不夠時討論餵食管</div></div>
+<p>需要開始時，趁食慾好慢慢適應，通常比等到噁心、挑食時再換容易。<sup class="ref">[2,3]</sup></p>
+<h3 class="h3b"><span class="sp2 cat">貓</span>低磷處方越早吃越好嗎？</h3>
+<p><b>不一定。</b>近年研究發現，腎病還在早期、血磷也正常的貓咪，太早長期吃<b>磷非常低</b>的處方飲食，反而可能打亂鈣和副甲狀腺的平衡：</p>
+<ul class="sym"><li><b>血鈣可能過高</b>19 隻第 1–2 期貓咪吃嚴格低磷飲食，約 17 個月時，檢查的 17 隻中有 13 隻游離鈣過高。<sup class="ref">[28]</sup></li><li><b>副甲狀腺素被壓低</b>多數貓咪曾出現副甲狀腺素（PTH）非常低的情形。<sup class="ref">[28]</sup>PTH 是調節血鈣、血磷的激素。</li><li><b>可能出現膀胱結石</b>同一時間 17 隻中有 6 隻有膀胱結石，而且都有高血鈣。<sup class="ref">[28]</sup></li><li><b>調整飲食多半會改善</b>換成中度限磷飲食後，追蹤到最後 15 隻中只剩 3 隻游離鈣過高。<sup class="ref">[28]</sup>另一項研究中，吃腎臟處方後血鈣變高的貓咪，10 隻有 8 隻恢復正常。<sup class="ref">[29,33]</sup></li></ul>
+<table class="tbl num"><thead><tr><th scope="col"><span class="sp2 cat">貓</span>早期貓咪的狀況</th><th scope="col">飲食方向</th></tr></thead><tbody>
+<tr><th scope="row">血磷正常、血鈣正常</th><td>不急著吃嚴格低磷；可討論<b>中度限磷、鈣磷比較低的「早期腎臟」處方</b>，或加驗 FGF23 再決定<sup class="ref">[3,32]</sup></td></tr>
+<tr><th scope="row">血磷超過目標</th><td>需要限磷，並一起追蹤血鈣</td></tr>
+<tr><th scope="row">血鈣已經過高</th><td>先找原因；討論改成<b>磷較高、鈣磷比低於 1.4：1</b> 的飲食<sup class="ref">[1,32]</sup></td></tr></tbody></table>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>開始吃之前和之後，都要驗血鈣</b><br>先驗血磷和血鈣，最好包含<b>游離鈣</b>；換食或調整後約每 <b>4–6 週</b>追蹤血鈣和血磷，直到穩定<sup class="ref">[32]</sup>。正在吃腎臟處方的貓咪<b>不要自行停掉或換回一般飼料</b>，請先和獸醫師討論。</div>
+<p>這<b>不代表腎臟處方飲食不好</b>。第 3–4 期，或血磷已經偏高的貓咪，限磷仍然有助於延長存活<sup class="ref">[1]</sup>。上面主要的研究隻數少，而且是實驗貓群；2026 年的新研究也還在確認鈣磷比的影響<sup class="ref">[31]</sup>。<span class="sp2">狗</span>這次沒有查到狗狗早期限磷造成同樣問題的研究，仍由獸醫師依血磷和血鈣決定。</p>
+<h3>腎臟處方飲食的原則和營養比例</h3>
+<ul class="sym"><li><b>1. 磷要低，但要看期別</b>最優先的原則。一般目標是每 100 大卡低於 150 毫克；早期貓咪不需要壓到最低。<sup class="ref">[19]</sup></li><li><b>2. 蛋白質適量</b>減少廢物，但要保住肌肉；有明顯蛋白尿時再由獸醫師調整。<sup class="ref">[19]</sup></li><li><b>3. 熱量要夠</b>寧可先吃夠，再慢慢調整內容。</li><li><b>4. 鈉不過量</b>避免高鹽，但也不需要極度低鈉。<sup class="ref">[19]</sup></li><li><b>5. 鉀看檢查結果</b>貓較常血鉀過低；吃某些血壓、蛋白尿藥物時可能偏高。<sup class="ref">[19]</sup></li><li><b>6. 加入 EPA、DHA</b>處方飲食多半已添加，可能有額外幫助。<sup class="ref">[1]</sup></li></ul>
+<table class="tbl num"><thead><tr><th scope="col">每 100 大卡含量</th><th scope="col"><span class="sp2">狗</span>腎臟處方</th><th scope="col"><span class="sp2 cat">貓</span>腎臟處方</th></tr></thead><tbody>
+<tr><th scope="row">磷</th><td>40–120 毫克</td><td>80–135 毫克</td></tr><tr><th scope="row">蛋白質</th><td>2.5–5.5 克</td><td>5.8–8.2 克</td></tr><tr><th scope="row">鈉</th><td>40–120 毫克</td><td>50–100 毫克</td></tr></tbody></table>
+<p style="font-size:14px;color:var(--mute)">這是<b>市售產品的含量範圍</b>（2016 年美國獸醫營養專科醫師整理<sup class="ref">[20]</sup>），用來比較不同飼料，<b>不是每天要吃的量</b>。一般飲食的磷通常高於每 100 大卡 150 毫克<sup class="ref">[20]</sup>。各品牌會更新配方，請以包裝或原廠資料為準。</p>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>怎麼看飼料的磷高不高？</b><br>包裝上的「%」不能直接比較，要換算成每 100 大卡：<br><b>磷（%）× 1,000,000 ÷ 每公斤熱量（大卡）</b><br>例如磷 0.5%、每公斤 4,000 大卡：0.5 × 1,000,000 ÷ 4,000 ＝ <b>125 毫克</b>。</div>
+<h3>換食和搭配的比例</h3>
+<table class="tbl num"><thead><tr><th scope="col">時間</th><th scope="col">處方飲食</th><th scope="col">原本的食物</th></tr></thead><tbody><tr><th scope="row">第 1–3 天</th><td>25%</td><td>75%</td></tr><tr><th scope="row">第 4–6 天</th><td>50%</td><td>50%</td></tr><tr><th scope="row">第 7–10 天</th><td>75%</td><td>25%</td></tr><tr><th scope="row">之後</th><td>100%</td><td>0%</td></tr></tbody></table>
+<p>這是常見的換食進度，挑食的毛孩可以拉長到數週。<span class="sp2 cat">貓</span>貓咪用兩碗並排，比混在一起更容易接受<sup class="ref">[1]</sup>。</p>
+<h3>怎麼換食比較順利？</h3>
+<ol class="steps">
+<li><div><b class="t">選對時機</b>趁食慾好、狀況穩定時開始。<b>生病、住院或正在嘔吐時不要換</b>，以免把不舒服和新食物連在一起，從此不肯吃<sup class="ref">[1]</sup>。</div></li>
+<li><div><b class="t">慢慢來</b>用 <b>1–2 週以上</b>逐漸更換<sup class="ref">[1]</sup>，有些毛孩需要更久。</div></li>
+<li><div><b class="t">貓咪：兩碗並排</b>把新食物<b>放在舊食物旁邊</b>讓貓咪自己選，不要直接混在一起<sup class="ref">[1]</sup>。</div></li>
+<li><div><b class="t">多準備幾種選擇</b>腎病毛孩的食慾常常時好時壞，可以準備不同品牌、口味和乾濕型態輪替<sup class="ref">[1]</sup>。食物稍微加溫也會更香。</div></li>
+</ol>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>貓咪不肯全部吃處方飲食怎麼辦？</b><br>吃到<b>一半以上</b>仍然對存活有幫助<sup class="ref">[1]</sup>，不用因為無法全吃就放棄。請和獸醫師討論怎麼搭配。</div>
+<h3>零食可以給嗎？</h3>
+<div class="card"><p style="margin:0">零食也會增加磷和蛋白質。即使主食已經換成腎臟處方，零食仍要<b>控制在一天總熱量的 10% 以內</b>，並盡量避開<b>高磷、高鈉、高蛋白</b>的種類<sup class="ref">[38]</sup>。</p></div>
+<ul class="sym"><li><b>盡量避免</b>肉類、肉乾、牛皮骨、豬耳朵、潔牙骨、真骨頭<sup class="ref">[19,38]</sup>，以及起司、內臟、小魚乾、火腿和加工肉品。</li><li><b>貓肉泥條也要算進去</b>2026 年分析 7 款貓肉泥，每包磷含量從 9 到 36 毫克，差了 4 倍<sup class="ref">[37]</sup>。給之前請先問獸醫師適合哪一款、一天幾包。</li><li><b>怎麼挑？</b>每 100 大卡的磷低於 150 毫克、鈉低於 100 毫克<sup class="ref">[38]</sup>。包裝沒寫磷含量時，可以詢問廠商。</li><li><b>狗狗可以少量嘗試</b>蘋果（去籽）、西瓜（去籽去皮）、四季豆、小紅蘿蔔<sup class="ref">[38]</sup>。血鉀偏高時請先問獸醫師。</li></ul>
+<p>包藥也請避開起司和肉乾，可先詢問獸醫師適合的選擇。自製鮮食需要由獸醫師計算營養，<b>不要自行減少主食的蛋白質或加鈣粉</b>；避免高蛋白零食，不等於蛋白質吃越少越好。</p>
+<h3 class="h3b">一天需要多少水分？</h3>
+<p>每隻毛孩需要的量不同，會隨食物、天氣、活動量和健康狀況改變，<b>沒有一定要喝到的數字</b>。健康狗貓的大概範圍：</p>
+<ul class="sym"><li><b><span class="sp2">狗</span>每公斤約 40–60 mL</b>一天喝的水量。<sup class="ref">[34]</sup></li><li><b><span class="sp2 cat">貓</span>每公斤約 23–51 mL</b>一天的總水分，包含食物裡的水；吃濕食的貓咪，從水碗喝的會更少。<sup class="ref">[35]</sup></li></ul>
+<p>最好的比較對象是<b>毛孩自己平常的喝水量</b>。</p>
+<ul class="sym"><li><b>濕食很有幫助</b>罐頭約 75–80% 是水，吃 100 克大約等於喝進 75–80 mL。</li><li><b>腎病毛孩通常需要更多</b>尿變多，水分流失也多。不要限制喝水，也不用硬灌到某個數字。</li><li><b>有心臟病要先問</b>水分和輸液量請由獸醫師決定。</li></ul>
+<h3>喝多少算「喝太多」？</h3>
+<p><b>只算喝進去的水、不含食物</b>。一天超過下面的量就是喝太多，請安排檢查<sup class="ref">[36]</sup>：</p>
+<table class="tbl num"><thead><tr><th scope="col">一天喝水量</th><th scope="col">先留意<sup class="ref">[25]</sup></th><th scope="col">喝太多<sup class="ref">[36]</sup></th></tr></thead><tbody><tr><th scope="row"><span class="sp2">狗</span>每公斤</th><td>超過 90 mL</td><td><b>超過 100 mL</b></td></tr><tr><th scope="row">例如 10 公斤的狗</th><td>超過 900 mL</td><td><b>超過 1,000 mL</b></td></tr><tr><th scope="row"><span class="sp2 cat">貓</span>每公斤</th><td>超過 45 mL</td><td><b>超過 50 mL</b></td></tr><tr><th scope="row">例如 4 公斤的貓</th><td>超過 180 mL</td><td><b>超過 200 mL</b></td></tr></tbody></table>
+<p>各家標準略有不同。吃濕食的貓咪平常喝得很少，<b>比平常明顯增加</b>就值得檢查，不用等到超過這個數字。</p>
+<div class="tip"><img class="emo-ic" src="/assets/icons/notepad.svg" width="64" height="64" alt=""><b>在家量喝水量</b><br>早上倒入固定的量，隔天同一時間量剩下多少，相減就是喝水量。連續量 3 天取平均；多隻毛孩要分開量。</div>
+<h3>怎麼讓毛孩多喝水？</h3>
+<ul class="sym"><li><b>多放幾個水碗</b>選寬口的碗，或流動飲水機；關節不好的貓咪可以把碗墊高。<sup class="ref">[1]</sup></li><li><b>給濕食、食物加水</b>從一小匙開始慢慢增加，避免味道變淡不肯吃。<sup class="ref">[1]</sup></li><li><b>水碗離貓砂盆遠一點</b>每天換水、洗碗。</li><li><b>可以加一點味道</b>無鹽、不含洋蔥和大蒜的肉湯少量即可；肉湯含磷，不要天天大量給。</li></ul>
+<div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>這些是脫水的警訊，請盡快聯絡獸醫師</b><br>牙齦乾黏、眼窩凹陷、精神差、皮膚拉起後很慢才彈回，或連續嘔吐、腹瀉、不吃不喝。</div>
+<div class="next"><a href="#supplement">下一頁：保健品 →</a></div>
+</div></section>
+
+<!-- ============ 保健品 ============ -->
+<section class="view band" id="v-supplement"><div class="wrap">
+<h2>腎臟保健品有用嗎？</h2>
+<p class="lead">保健品是<b>輔助</b>，不能取代處方飲食、血壓與蛋白尿控制。預算和毛孩願意吃的量有限時，請先把基本治療做好。</p>
+<div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>開始吃之前，先問獸醫師</b><br>有些成分會影響血鈣、肝指數、凝血或其他藥物的吸收。一次只加一種，記下開始日期，才知道有沒有效或不舒服。</div>
+<p><span class="ev">研究較多</span> 有對照試驗或存活資料，但仍有限制　<span class="ev m">證據有限</span> 只有小型或間接的研究　<span class="ev n">尚無證據</span> 查不到在腎病犬貓的有效性試驗</p>
+<h3 class="h3b">常被問到的產品</h3>
+<div class="cards sup" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<div class="card"><h3><span class="sp2 cat">貓</span>Rapros（beraprost）</h3><span class="ev ">研究較多</span><p style="color:var(--mute);font-size:14px">它是藥，不是保健品｜前列環素類似物</p><p>日本 2017 年核准用於第 2、3 期的貓慢性腎病<sup class="ref">[27]</sup>。隨機雙盲試驗顯示可減緩肌酸酐上升<sup class="ref">[14]</sup>。</p><p>一項 134 隻第 3 期貓咪的回溯研究，使用者存活中位數 23.4 個月，未使用者 9.5 個月<sup class="ref">[13]</sup>；但不是隨機分組，作者之一任職於藥廠，不能完全歸功於藥物。</p><p><b>注意：</b>需由獸醫師評估開立。正在吃抗血栓藥物或有出血問題，請先告知。</p></div>
+<div class="card"><h3><span class="sp2 cat">貓</span>AIM 相關產品</h3><span class="ev n">尚無證據</span><p style="color:var(--mute);font-size:14px">AIM30 等飼料、點心、補充品</p><p>市面上的 AIM 食品<b>不含研究中的 AIM 針劑成分</b>，而是添加胺基酸，希望活化貓咪自己的 AIM。目前沒有資料證實可以改善腎功能<sup class="ref">[23]</sup>。</p><p>真正在審查中的藥是 <a class="in" href="#treat">FeliAIM</a>，兩者不同。</p><p><b>注意：</b>AIM 飼料不是腎臟處方飲食，已經腎病的貓咪不要拿來替換。</p></div>
+<div class="card"><h3>5-ALA（5-胺基酮戊酸）</h3><span class="ev m">證據有限</span><p style="color:var(--mute);font-size:14px">胺基酸，參與血紅素合成</p><p>5 隻腎病貓咪吃 2 個月，肌酸酐和尿素氮<b>沒有明顯變化</b>，而且有幾隻<b>肝指數 ALT 上升</b><sup class="ref">[15]</sup>。這次沒有查到用於腎病狗的試驗。</p><p><b>注意：</b>劑量較高時，健康貓也出現嘔吐和 ALT 上升<sup class="ref">[15]</sup>。使用時請追蹤肝指數。</p></div>
+<div class="card"><h3>活腎炭與其他腎臟用活性碳</h3><span class="ev m">證據有限</span><p style="color:var(--mute);font-size:14px">活腎炭（Nefguard）成分：植物性活性碳、海藻酸鈉、鈣鹽</p><p>原理是在腸道吸附尿毒素的前驅物。這次沒有查到活腎炭本身發表的腎病犬貓試驗。</p><p>同類產品 Renaltec 在第 2–3 期貓咪的隨機小型研究中，尿毒素（硫酸吲哚酚）<b>沒有明顯下降</b><sup class="ref">[16]</sup>。</p><p><b>注意：</b>可能吸附其他藥物，要錯開時間給，間隔請問獸醫師；留意便祕。</p></div>
+<div class="card"><h3>腎透、腎寶（腎臟益生菌）</h3><span class="ev m">證據有限</span><p style="color:var(--mute);font-size:14px">腎透成分：嗜酸乳桿菌、龍根菌、嗜熱鏈球菌、乳果糖</p><p>希望由腸道細菌分解含氮廢物。菌種和國外的 Azodyl 相近；Azodyl 撒在食物上給 10 隻貓的雙盲試驗，<b>沒有降低氮血症</b><sup class="ref">[17]</sup>。</p><p><b>注意：</b>和抗生素錯開；乳果糖可能造成軟便。市面上有好幾種名稱相近的「腎寶」，成分完全不同，<b>請看成分，不要只看名稱</b>。</p></div>
+<div class="card"><h3>腎興（草本複方）</h3><span class="ev n">尚無證據</span><p style="color:var(--mute);font-size:14px">成分：冬蟲夏草菌絲體、海螵蛸、熟地、車前子、半夏、人參、紅花、桃仁等</p><p>查不到這個配方在腎病犬貓的臨床試驗。另一種草藥大黃，在 29 隻貓的研究中<b>沒有</b>看出能減緩腎病惡化<sup class="ref">[18]</sup>。</p><p><b>注意：</b>海螵蛸的主要成分是碳酸鈣，血鈣高的毛孩要小心；紅花、桃仁屬活血藥材，正在吃抗血栓藥物或準備手術請先告知。</p></div>
+<div class="card"><h3>魚油（EPA、DHA）</h3><span class="ev m">證據有限</span><p style="color:var(--mute);font-size:14px">Omega-3 脂肪酸</p><p>狗的實驗性腎病研究中，可減少蛋白尿和腎臟病變；貓的回溯研究中，EPA 含量最高的處方飲食存活時間最長<sup class="ref">[21]</sup>。兩者都還不能證明自然發病的毛孩補魚油一定有效。</p><p><b>注意：</b>處方飲食多半已含魚油，先請獸醫師算好總量。過量可能腹瀉、影響凝血<sup class="ref">[21]</sup>。選標示 EPA、DHA 含量的魚油，<b>不要用魚肝油</b>（維生素 A、D 過量），亞麻籽油也無法取代。</p></div>
+<div class="card"><h3>降磷保健品（鈣鹽、甲殼素）</h3><span class="ev ">研究較多</span><p style="color:var(--mute);font-size:14px">常見成分：碳酸鈣、甲殼素；也有碳酸鑭產品</p><p>在食物中和磷結合。30 隻第 3–4 期狗狗的隨機雙盲試驗中，處方飲食加上含鈣鹽和甲殼素等成分的複方，血磷、尿素氮和蛋白尿下降<sup class="ref">[22]</sup>。</p><p><b>注意：</b>血磷超過目標才需要，而且要<b>和食物一起吃</b>。含鈣產品可能讓血鈣過高，需要抽血追蹤，不要自己買來加。</p></div>
+<div class="card"><h3><span class="sp2 cat">貓</span>維生素 E</h3><span class="ev n">沒有延長存活</span><p style="color:var(--mute);font-size:14px">抗氧化劑</p><p>雙盲試驗中，在處方飲食外再加維生素 E，<b>沒有延長</b>腎病貓咪的存活時間<sup class="ref">[26]</sup>。</p></div>
+</div>
+<h3>怎麼決定要不要吃？</h3>
+<ol class="steps">
+<li><div><b class="t">先看基本治療到位了嗎？</b>處方飲食、血磷、血壓、蛋白尿、貧血和水分，效果都比保健品明確。</div></li>
+<li><div><b class="t">把成分表拍給獸醫師看</b>確認沒有和現在的藥物或處方飲食重複、衝突。</div></li>
+<li><div><b class="t">一次加一種，約好檢查時間</b>回診時看體重、食慾和抽血結果，沒有幫助就停。</div></li>
+<li><div><b class="t">影響食慾就先停</b>毛孩因為吃保健品而不肯吃飯，反而得不償失。</div></li>
+</ol>
+<p style="font-size:14px;color:var(--mute)">產品成分依 2026 年 12 月 23 日查到的廠商或通路網頁<sup class="ref">[24]</sup>，可能變動，請以實際包裝為準。本站沒有與上述品牌合作，列出不代表推薦。</p>
+<div class="next"><a href="#home">下一頁：居家照護 →</a></div>
+</div></section>
+
+<!-- ============ 居家照護 ============ -->
+<section class="view band" id="v-home"><div class="wrap">
+<h2>在家要注意什麼呢？</h2>
+<div class="cards"><div class="card"><h3><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">定期量體重</h3><p>用同一台秤，也摸摸背脊和大腿的肌肉。</p></div><div class="card"><h3><img class="emo-ic" src="/assets/icons/notepad.svg" width="64" height="64" alt="">每天記錄</h3><p>食量、喝水量、尿量或尿塊大小、排便、嘔吐和精神，回診時帶來。</p></div><div class="card"><h3><img class="emo-ic" src="/assets/icons/pill.svg" width="64" height="64" alt="">規律給藥</h3><p>依獸醫師指示用藥，不要自行停藥、改劑量或補吃兩份。</p></div><div class="card"><h3><img class="emo-ic" src="/assets/icons/calendar.svg" width="64" height="64" alt="">按時回診</h3><p>抽血、驗尿、量血壓，才能及早發現變化。</p></div><div class="card"><h3><img class="emo-ic" src="/assets/icons/house.svg" width="64" height="64" alt="">安靜好走的環境</h3><p>水、食物、貓砂盆或尿布墊放在容易到達的地方，減少壓力<sup class="ref">[1]</sup>。</p></div><div class="card"><h3><img class="emo-ic" src="/assets/icons/phone.svg" width="64" height="64" alt="">有疑問就問</h3><p>不確定時先來電討論。</p></div></div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/cross.svg" width="64" height="64" alt=""><b>不要自行餵人用止痛藥、保健品或中草藥</b><br>布洛芬、普拿疼等止痛藥可能造成嚴重傷害，<b>普拿疼對貓咪會致命</b>。獸醫師開立的關節止痛藥，也要先確認腎功能再使用。</div>
+<h3>這些情況請先來電，不要等到回診</h3>
+<ul class="sym hl"><li><b>食慾明顯下降，或一整天沒吃</b></li><li><b>連續嘔吐或腹瀉</b></li><li><b>喝水量或尿量突然改變</b></li><li><b>體重持續下降</b></li><li><b>貓咪兩三天沒有排便</b></li></ul>
+<div class="tip"><img class="emo-ic" src="/assets/icons/stetho.svg" width="64" height="64" alt=""><b>看其他獸醫師、洗牙或麻醉前</b><br>請告知毛孩有慢性腎病，並帶著最近的檢查報告和用藥清單。慢性腎病不代表不能麻醉或止痛<sup class="ref">[1]</sup>，但需要事先規劃。</div>
+<h3>想了解更多</h3>
+<div class="cards"><div class="card"><h3><a class="in" href="/feeding-tube/">餵食管的使用時機和比較 →</a></h3><p>吃不夠時的營養支持方式</p></div><div class="card"><h3><a class="in" href="/hyperthyroid/">貓咪甲狀腺亢進 →</a></h3><p>老貓常同時有甲亢和腎病，治療甲亢後腎病可能浮現</p></div><div class="card"><h3><a class="in" href="/quality-of-life/">牠的生活品質評分表 →</a></h3><p>定期評分，和獸醫師一起討論牠過得好不好</p></div></div>
+<p>照顧腎病毛孩是一段長期的路，不用一個人煩惱，隨時和獸醫師討論喔！</p>
+</div></section>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="refs">參考文獻
+<ol>
+<li>Taylor S, Finch N, Caney S, et al. 2026 iCatCare consensus guidelines on the diagnosis and management of chronic kidney disease in cats. J Feline Med Surg. 2026;28(9). doi:10.1177/1098612X261466553.</li>
+<li>International Renal Interest Society (IRIS). Treatment Recommendations for CKD in Dogs (2026).</li>
+<li>International Renal Interest Society (IRIS). Treatment Recommendations for CKD in Cats (2026).</li>
+<li>International Renal Interest Society (IRIS). Pocket Guide to CKD: Diagnosing, Staging, and Treating Chronic Kidney Disease in Dogs and Cats. 2026.</li>
+<li>O’Neill DG, Elliott J, Church DB, et al. Chronic kidney disease in dogs in UK veterinary practices: prevalence, risk factors, and survival. J Vet Intern Med. 2013;27(4):814-821.</li>
+<li>Rudinsky AJ, Harjes LM, Byron J, et al. Factors associated with survival in dogs with chronic kidney disease. J Vet Intern Med. 2018;32(6):1977-1982.</li>
+<li>Jacob F, Polzin DJ, Osborne CA, et al. Clinical evaluation of dietary modification for treatment of spontaneous chronic renal failure in dogs. J Am Vet Med Assoc. 2002;220(8):1163-1170.</li>
+<li>Boyd LM, Langston C, Thompson K, et al. Survival in cats with naturally occurring chronic kidney disease (2000–2002). J Vet Intern Med. 2008;22(5):1111-1117.</li>
+<li>株式会社 学研ホールディングス. PR TIMES 新聞稿：『AIMの研究』發售（記載 2026 年 4 月 24 日提出製造販賣承認申請）. 2026.</li>
+<li>難波信一. 猫の腎臓病のAIM治療薬はいつ使える？ マーブル動物医療センター. 2026 年 12 月更新.</li>
+<li>Japan startup seeks approval of cat kidney disease treatment. The Japan Times. 2026 年 4 月 27 日.</li>
+<li>Elliott J, Oyama MA. Sodium glucose transporter 2 inhibitors: will these drugs benefit non-diabetic veterinary patients with cardiac and kidney diseases? J Vet Pharmacol Ther. 2025;48(Suppl 1):1-18.</li>
+<li>Ito H, Matsuura T, Sano T. Beraprost and overall survival in cats with chronic kidney disease. Vet Sci. 2023;10(7):459.</li>
+<li>Takenaka M, Iio A, Sato R, et al. A double-blind, placebo-controlled, multicenter, prospective, randomized study of beraprost sodium treatment for cats with chronic kidney disease. J Vet Intern Med. 2018. PMC5787173.</li>
+<li>Nishi R, Uchida M, Nakahara M, et al. Adverse effect of repeated treatment with 5-aminolevulinic acid in healthy cats and those with chronic kidney disease. ALA-Porphyrin Sci. 2022;11(1):1-12.</li>
+<li>Evaluation of the effect of Renaltec in cats with IRIS stage 2 and 3 chronic kidney disease. PMC12967344.</li>
+<li>Rishniw M, Wynn SG. Azodyl, a synbiotic, fails to alter azotemia in cats with chronic kidney disease when sprinkled onto food. J Feline Med Surg. 2011;13(6):405-409.</li>
+<li>Hanzlicek AS, Roof CJ, Sanderson MW, Grauer GF. The effect of Chinese rhubarb, Rheum officinale, with and without benazepril on the progression of naturally occurring chronic kidney disease in cats. J Vet Intern Med. 2014;28(4):1221-1228.</li>
+<li>Parker VJ. Nutritional management for dogs and cats with chronic kidney disease. Vet Clin North Am Small Anim Pract. 2021;51:685-710.</li>
+<li>Nutritional management of chronic kidney disease in cats &amp; dogs. ACVN Nutrition Notes. Today’s Veterinary Practice. 2016;March/April.</li>
+<li>The role of omega-3 in management of CKD. Dechra Veterinary Products.（整理 Brown 1998、2000 與 Plantinga 2005 的研究）</li>
+<li>Perondi F, Ruggiero A, Cutrignelli MI, et al. Efficacy of a once-daily supplement in managing canine chronic kidney disease. Animals. 2025;15(19):2884.</li>
+<li>What’s new in feline chronic kidney disease (CKD). EveryCat Health Foundation.</li>
+<li>產品成分：哈摩尼（活腎炭）、賽恩威特（腎透）、寵特寶（腎興）網頁。2026 年 12 月 23 日查閱。</li>
+<li>The ins and outs of polyuria and polydipsia. dvm360.</li>
+<li>Supplementation of vitamin E as an addition to a commercial renal diet does not prolong survival of cats with chronic kidney disease. BMC Vet Res. 2024. doi:10.1186/s12917-024-04176-8.</li>
+<li>Clinical trials begin for feline CKD product. Vet Times.</li>
+<li>Schauf S, Coltherd JC, Atwal J, et al. Clinical progression of cats with early-stage chronic kidney disease fed diets with varying protein and phosphorus contents and calcium to phosphorus ratios. J Vet Intern Med. 2021;35(6):2797-2811.</li>
+<li>Geddes RF, van den Broek DHN, Chang YM, et al. The effect of attenuating dietary phosphate restriction on blood ionized calcium concentrations in cats with chronic kidney disease and ionized hypercalcemia. J Vet Intern Med. 2021;35(2):997-1007.</li>
+<li>Tang PK, Geddes RF, Chang YM, et al. Risk factors associated with disturbances of calcium homeostasis after initiation of a phosphate-restricted diet in cats with chronic kidney disease. J Vet Intern Med. 2021;35(1):321-332.</li>
+<li>Hall JA, Hancock LB, Morris EM. Effect of dietary Ca:P ratio on ionized calcium and calcium homeostasis in cats with early-stage chronic kidney disease. PLoS One. 2026. doi:10.1371/journal.pone.0350414.</li>
+<li>Summers S. From diet to binders: targeted management of hyperphosphatemia in cats with CKD. Feline Veterinary Medical Association.</li>
+<li>van den Broek H. Hypercalcemia in chronic kidney disease. International Renal Interest Society (IRIS).</li>
+<li>Polyuria/polydipsia. Cornell Riney Canine Health Center. 2024 年 4 月.</li>
+<li>Kosmal PAL, Shoveller AK, Gillies G, Armstrong LE. Diet format, protein, amino acids, salt, and osmolytes, as well as water viscosity, affect water consumption in domestic cats: a scoping review of 32 publications. J Anim Sci. 2026;104:skaf434.</li>
+<li>Polyuria/Polydipsia: guidance on diagnostic decision-making in cats and dogs. Zoetis Diagnostics. 2026.（引用 Chew DJ, DiBartola SP, Schenck PA. Canine and Feline Nephrology and Urology. 2nd ed. 2011）</li>
+<li>Harris AN, Harris T, Vaden SL. Mineral analysis of feline treats: unrecognized sources of phosphorus and calcium in the management of chronic kidney disease. J Feline Med Surg. 2026. doi:10.1177/1098612X261500321.</li>
+<li>Gibeley M, Linder DE. What treats can I give my dog with kidney disease? Tufts Petfoodology. 2018.</li>
+</ol></div>
+</div></div>
+</main>
+
+<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#4f8f1f;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+
+<script>
+{
+const views=['learn','signs','diagnosis','staging','stage','treat','diet','supplement','home'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
+  for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
+  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+(v==='stage'?'staging':v)){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+}
+</script>
+<script>
+{
+// 慢性腎病分級小工具（IRIS 2026）
+const $=i=>document.getElementById(i),f=$('kf'),out=$('kout'),err=$('kerr');
+const T={dog:{n:'狗狗',cr:[1.4,2.8,5],sd:[18,35,54],upc:.5,ph:[null,4.6,5,6],ht:[30,35]},cat:{n:'貓咪',cr:[1.6,2.8,5],sd:[18,25,38],upc:.4,ph:[null,4.5,5,6],ht:[25,28]}};
+const st=(v,c)=>v<c[0]?1:v<=c[1]?2:v<=c[2]?3:4;
+const num=i=>{const e=$(i);if(e.validity.badInput)return NaN;return e.value.trim()===''?null:Number(e.value)};
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const snack='<b>零食不超過一天總熱量的 10%</b>，避免高磷、高鈉、高蛋白零食，例如肉類、肉乾、牛皮骨、豬耳朵、骨頭、起司和內臟。';
+const care={1:['找出並治療可以處理的原因，停用可能傷腎的藥物','通常尚不需要更換處方飼料；有蛋白尿時使用','鼓勵喝水、多給濕食，定期追蹤數值變化'],
+2:['可以和獸醫師討論是否開始腎臟處方飲食，依血磷、血鈣和蛋白尿決定','控制血磷；飲食調整後仍偏高，再討論磷結合劑','注意貧血，定期檢查血容比','噁心、食慾差時，和獸醫師討論止吐或促進食慾的藥物','留意體重、肌肉和喝水量的變化'],
+3:['建議使用腎臟處方飲食','控制血磷，必要時和食物一起給磷結合劑','處理噁心、食慾差；脫水時輸液','檢查血鉀、酸鹼值和貧血'],
+4:['建議使用腎臟處方飲食，但以吃得下、吃得夠為優先','積極控制噁心、血磷、貧血、脫水和酸鹼異常','吃不夠時討論<a class="in" href="/feeding-tube/">餵食管</a>，也可以討論透析','和獸醫師一起定期評估<a class="in" href="/quality-of-life/">生活品質</a>']};
+f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML='';
+ const bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})};
+ const sp=f.elements.sp.value;if(!sp)return bad('請先選擇狗或貓。');
+ let cr=num('kcr'),sd=num('ksd'),ph=num('kph'),up=num('kup'),bp=num('kbp'),ht=num('kht');
+ if([cr,sd,ph,up,bp,ht].some(v=>v!==null&&(Number.isNaN(v)||v<0)))return bad('請輸入正確的數字，不要包含文字或符號。');
+ if(cr===null&&sd===null)return bad('請至少輸入肌酸酐或 SDMA 其中一項。');
+ if(cr!==null&&$('kcru').value!=='mg/dL')cr/=88.4;
+ if(ph!==null&&$('kphu').value!=='mg/dL')ph*=3.097;
+ if(cr!==null){cr=Math.round(cr*10)/10;if(cr<.1||cr>30)return bad('肌酸酐數值看起來不合理，請確認單位是 mg/dL 還是 µmol/L。')}
+ if(sd!==null&&(sd<1||sd>200))return bad('SDMA 數值看起來不合理，請再確認一次。');
+ if(ph!==null){ph=Math.round(ph*10)/10;if(ph<.5||ph>40)return bad('血磷數值看起來不合理，請確認單位是 mg/dL 還是 mmol/L。')}
+ if(up!==null&&up>50)return bad('UPC 數值看起來不合理，請再確認一次。');
+ if(bp!==null&&(bp<40||bp>350))return bad('收縮壓數值看起來不合理，請再確認一次。');
+ if(ht!==null&&(ht<3||ht>80))return bad('血容比請輸入百分比，例如 32。');
+ const t=T[sp],a=cr===null?0:st(cr,t.cr),b=sd===null?0:st(Math.round(sd),t.sd),s=Math.max(a,b),h=[];
+ h.push(`<h3>${t.n}：${s===1?'數值落在第 1 期的範圍':'參考分期為第 '+s+' 期'}</h3>`);
+ h.push(`<p>${[a?`肌酸酐 ${cr} mg/dL（第 ${a} 期範圍）`:'',b?`SDMA ${sd} µg/dL（第 ${b} 期範圍）`:''].filter(Boolean).join('、')}</p>`);
+ if(s===1)h.push('<p><b>這不代表一定有慢性腎病。</b>第 1 期的腎指數通常還正常，要有持續的尿比重偏低、蛋白尿或影像異常等證據，才能診斷。</p>');
+ if(a&&b&&a!==b)h.push(`<p><b>兩項指標的期別不同</b>，這裡先用較高的期別提供建議。可能和肌肉量或水分有關，建議 2–4 週後複驗，再由獸醫師確認。</p>`);
+ if(a)h.push('<p><b>肌肉量過少</b>的毛孩，肌酸酐可能偏低，實際期別可能更高。</p>');
+ if(!a||!b)h.push(`<p>建議補驗<b>${a?'SDMA':'肌酸酐'}</b>，兩項一起看比較準確。</p>`);
+ if(s===4)h.push('<p class="hot">第 4 期的數值很高，請盡快和獸醫師確認。如果是最近突然升高，或正在嘔吐、不吃、尿很少，請立刻就醫。</p>');
+ h.push('<h4>這個期別的照顧重點</h4>'+li([...care[s],snack+(sp==='cat'?'貓肉泥條也含磷，要一起算進去。':'')+' <a class="in" href="#diet">看零食怎麼挑 →</a>']));
+ const p=[];
+ if(ph===null)p.push(s===1?'尚未輸入。第 1 期沒有另訂血磷目標，仍建議一起追蹤。':`尚未輸入。這個期別的控制目標是 <b>2.7–${t.ph[s-1].toFixed(1)} mg/dL</b>。`);
+ else if(s===1)p.push(`血磷 ${ph} mg/dL。第 1 期沒有另訂目標，請和檢驗單的參考值比較並追蹤變化。`);
+ else if(ph>t.ph[s-1])p.push(`血磷 ${ph} mg/dL，<b>高於這個期別的目標（2.7–${t.ph[s-1].toFixed(1)}）</b>。先檢查飲食和零食，並和獸醫師討論磷結合劑。`);
+ else if(ph<2.7)p.push(`血磷 ${ph} mg/dL，低於建議下限 2.7，請和獸醫師討論是否需要調整飲食或磷結合劑。`);
+ else p.push(`血磷 ${ph} mg/dL，在這個期別的目標範圍內（2.7–${t.ph[s-1].toFixed(1)}）。`+(s>2&&ph>t.ph[1]?`能降到 ${t.ph[1]} 以下更理想。`:''));
+ if(sp==='cat'&&s<=2&&(ph===null||ph<=4.5))p.push('<b>早期貓咪不急著吃嚴格低磷處方。</b>血磷正常時太早嚴格限磷，可能讓血鈣過高；換處方前後請驗血磷和血鈣（最好含游離鈣）。<a class="in" href="#diet">看說明 →</a>');
+ h.push('<h4>血磷</h4>'+li(p));
+ const c=[];
+ if(bp===null)c.push('<b>血壓：建議檢測。</b>腎病常合併高血壓，會傷害眼睛、腦、心臟和腎臟。');
+ else if(bp>=180)c.push(`<span class="hot">收縮壓 ${bp} mmHg，屬於嚴重高血壓範圍，請盡快聯絡獸醫師；突然看不見、瞳孔放大、抽搐或走路不穩，請立刻就醫。</span>`);
+ else if(bp>=160)c.push(`<b>收縮壓 ${bp} mmHg，屬於高血壓範圍。</b>緊張也會升高，需要多次測量確認；持續偏高就需要治療。`);
+ else if(bp>=140)c.push(`收縮壓 ${bp} mmHg，偏高，建議追蹤。`);
+ else if(bp<120)c.push(`收縮壓 ${bp} mmHg。正在吃血壓藥，或有虛弱、脫水時，請告訴獸醫師，避免血壓過低。`);
+ else c.push(`收縮壓 ${bp} mmHg，在正常範圍，仍建議定期測量。`);
+ if(up===null)c.push('<b>尿蛋白（UPC）：建議檢測。</b>蛋白尿和腎病惡化有關，也會影響治療方式。');
+ else{
+  // sg：報告上的符號。< 或 > 只知道範圍，無法判斷時請使用者確認數值
+  const sg=$('kups').value,v=`UPC ${sg==='='?'':sg==='<'?'&lt;':'&gt;'}${up}`;
+  const hi=sg==='>'?up>=t.upc:sg==='='&&up>t.upc,lo=sg==='<'?up<=.2:sg==='='&&up<.2;
+  if(hi)c.push(`<b>${v}，屬於蛋白尿（${t.n}大於 ${t.upc}）。</b>需要複驗並排除感染等原因，和獸醫師討論處方飲食和減少蛋白尿的藥物。`);
+  else if(lo)c.push(`${v}，沒有明顯蛋白尿，仍建議定期檢測。`);
+  else if(sg==='=')c.push(`${v}，屬於臨界值，建議密切追蹤。`);
+  else if(sg==='<'&&up<=t.upc)c.push(`${v}，沒有達到蛋白尿的標準，但無法分辨是正常還是臨界值，建議定期追蹤。`);
+  else if(sg==='>'&&up>=.2)c.push(`${v}，至少是臨界值，也可能已經是蛋白尿，請向獸醫師確認實際數值。`);
+  else c.push(`${v}，這個範圍無法判斷有沒有蛋白尿，請確認報告上的符號和數值。`);
+ }
+ if(ht===null)c.push('<b>貧血：建議檢查血容比。</b>在家也可以留意牙齦變白、沒力氣、食慾變差。');
+ else if(ht<t.ht[0])c.push(`<b>血容比 ${ht}%，已達建議治療的貧血範圍</b>，請和獸醫師討論原因和治療。`);
+ else if(ht<=t.ht[1])c.push(`<b>血容比 ${ht}%，偏低。</b>如果持續在這個範圍，建議討論治療。`);
+ else c.push(`血容比 ${ht}%，沒有達到需要治療的貧血範圍，請和檢驗單的參考值一起看。`);
+ h.push('<h4>也要一起檢查：血壓、尿蛋白和貧血</h4>'+li(c));
+ h.push('<p><b>備註：</b>以上只適用於<b>水分充足、狀況穩定</b>的慢性腎病，而且需要至少兩次結果一致才能確定期別。毛孩不舒服時的數值不能用來分期。</p><p><a class="in" href="#treat">看各期別治療建議總表 →</a></p>');
+ h.push('<div class="svb"><button type="button">儲存成圖片</button></div>');
+ out.innerHTML='<div class="rs" tabindex="-1">'+h.join('')+'</div>';const r=out.firstChild;r.focus({preventScroll:true});r.scrollIntoView({block:'start',behavior:'smooth'});
+});
+// 把分級結果畫成圖片（只在使用者的裝置上產生，不上傳）
+async function saveImg(){
+ const box=out.querySelector('.rs');if(!box)return;
+ const W=600,P=32,S=2,FF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+ const G='#4f8f1f',INK='#1f2a1c',MUTE='#5b6b55',RED='#c8323f';
+ const now=new Date(),date=`${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`;
+ const nm=$('knm').value.trim(),dt=$('kdt').value.replace(/-0?/g,'/'),B=[];
+ if(nm||dt)B.push({r:[[[nm?'毛孩：'+nm:'',dt?'檢查日期：'+dt:''].filter(Boolean).join('　'),true,INK]],s:17,t:0});
+ const runs=(n,b,c)=>{let a=[];for(const k of n.childNodes){if(k.nodeType===3)a.push([k.data.replace(/\s+/g,' '),b,c]);else if(k.nodeType===1&&!(k.tagName==='A'&&k.textContent.includes('→'))&&k.tagName!=='BUTTON'&&k.tagName!=='SUP')a=a.concat(runs(k,b||k.tagName==='B',k.classList.contains('hot')?RED:c))}return a};
+ for(const e of box.children){
+  if(e.classList.contains('svb'))continue;
+  if(e.tagName==='H3')B.push({r:[[e.textContent,true,G]],s:26,t:B.length?8:0});
+  else if(e.tagName==='H4')B.push({r:[[e.textContent,true,G]],s:18,t:18});
+  else if(e.tagName==='UL')for(const l of e.children)B.push({r:runs(l,false,INK),s:15.5,t:7,x:18,dot:true});
+  else{const hot=e.classList.contains('hot'),r=runs(e,hot,hot?RED:INK);if(r.some(x=>x[0].trim()))B.push({r,s:15.5,t:9})}
+ }
+ B.push({r:[['這是依輸入數值產生的衛教參考，不是診斷或治療處方。請帶給獸醫師確認，不要自行用藥、停藥或換處方飲食。',true,MUTE]],s:14,t:20});
+ try{const all=B.map(b=>b.r.map(x=>x[0]).join('')).join('')+'腎病分級參考結果毛路同行伴牠一起走好每一步製作日期翁子涵獸醫師版權所有';await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(w+' 16px "Noto Sans TC"',all))),new Promise(r=>setTimeout(r,3000))])}catch(_){}
+ const logo=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=document.querySelector('header.top img').src});
+ const cv=document.createElement('canvas');let g=cv.getContext('2d');
+ const font=(s,b)=>`${b?700:400} ${s}px ${FF}`;
+ const lay=b=>{const mw=W-P*2-(b.x||0),L=[[]];let w=0;
+  for(const [t,bold,c] of b.r){g.font=font(b.s,bold);
+   for(const k of t.match(/[A-Za-z0-9.,%<>\/µ–-]+[，。、；：！？）」]*|[（「]*[^A-Za-z0-9.,%<>\/µ–-][，。、；：！？）」]*/g)||[]){const kw=g.measureText(k).width;
+    if(w+kw>mw&&w>0){L.push([]);w=0;if(k===' ')continue}
+    L[L.length-1].push([k,w,bold,c]);w+=kw}}
+  return L};
+ const HD=92;let y=HD+30;
+ for(const b of B){b.l=lay(b);y+=b.t;b.y=y;b.h=b.s*1.62;y+=b.l.length*b.h}
+ const H=Math.ceil(y+28+46);cv.width=W*S;cv.height=H*S;g=cv.getContext('2d');g.scale(S,S);g.textBaseline='alphabetic';
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#e6f2d6';g.fillRect(0,0,W,HD);g.fillStyle=G;g.fillRect(0,HD-3,W,3);
+ let hx=P;if(logo){g.drawImage(logo,P,18,54,54);hx+=68}
+ g.fillStyle='#2f5412';g.font=font(22,true);g.fillText('腎病分級參考結果',hx,44);g.font=font(14,false);g.fillText('毛路同行 · 伴牠一起走好每一步',hx,67);
+ g.textAlign='right';g.fillText('製作日期 '+date,W-P,44);g.textAlign='left';
+ for(const b of B){const x0=P+(b.x||0);
+  if(b.dot){g.fillStyle=G;g.beginPath();g.arc(P+6,b.y+b.h*.5,3,0,7);g.fill()}
+  b.l.forEach((l,i)=>{for(const [k,x,bold,c] of l){g.font=font(b.s,bold);g.fillStyle=c;g.fillText(k,x0+x,b.y+i*b.h+b.h*.5+b.s*.36)}})}
+ g.fillStyle='#d9e3cf';g.fillRect(P,H-50,W-P*2,1);g.fillStyle=MUTE;g.font=font(12.5,false);g.fillText('© '+now.getFullYear()+' 翁子涵獸醫師 版權所有　drjoyce.vercel.app',P,H-22);
+ const url=cv.toDataURL('image/png'),name=`腎病分級參考結果_${nm?nm.replace(/[^\p{L}\p{N}]+/gu,'')+'_':''}${(dt||date).replace(/\//g,'-')}.png`;
+ $('kimgv').src=url;$('kimgd').href=url;$('kimgd').download=name;
+ const sh=$('kimgs');sh.hidden=true;
+ try{const u=atob(url.split(',')[1]),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);
+  const file=new File([a],name,{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){sh.hidden=false;sh.onclick=()=>navigator.share({files:[file]}).catch(()=>{})}}catch(_){}
+ const d=$('kimg');if(d.showModal)d.showModal();else d.setAttribute('open','');d.scrollTop=0;
+}
+out.addEventListener('click',async e=>{const b=e.target.closest('.svb button');if(!b||b.disabled)return;b.disabled=true;const t=b.textContent;b.textContent='製作圖片中…';try{await saveImg()}catch(_){alert('圖片製作失敗，請改用手機截圖。')}b.disabled=false;b.textContent=t});
+$('kimgx').onclick=()=>{const d=$('kimg');d.close?d.close():d.removeAttribute('open')};
+f.addEventListener('reset',()=>{out.innerHTML='';err.hidden=true});
+f.addEventListener('input',e=>{if(e.target.id==='knm'||e.target.id==='kdt')return;out.innerHTML='';err.hidden=true});
+}
+</script>
+<script defer src="/assets/share.js"></script>
+</body>
+</html>
