@@ -45,21 +45,6 @@
   .tag.sp.cat{background:#fbe9ef;color:#b0486a}
   .card h3{margin:0 0 6px;font-size:18px}
   .card p{margin:0;color:var(--muted);font-size:14px}
-
-  /* 主題索引列 */
-  .idx{margin:16px 2px 0;display:grid;gap:10px}
-  .idx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .idx-lb{font-size:13px;color:var(--muted);font-weight:500;margin-right:2px}
-  .chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;line-height:1.3;padding:7px 14px;border-radius:99px;border:1.5px solid #d3e3c2;background:#fff;color:var(--green);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-  .chip img{width:17px;height:17px;display:block}
-  .chip small{font-size:12px;opacity:.7;font-weight:400}
-  .chip:hover{border-color:var(--green)}
-  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-  .chip[aria-pressed="true"] img{background:#fff;border-radius:50%;padding:1px}
-  .chip.sp[aria-pressed="true"]{background:#3a6a94;border-color:#3a6a94}
-  .chip.sp.cat[aria-pressed="true"]{background:#b0486a;border-color:#b0486a}
-  .chip:disabled{opacity:.4;cursor:default}
-  .chip:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
   .empty{display:none;color:var(--muted);text-align:center;padding:24px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
   a.paw{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;transition:transform .2s;opacity:.88}
@@ -83,10 +68,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 
 <main>
   <input class="search" id="q" type="search" placeholder="搜尋主題，例如：糖尿病、胰島素">
-  <nav class="idx" aria-label="主題索引">
-    <div class="idx-row" id="idxCat" role="group" aria-label="依分類"></div>
-    <div class="idx-row" id="idxSp" role="group" aria-label="依對象"></div>
-  </nav>
 
   <!-- 新增主題：複製一個 <a class="card"> 區塊，改連結、標籤、標題和說明即可 -->
   <h2>衛教主題</h2>
@@ -142,31 +123,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 </a>
 <script>
   const q=document.getElementById('q'),cards=[...document.querySelectorAll('#list .card')],empty=document.getElementById('empty');
-  const catBox=document.getElementById('idxCat'),spBox=document.getElementById('idxSp');
-  /* 每張卡片：對象（狗／貓）與分類（其餘標籤）直接從卡片上的標籤讀取，新增主題不用另外設定 */
-  const info=cards.map(c=>({el:c,sp:[...c.querySelectorAll('.tag.sp')].map(t=>t.textContent.trim()),cat:[...c.querySelectorAll('.tag:not(.sp)')].map(t=>t.textContent.trim())}));
-  const ORDER=['內分泌','腎臟','營養照護','老年與長期照護','線上評分'];
-  const ICON={'內分泌':'dna','腎臟':'kidney','營養照護':'bowl','老年與長期照護':'heart','線上評分':'chart'};
-  const cats=[...new Set(info.flatMap(x=>x.cat))].sort((a,b)=>{const ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
-  let selCat='',selSp='';
-  const mk=(box,label,icon,cls,onclick)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(cls?' '+cls:'');b.dataset.v=label;b.innerHTML=(icon?'<img src="/assets/icons/'+icon+'.svg" alt="">':'')+'<span>'+label+'</span> <small></small>';b.addEventListener('click',onclick);box.appendChild(b);return b};
-  const lb=document.createElement('span');lb.className='idx-lb';lb.textContent='分類';catBox.appendChild(lb);
-  mk(catBox,'全部','', '',()=>{selCat='';apply()}).dataset.v='';
-  cats.forEach(c=>mk(catBox,c,ICON[c]||'','',()=>{selCat=selCat===c?'':c;apply()}));
-  const lb2=document.createElement('span');lb2.className='idx-lb';lb2.textContent='對象';spBox.appendChild(lb2);
-  mk(spBox,'全部','', '',()=>{selSp='';apply()}).dataset.v='';
-  mk(spBox,'狗','dog','sp',()=>{selSp=selSp==='狗'?'':'狗';apply()});
-  mk(spBox,'貓','cat','sp cat',()=>{selSp=selSp==='貓'?'':'貓';apply()});
-  function apply(){
+  q.addEventListener('input',()=>{
     const k=q.value.trim().toLowerCase();let shown=0;
-    const okText=x=>!k||(x.el.textContent+' '+(x.el.dataset.keywords||'')).toLowerCase().includes(k);
-    info.forEach(x=>{const hit=okText(x)&&(!selCat||x.cat.includes(selCat))&&(!selSp||x.sp.includes(selSp));x.el.style.display=hit?'':'none';if(hit)shown++});
-    /* 各分類與對象旁邊的數字，反映目前其他條件篩出來的數量 */
-    catBox.querySelectorAll('.chip').forEach(b=>{const v=b.dataset.v;const n=info.filter(x=>okText(x)&&(!selSp||x.sp.includes(selSp))&&(!v||x.cat.includes(v))).length;b.querySelector('small').textContent=n;b.disabled=!!v&&n===0&&selCat!==v;b.setAttribute('aria-pressed',String(v===selCat))});
-    spBox.querySelectorAll('.chip').forEach(b=>{const v=b.dataset.v;const n=info.filter(x=>okText(x)&&(!selCat||x.cat.includes(selCat))&&(!v||x.sp.includes(v))).length;b.querySelector('small').textContent=n;b.disabled=!!v&&n===0&&selSp!==v;b.setAttribute('aria-pressed',String(v===selSp))});
+    cards.forEach(c=>{const hit=!k||(c.textContent+' '+(c.dataset.keywords||'')).toLowerCase().includes(k);c.style.display=hit?'':'none';if(hit)shown++;});
     empty.style.display=shown?'none':'block';
-  }
-  q.addEventListener('input',apply);apply();
+  });
 </script>
 <script defer src="/assets/share.js"></script>
 </body>
