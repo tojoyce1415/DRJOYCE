@@ -252,7 +252,7 @@
     btn.className = "qrdog";
     btn.setAttribute("aria-label", "顯示這一頁的 QR code");
     btn.title = "掃描 QR code，把這一頁傳給家人朋友";
-    btn.innerHTML = '<img src="/assets/icons/qr-dog.svg" alt="">';
+    btn.innerHTML = '<img src="/assets/icons/qr.svg" alt="">';
     document.body.insertBefore(btn, document.body.firstChild);
 
     var bg = document.createElement("div");
