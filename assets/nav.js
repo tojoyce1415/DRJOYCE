@@ -27,9 +27,12 @@
     { group: "飼主小工具", icon: "chart", items: [
       { href: "/owner-tools/", label: "小工具總覽" },
       { href: "/cds-score/", label: "認知功能（失智）評分", sp: "dc" },
-      { href: "/ckd-stage/", label: "慢性腎病分級", sp: "dc" },
-      { href: "/cie-score-dog/", label: "狗狗慢性腸病計分", sp: "d" },
-      { href: "/cie-score-cat/", label: "貓咪慢性腸病計分", sp: "c" }
+      { href: "/ckd-stage/", label: "慢性腎病分級", sp: "dc" }
+    ]},
+    /* ext: true = 其他網站，另開新分頁 */
+    { group: "好用小工具傳送門", icon: "compass", items: [
+      { href: "https://veterinary-education-library.vercel.app/tools/ccecai-cie-assessment/", label: "狗狗慢性腸病 CCECAI 計算 ↗", sp: "d", ext: true },
+      { href: "https://veterinary-education-library.vercel.app/tools/weight-management-assessment/", label: "體重管理評估 ↗", sp: "dc", ext: true }
     ]},
     { href: "/contact/", label: "聯絡我們" }
   ];
@@ -88,7 +91,7 @@
     function item(m, cls) {
       var on = norm(m.href) === here;
       var sp = m.sp ? '<span class="sp">' + (m.sp.indexOf("d") > -1 ? '<i class="d">狗</i>' : "") + (m.sp.indexOf("c") > -1 ? '<i class="c">貓</i>' : "") + "</span>" : "";
-      return '<a class="it' + (cls || "") + (m.sub ? " sub" : "") + (on ? " on" : "") + '" href="' + m.href + '"' + (on ? ' aria-current="page"' : "") + "><span>" + m.label + "</span>" + sp + "</a>";
+      return '<a class="it' + (cls || "") + (m.sub ? " sub" : "") + (on ? " on" : "") + '" href="' + m.href + '"' + (on ? ' aria-current="page"' : "") + (m.ext ? ' target="_blank" rel="noopener"' : "") + "><span>" + m.label + "</span>" + sp + "</a>";
     }
     MENU.forEach(function (g) {
       if (g.group) {

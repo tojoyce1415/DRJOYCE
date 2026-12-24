@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/cie-score-dog", "destination": "https://veterinary-education-library.vercel.app/tools/ccecai-cie-assessment/", "permanent": false },
+    { "source": "/cie-score-dog/", "destination": "https://veterinary-education-library.vercel.app/tools/ccecai-cie-assessment/", "permanent": false },
+    { "source": "/cie-score-cat", "destination": "/owner-tools/", "permanent": false },
+    { "source": "/cie-score-cat/", "destination": "/owner-tools/", "permanent": false }
+  ]
+}
