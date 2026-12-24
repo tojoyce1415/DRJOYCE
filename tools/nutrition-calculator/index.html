@@ -155,7 +155,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>營養計算小幫手</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>給獸醫師使用</small></div></div></header>
 <main><section class="band"><div class="wrap nar">
 <h2>營養計算小幫手</h2>
-<p class="lead">先填基本資料算出每日熱量，再選下面的項目。適用成年、幼齡、老齡、懷孕和哺乳，也可以選慢性腎病、糖尿病、胰臟炎和心臟病。</p>
+<p class="lead">先填基本資料算出每日熱量，再選下面的項目。適用成年、幼齡、老齡、懷孕和哺乳，也可以選慢性腎病、糖尿病、胰臟炎、心臟病和皮膚病。</p>
 <form class="tool" id="nf" novalidate autocomplete="off">
 <fieldset><legend><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">基本資料與每日熱量</legend>
 <div class="pick"><label><input type="radio" name="sp" value="dog" checked><span>狗</span></label><label><input type="radio" name="sp" value="cat"><span>貓</span></label></div>
@@ -164,7 +164,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <div class="f"><label for="fa">係數（可自行修改）</label><div><input id="fa" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 1.4"></div></div>
 <div class="f hide" id="bgw"><label for="bg">預期成年體重</label><div><select id="bg" class="w"><option value="n">未達 32 kg</option><option value="y">32 kg (70 磅) 以上</option></select></div><p class="hint">大型幼犬的鈣上限較嚴格</p></div>
 <div class="f"><label for="kc">自訂每日熱量 (kcal)</label><div><input id="kc" type="number" inputmode="decimal" min="0" step="any" placeholder="不填就用公式"></div><p class="hint">知道實際吃進的熱量時填這裡，優先採用</p></div></div>
-<div class="hc" role="group" aria-label="健康狀況"><p>健康狀況（可複選，健康就不用選）</p><div class="pick"><label><input type="checkbox" id="h-ckd"><span>慢性腎病</span></label><label><input type="checkbox" id="h-dm"><span>糖尿病</span></label><label><input type="checkbox" id="h-pan"><span>胰臟炎</span></label><label><input type="checkbox" id="h-hrt"><span>心臟病</span></label></div></div>
+<div class="hc" role="group" aria-label="健康狀況"><p>健康狀況（可複選，健康就不用選）</p><div class="pick"><label><input type="checkbox" id="h-ckd"><span>慢性腎病</span></label><label><input type="checkbox" id="h-dm"><span>糖尿病</span></label><label><input type="checkbox" id="h-pan"><span>胰臟炎</span></label><label><input type="checkbox" id="h-hrt"><span>心臟病</span></label><label><input type="checkbox" id="h-skn"><span>皮膚病</span></label></div></div>
 <div class="f hide" id="hzw" style="margin-top:12px"><label for="hz">心臟病期別（ACVIM）</label><div><select id="hz" class="w"><option value="">尚未分期</option><option value="b1">A 或 B1 期：心臟沒有擴大</option><option value="b2">B2 期：心臟擴大，沒有症狀</option><option value="c">C 期：正在或曾經心衰竭</option><option value="d">D 期：難治型心衰竭</option></select></div></div>
 <div class="f hide" style="margin-top:12px" id="ksw"><label for="ks">IRIS 期別</label><div><select id="ks" class="w"><option value="0">尚未分期</option><option value="1">第 1 期</option><option value="2">第 2 期</option><option value="3">第 3 期</option><option value="4">第 4 期</option></select></div></div>
 <div id="eo" aria-live="polite"></div></fieldset>
@@ -194,16 +194,19 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 </form>
 
 <div id="ref-oil"><h3 class="h3b">EPA＋DHA 建議劑量</h3>
-<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>指引沒有固定劑量</b><br>iCatCare 2026 貓慢性腎病指引提到腎臟處方可添加 EPA，但沒有給劑量<sup class="ref">[8]</sup>。腎病動物的<b>最佳劑量還沒有確定</b><sup class="ref">[2]</sup>，下表多為專家建議。</div>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>腎病指引沒有固定劑量</b><br>iCatCare 2026 貓慢性腎病指引提到腎臟處方可添加 EPA，但沒有給劑量<sup class="ref">[8]</sup>。腎病動物的<b>最佳劑量還沒有確定</b><sup class="ref">[2]</sup>。下表多為綜述或專家建議，不是仿單劑量。</div>
 <table class="tbl stack"><thead><tr><th scope="col">對象</th><th scope="col">每天 EPA＋DHA</th><th scope="col">來源</th></tr></thead><tbody>
+<tr><th scope="row"><span class="sp2">狗</span>皮膚病</th><td data-t="每天 EPA＋DHA"><b>125 mg/kg<sup>0.75</sup></b>（10 公斤約 700 mg）；過敏、異位性皮膚炎</td><td data-t="來源">綜述整理臨床試驗<sup class="ref">[4]</sup></td></tr>
+<tr><th scope="row"><span class="sp2 cat">貓</span>皮膚病</th><td data-t="每天 EPA＋DHA">可用 <b>100 mg/kg</b> 輔助；貓的研究少</td><td data-t="來源">皮膚科教材<sup class="ref">[27]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>慢性腎病</th><td data-t="每天 EPA＋DHA"><b>50–75 mg/kg</b>，或最高 <b>140 mg/kg<sup>0.75</sup></b></td><td data-t="來源">專家建議<sup class="ref">[2,3,4]</sup></td></tr>
 <tr><th scope="row"><span class="sp2 cat">貓</span>慢性腎病</th><td data-t="每天 EPA＋DHA">每隻 <b>200–300 mg</b>；另一篇寫最高 500–600 mg</td><td data-t="來源">專家建議<sup class="ref">[2,5]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>慢性腎病</th><td data-t="每天 EPA＋DHA">EPA 40＋DHA 25 mg/kg（合計 <b>65 mg/kg</b>）</td><td data-t="來源">營養專欄，原文未附出處<sup class="ref">[3]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>心臟病</th><td data-t="每天 EPA＋DHA">EPA 40＋DHA 25 mg/kg（合計 <b>65 mg/kg</b>）</td><td data-t="來源">專家建議<sup class="ref">[23]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span>其他</th><td data-t="每天 EPA＋DHA">關節炎 310、腸炎 125、高血脂 120、心臟病 115 mg/kg<sup>0.75</sup></td><td data-t="來源">綜述<sup class="ref">[4]</sup>；腸炎沒有臨床試驗</td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>腎絲球疾病</th><td data-t="每天 EPA＋DHA">不是劑量：飲食 omega-6：omega-3 約 <b>5：1</b></td><td data-t="來源">共識建議<sup class="ref">[6]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>健康成犬</th><td data-t="每天 EPA＋DHA">建議攝取量 <b>30 mg/kg<sup>0.75</sup></b></td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>安全上限</th><td data-t="每天 EPA＋DHA">健康成犬 <b>370 mg/kg<sup>0.75</sup></b>，食物和魚油合計；依據有限</td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup></td></tr>
-<tr><th scope="row"><span class="sp2 cat">貓</span>安全上限</th><td data-t="每天 EPA＋DHA">NRC 沒有訂出上限</td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup></td></tr></tbody></table>
+<tr><th scope="row"><span class="sp2 cat">貓</span>安全上限</th><td data-t="每天 EPA＋DHA">NRC 沒有訂出上限；超過 75 mg/kg<sup>0.67</sup> 要謹慎（4 公斤約 190 mg）</td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup>、綜述<sup class="ref">[4]</sup></td></tr></tbody></table>
 <div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>開始前先確認</b><ul><li>正在使用影響血小板的藥物（例如 clopidogrel、aspirin、NSAIDs）、有出血傾向或準備手術<sup class="ref">[9]</sup></li><li>容易腹瀉，或需要控制體重、血糖<sup class="ref">[9]</sup></li><li>可以先從一半的量開始，觀察 1–2 週再加到目標（一般做法，不是指引規定）</li></ul></div></div>
 
 <div id="ref-nut"><h3 class="h3b">營養標準與公式</h3>
@@ -224,7 +227,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <li>Cline MG, Burns KM, Coe JB, et al. 2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats. J Am Anim Hosp Assoc. 2021;57(4):153-178.</li>
 <li>Parker VJ. Nutritional management for dogs and cats with chronic kidney disease. Vet Clin North Am Small Anim Pract. 2021;51(3):685-710.</li>
 <li>Cline MG. Nutritional management of chronic kidney disease in cats &amp; dogs. ACVN Nutrition Notes. Today’s Veterinary Practice. 2016;March/April.</li>
-<li>Bauer JE. Therapeutic use of fish oils in companion animals. J Am Vet Med Assoc. 2011;239(11):1441-1451.（140 mg/kg^0.75 引自 [3]）</li>
+<li>Bauer JE. Therapeutic use of fish oils in companion animals. J Am Vet Med Assoc. 2011;239(11):1441-1451.</li>
 <li>Parker VJ. Nutritional management of cats with chronic kidney disease. Royal Canin Academy.</li>
 <li>Consensus recommendations for standard therapy of glomerular disease in dogs. J Vet Intern Med. 2013. doi:10.1111/jvim.12230.</li>
 <li>National Research Council. Nutrient Requirements of Dogs and Cats. 2006.（狗的建議攝取量和上限引自 J Anim Sci 論文 academic.oup.com/jas/article/8761384；貓引自 PMC7540550）</li>
@@ -244,7 +247,10 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <li>2026 AAHA Diabetes Management Guidelines for Dogs. Section 6: Dietary Management in Diabetic Dogs.</li>
 <li>Forman MA, Steiner JM, Armstrong PJ, et al. ACVIM consensus statement on pancreatitis in cats. J Vet Intern Med. 2021;35(2):703-723.</li>
 <li>Freeman LM. Nutritional management of heart disease. Cardiac Education Group, Ask the Expert. 2015.</li>
-<li>Understanding nutrition in dogs with degenerative mitral valve disease. Veterinary Practice News.（整理 ACVIM 2019 瓣膜病共識的飲食建議）</li></ol></div>
+<li>Understanding nutrition in dogs with degenerative mitral valve disease. Veterinary Practice News.（整理 ACVIM 2019 瓣膜病共識的飲食建議）</li>
+<li>Olivry T, DeBoer DJ, Favrot C, et al. Treatment of canine atopic dermatitis: 2015 updated guidelines from ICADA. BMC Vet Res. 2015;11:210.</li>
+<li>Merck Veterinary Manual. Atopic Dermatitis in Dogs.</li>
+<li>University of Minnesota. Small Animal Dermatology: Atopic Skin Syndrome – Feline.</li></ol></div>
 <p class="back"><a href="/kidney/#diet">慢性腎病・食物選擇 →</a><a href="/diabetes/">糖尿病衛教 →</a><a href="/tools/">看其他門診小工具 →</a></p>
 </div></section></main>
 <footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
@@ -279,7 +285,7 @@ function food(i){return `<div class="food"><b><span>食物 ${i}</span>${i>1?`<bu
 <div class="f mg"><label for="fa_${i}">每天給多少<span id="fz${i}"> (g)</span></label><div><input id="fa_${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 40"><select id="fq${i}" aria-label="食物 ${i} 給予量單位"><option value="g">g</option><option value="c">罐或包</option></select></div></div></div><p class="fw hot" id="fw${i}" hidden></p></div>`}
 function ana(i){return `<div class="food"><b><span id="nt${i}">食物 ${i}</span></b><div class="fs n2">${fi('np'+i,'粗蛋白 (%)','例如 26')}${fi('nl'+i,'粗脂肪 (%)','例如 14')}${fi('nw'+i,'水分 (%)','例如 10')}${fi('nb'+i,'粗纖維 (%)','例如 3')}${fi('na'+i,'灰分 (%)','例如 7')}${fi('nc'+i,'鈣 (%)','例如 1.0')}${fi('nh'+i,'磷 (%)','例如 0.8')}${fi('ns'+i,'鈉 (%)','例如 0.3')}${fi('ne'+i,'EPA＋DHA (%)','有標示再填')}</div></div>`}
 function addFood(){foods++;$('fds').insertAdjacentHTML('beforeend',food(foods));$('nds').insertAdjacentHTML('beforeend',ana(foods));$('addf').hidden=foods>=MX}
-function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math.pow(w,.75):null,grow:x[2]==='g',st:x[3]||''};E.c=['ckd','dm','pan','hrt'].filter(hs);const on=q=>hs(q)&&!E.grow;E.ckd=on('ckd');E.dm=on('dm')&&s==='cat';E.dmd=on('dm')&&s==='dog';E.pan=on('pan');E.hrt=on('hrt');E.hk=$('hz').value;E.k=+$('ks').value||0;
+function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math.pow(w,.75):null,grow:x[2]==='g',st:x[3]||''};E.c=['ckd','dm','pan','hrt','skn'].filter(hs);const on=q=>hs(q)&&!E.grow;E.ckd=on('ckd');E.dm=on('dm')&&s==='cat';E.dmd=on('dm')&&s==='dog';E.pan=on('pan');E.hrt=on('hrt');E.skn=on('skn');E.hk=$('hz').value;E.k=+$('ks').value||0;
  E.rer=w?70*E.m:null;E.kc=c||(E.rer&&f?E.rer*f:null);
  $('ksw').classList.toggle('hide',!hs('ckd'));$('hzw').classList.toggle('hide',!hs('hrt'));$('bgw').classList.toggle('hide',!(s==='dog'&&E.st==='p'));
  $('bwh').innerHTML=E.grow?'填<b>目前體重</b>，成長中請常常重新量、重新算':'過重或肥胖時，請填<b>理想體重</b>';
@@ -295,7 +301,7 @@ function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math
  if(E.hrt)N.push(`${E.hk==='c'||E.hk==='d'?'心衰竭時，<b>有吃、吃夠比嚴格限鈉重要</b>；':''}有腹水或水腫時體重會高估，請用沒有積水時的體重計算`);
  if(E.ckd&&E.st==='w')N.push('慢性腎病不建議貿然減重，請先確認肌肉量');
  $('eo').innerHTML=(E.rer||E.kc?`<div class="kc">${E.rer?`<div><small>靜止熱量 RER</small><b>${r(E.rer)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>${c?'每日熱量（自訂）':`每日熱量（RER × ${f}）`}</small><b>${r(E.kc)} <i>kcal</i></b></div>`:''}</div>`:'')+(N.length?`<ul class="note">${N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
- E.t=E.kc?`${s==='dog'?'狗':'貓'}${w?` ${w} kg`:''}（${x[0].replace(/（.*/,'')}${E.c.map(q=>'、'+({ckd:'慢性腎病'+(E.k?`第 ${E.k} 期`:''),dm:'糖尿病',pan:'胰臟炎',hrt:'心臟病'+({b1:'（A 或 B1 期）',b2:'（B2 期）',c:'（C 期）',d:'（D 期）'}[E.hk]||'')})[q]).join('')}），每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
+ E.t=E.kc?`${s==='dog'?'狗':'貓'}${w?` ${w} kg`:''}（${x[0].replace(/（.*/,'')}${E.c.map(q=>'、'+({ckd:'慢性腎病'+(E.k?`第 ${E.k} 期`:''),dm:'糖尿病',pan:'胰臟炎',skn:'皮膚病',hrt:'心臟病'+({b1:'（A 或 B1 期）',b2:'（B2 期）',c:'（C 期）',d:'（D 期）'}[E.hk]||'')})[q]).join('')}），每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
 function read(){FD=[];for(let i=1;i<=foods;i++){const u=$('fu'+i).value,t=$('ft'+i).value,k=n('fk'+i),g=n('fg'+i);$('fgw'+i).classList.toggle('hide',u!=='c');
   const ty={d:'乾糧',w:'罐頭',o:'鮮食',s:'零食'}[t],x={i,ty,nm:$('fn'+i).value.trim()||(foods>1?`食物 ${i}（${ty}）`:ty),t,sh:n('fp'+i),u,k,g};
   $('nt'+i).textContent=`食物 ${i}：${$('fn'+i).value.trim()||ty}`;$('nw'+i).placeholder=t==='d'?'例如 10':'例如 78';
@@ -385,16 +391,18 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
  if(E.pan)li.push(cat?`貓胰臟炎一般<b>不需要限制脂肪</b>${ref('19,22')}`:`狗胰臟炎：脂肪每 1000 kcal 低於 30 g${ref(19)}，較嚴格是低於 20 g${ref(20)}；不能完全無脂，至少約 14 g${ref(19)}。零食也要算進去`)
  const na=act.filter(x=>x.full&&(x.a===null||x.b===null));if(na.length)li.push(`${na.map(x=>esc(x.nm)).join('、')}沒有填灰分或纖維，<b>碳水會高估</b>`);
  o.innerHTML=h+`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;if(tx.length)NT=(one?'食物營養：':'混合後營養：')+tx.join('；')}
-function goals(){const s=sp(),c=E.ckd||E.hrt,t=c?'':'・慢性腎病';let a=[];
- if(!E.grow){const k=s==='dog'?[[`50 mg/kg（一般範圍低值${t}）`,'k50'],[`65 mg/kg（EPA 40＋DHA 25${t}）`,'k65'],[`75 mg/kg（一般範圍高值${t}）`,'k75'],[`140 mg/kg^0.75（上限${t}）`,'max']]:[[`每隻 200 mg（一般範圍低值${t}）`,'f200'],[`每隻 300 mg（一般範圍高值${t}）`,'f300'],[`65 mg/kg（EPA 40＋DHA 25${t}）`,'k65']];
-  a=E.hrt?[[`65 mg/kg（EPA 40＋DHA 25・心臟病）`,'k65'],...k.filter(x=>x[1]!=='k65'),['自訂','c']]:c?[...k,['自訂','c']]:[...(s==='dog'?[['30 mg/kg^0.75（健康成犬建議攝取量）','ra']]:[]),['自訂','c'],...k]}else a=[['自訂','c']];
- const sig=s+c+E.hrt+E.grow;opts('og',a,goals.s===sig);goals.s=sig}
+// 各用途目標：k=mg/kg、m=mg/kg^0.75、f=每隻固定量（來源見下方劑量表）
+const GO={dog:[['皮膚病',[['125 mg/kg^0.75（過敏、異位性皮膚炎）','m125']]],['慢性腎病',[['50 mg/kg（一般範圍低值）','k50'],['65 mg/kg（EPA 40＋DHA 25）','k65'],['75 mg/kg（一般範圍高值）','k75'],['140 mg/kg^0.75','m140']]],['心臟病',[['115 mg/kg^0.75（約 EPA 40＋DHA 25 mg/kg）','m115']]],['關節炎',[['310 mg/kg^0.75','m310']]],['其他',[['腸炎 125 mg/kg^0.75','m125i'],['高血脂 120 mg/kg^0.75','m120'],['健康成犬建議攝取量 30 mg/kg^0.75','m30'],['自訂','c']]]],
+cat:[['皮膚病',[['100 mg/kg（異位性皮膚症候群）','k100']]],['慢性腎病',[['每隻 200 mg（一般範圍低值）','f200'],['每隻 300 mg（一般範圍高值）','f300'],['65 mg/kg（EPA 40＋DHA 25）','k65']]],['心臟病',[['65 mg/kg（EPA 40＋DHA 25）','k65h']]],['其他',[['自訂','c']]]]};
+function goals(){const s=sp(),sig=[s,E.ckd,E.hrt,E.skn,E.grow].join(),o=$('og'),v=o.value;if(goals.s===sig)return;
+ const a=E.grow?[['其他',[['自訂','c']]]]:GO[s];o.innerHTML=a.map(([k,x])=>`<optgroup label="${k}">${x.map(([t,q])=>`<option value="${q}">${t}</option>`).join('')}</optgroup>`).join('');
+ o.value=E.grow?'c':E.hrt?(s==='dog'?'m115':'k65h'):E.ckd?(s==='dog'?'k50':'f200'):E.skn?(s==='dog'?'m125':'k100'):s==='dog'?'m30':'c';goals.s=sig}
 function oil(){OT='';goals();const o=$('oo'),g=$('og').value,s=sp(),w=E.w;$('ocw').classList.toggle('hide',g!=='c');$('opull').classList.toggle('hide',!(M&&M.ep!=null));
- let t=null,cap='';const top=s==='dog'&&w&&!E.grow?140*E.m:null;
- if(g==='c')t=n('oc');else if(g[0]==='f')t=+g.slice(1);else if(!w){o.innerHTML=emp('請先在上面填體重。');return}else if(g==='max')t=top;else if(g==='ra')t=30*E.m;else t=w*+g.slice(1);
+ let t=null,cap='';const ad=s==='dog'&&w&&!E.grow,ck=/^k\d+$/.test(g)&&s==='dog',top=ad?(ck?140:370)*E.m:null,tn=ck?140:370,gv=parseFloat(g.slice(1));
+ if(g==='c')t=n('oc');else if(g[0]==='f')t=gv;else if(!w){o.innerHTML=emp('請先在上面填體重。');return}else t=g[0]==='m'?gv*E.m:w*gv;
  if(!t){o.innerHTML=emp(E.grow?'幼齡、懷孕和哺乳沒有查到可直接套用的補充劑量，請自訂目標量。':'請選擇每日目標，或填自訂的量。');return}
- if(top&&g!=='c'&&t>top+.5){cap=`<li>用 mg/kg 算是 ${r(t)} mg，超過 140 mg/kg^0.75，所以改用上限 ${r(top)} mg</li>`;t=top}
- if(top&&g==='c'&&t>top)cap=`<li class="hot">自訂目標超過 140 mg/kg^0.75（${r(top)} mg）</li>`;
+ if(top&&g!=='c'&&t>top+.5){cap=`<li>用 mg/kg 算是 ${r(t)} mg，超過 ${tn} mg/kg^0.75，所以改用上限 ${r(top)} mg</li>`;t=top}
+ if(top&&g==='c'&&t>top)cap=`<li class="hot">自訂目標超過 ${tn} mg/kg^0.75（${r(top)} mg）</li>`;
  const d=n('od');let diet=0,note='';
  if(d!==null&&d>0){if(!E.day){o.innerHTML=emp('要扣掉食物裡的量，請先填體重、每日熱量或食物的量。');return}diet=($('odu').value==='g'?d*100:d)*E.day/100}
  else if(d===null)note='<li class="hot">還沒填食物裡的含量，結果可能高估</li>';
@@ -404,10 +412,12 @@ function oil(){OT='';goals();const o=$('oo'),g=$('og').value,s=sp(),w=E.w;$('ocw
  if(need<t*.05)h+='<p class="big">食物已達目標，不需要另外補</p>';
  else if(!a)h+='<p>填入魚油的 EPA、DHA 含量，就會算出要幾顆。</p>';
  else{const x=need/a,st=u==='mL'?.1:1,lo=Math.floor(x/st+1e-6)*st,hi=Math.ceil(x/st-1e-6)*st;
-  h+=`<p class="big">每天 ${r(x,2)} ${u}</p>`;const it=v=>`<b>${r(v,1)} ${u}</b>：補 ${r(v*a)} mg，合計 ${r(diet+v*a)} mg${wt?`，約 ${r(v*wt/1000*9)} kcal`:''}${top&&diet+v*a>top*1.005?' '+hot('（超過 140 mg/kg^0.75）'):''}`;
+  h+=`<p class="big">每天 ${r(x,2)} ${u}</p>`;const it=v=>`<b>${r(v,1)} ${u}</b>：補 ${r(v*a)} mg，合計 ${r(diet+v*a)} mg${wt?`，約 ${r(v*wt/1000*9)} kcal`:''}${top&&diet+v*a>top*1.005?' '+hot(`（超過 ${tn} mg/kg^0.75）`):''}`;
   if(lo>0)Z.push(`<li>取 ${it(lo)}</li>`);if(Math.abs(hi-lo)>1e-6)Z.push(`<li>取 ${it(hi)}</li>`);tot=diet+hi*a;
   if(u!=='mL'&&x<.75)Z.push('<li>不到一整份，可考慮改用液態魚油，比較好量</li>');OT+=`，約 ${r(x,2)} ${u}/天（每${u} ${r(a)} mg）`}
- if(top){const nr=370*E.m;if(E.pan)Z.push('<li class="hot">魚油也是脂肪，胰臟炎的狗要算進脂肪總量，急性期先不要加</li>');Z.push(tot>nr?`<li class="hot">合計超過健康成犬安全上限 ${r(nr)} mg（370 mg/kg^0.75）</li>`:`<li>健康成犬安全上限 ${r(nr)} mg，目前沒有超過</li>`)}
+ if(ad){const nr=370*E.m;if(E.pan)Z.push('<li class="hot">魚油也是脂肪，胰臟炎的狗要算進脂肪總量，急性期先不要加</li>');Z.push(tot>nr?`<li class="hot">合計超過健康成犬安全上限 ${r(nr)} mg（370 mg/kg^0.75）</li>`:`<li>健康成犬安全上限 ${r(nr)} mg，目前沒有超過</li>`)}
+ if(s==='cat'&&w&&!E.grow){const c=75*Math.pow(w,.67);Z.push(tot>c?`<li>${hot(`合計超過 ${r(c)} mg（75 mg/kg^0.67）`)}，貓的長期安全性還沒確立，請謹慎使用並追蹤${ref(4)}</li>`:`<li>沒有超過需要謹慎的量 ${r(c)} mg（75 mg/kg^0.67）${ref(4)}</li>`)}
+ if(E.skn||/^(m125|k100)$/.test(g))Z.push(`<li>皮膚病：魚油是<b>輔助</b>，不能處理急性發作；約需 8 週以上才看得出效果${ref('25,26')}</li>`);
  o.innerHTML=h+`<ul>${cap}${note}${Z.join('')}</ul>`}
 function all(){const gm=MD()==='g';$('fds').className=gm?'mdg':'mdr';$('mlw').classList.toggle('hide',gm);$('mdh').innerHTML=gm?'填每種食物的熱量和每天給的量，算出總熱量夠不夠。最多 5 種，零食也可以加進去。':'填每種食物的熱量和想要的比例，算出各要給幾克。最多 5 種。';energy();read();grams();nutri();oil()}
 const TB=['food','nut','oil'];
