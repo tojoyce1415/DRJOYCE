@@ -220,7 +220,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <tr><th scope="row"><span class="sp2">狗</span>糖尿病</th><td data-t="目標">沒有固定數字；完整均衡、固定時間和份量，可考慮較高纖維<sup class="ref">[21]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>胰臟炎</th><td data-t="目標">脂肪每 1000 kcal 低於 30 g<sup class="ref">[19]</sup>，較嚴格是低於 20 g<sup class="ref">[20]</sup>；至少約 14 g</td></tr>
 <tr><th scope="row"><span class="sp2 cat">貓</span>胰臟炎</th><td data-t="目標">一般不需要限制脂肪，重點是及早進食、不要禁食<sup class="ref">[19,22]</sup></td></tr>
-<tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>心臟病</th><td data-t="目標">鈉（每 100 kcal）：沒有心衰竭低於 100 mg，心衰竭低於 80 mg<sup class="ref">[23]</sup>。蛋白質至少：狗 5.1 g、貓 6.5 g<sup class="ref">[23]</sup>。狗瓣膜病 A、B1 期不需特別介入，C 期約 50–80 mg<sup class="ref">[24]</sup></td></tr></tbody></table>
+<tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>心臟病</th><td data-t="目標">鈉（每 100 kcal）：沒有心衰竭低於 100 mg，心衰竭低於 80 mg<sup class="ref">[23]</sup>。蛋白質至少：狗 5.1 g、貓 6.5 g<sup class="ref">[23]</sup>。狗瓣膜病 A、B1 期不需特別介入，B2 期約 80–99 mg，C 期約 50–79 mg，D 期部分可低於 50 mg<sup class="ref">[24]</sup></td></tr></tbody></table>
 <ul class="note"><li>靜止熱量 RER ＝ 70 × 體重(kg)<sup>0.75</sup>；每日熱量 ＝ RER × 係數<sup class="ref">[1]</sup>。實際需求個體差異大，請依體重和體態調整。</li><li>碳水（NFE）＝ 100 − 蛋白質 − 脂肪 − 纖維 − 水分 − 灰分。</li><li>熱量估算（修正 Atwater）：每公斤 kcal ＝ 10 ×（3.5 × 蛋白質 ＋ 8.5 × 脂肪 ＋ 3.5 × 碳水）<sup class="ref">[11]</sup>。</li><li>疾病處方可能刻意低於上面的最低標準。老齡沒有另外的 AAFCO 標準，沿用成年值<sup class="ref">[12]</sup>。</li></ul></div>
 <p class="note">輸入的數值只在您的手機或電腦上計算，不會儲存或上傳。結果供獸醫師參考，請依病情調整。</p>
 <div class="refs">參考文獻<ol>
@@ -355,7 +355,7 @@ function judge(key,g,me){const s=sp(),S={...STD[s][E.grow?'g':'a']};if(s==='dog'
   if(key==='ph'){if(v>150)return `<span class="lo">過高</span>${sm}`;if(s==='cat'&&E.k>=3&&v>120&&v<=b)return `<span class="wa">可再低一點</span><small>3–4 期理想 ≤120 mg<br>每 100 kcal</small>`;if(v>b)return `<span class="wa">略高</span>${sm}`;if(v<a)return `<span class="${s==='cat'&&E.k<3?'lo':'wa'}">偏低</span>${sm}`}
   else if(v>b)return `<span class="wa">較高</span>${sm}`;else if(v<a)return `<span class="wa">偏低</span>${sm}`;
   return `<span class="ok">範圍內</span>${sm}`}
- if(E.hrt&&key==='na'){const v=g*100;if(E.hk==='b1')return `<span class="${v<100?'ok':'wa'}">${v<100?'低於 100 mg':'偏高'}</span><small>A、B1 期不需特別限鈉，<br>避免過高即可<br>每 100 kcal</small>`;const t=E.hk==='b2'?100:E.hk?80:100;return v<S.na*100*.995?`<span class="lo">不足</span><small>低於成年最低 ${r(S.na*100)} mg<br>每 100 kcal</small>`:`<span class="${v<t?'ok':v<100?'wa':'lo'}">${v<t?'符合':v<100?'略高':'過高'}</span><small>目標低於 ${t} mg${E.hk==='c'?'<br>（約 50–80 mg）':E.hk==='d'?'<br>D 期可能要更低':''}<br>每 100 kcal</small>`}
+ if(E.hrt&&key==='na'){const v=g*100;if(E.hk==='b1')return `<span class="${v<100?'ok':'wa'}">${v<100?'低於 100 mg':'偏高'}</span><small>A、B1 期不需特別限鈉，<br>避免過高即可<br>每 100 kcal</small>`;const t=E.hk==='b2'?100:E.hk?80:100;return v<S.na*100*.995?`<span class="lo">不足</span><small>低於成年最低 ${r(S.na*100)} mg<br>每 100 kcal</small>`:`<span class="${v<t?'ok':v<100?'wa':'lo'}">${v<t?'符合':v<100?'略高':'過高'}</span><small>目標低於 ${t} mg${E.hk==='c'?'<br>（約 50–80 mg）':E.hk==='d'?'<br>難控制時可低於 50 mg':''}<br>每 100 kcal</small>`}
  if(E.hrt&&key==='p'&&!E.dm){const m=s==='dog'?5.1:6.5;return g/10<m?`<span class="lo">偏低</span><small>心臟病建議至少 ${m} g<br>每 100 kcal</small>`:`<span class="ok">足夠</span><small>心臟病建議至少 ${m} g<br>每 100 kcal</small>`}
  if(E.dm&&key==='c'){const m=me&&me.c;if(m==null)return '—';return `<span class="${m<=12?'ok':m<=15?'wa':'lo'}">${m<=12?'符合':m<=15?'接近':'過高'}</span><small>占熱量 ${r(m)}%<br>目標約 12%，低於 15%</small>`}
  if(E.dm&&key==='p'){const m=me&&me.p;if(m!=null)return `<span class="${m>=40?'ok':'lo'}">${m>=40?'符合':'偏低'}</span><small>占熱量 ${r(m)}%<br>目標 40–45% 以上</small>`}
@@ -389,7 +389,7 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
   li.push('<a class="in" href="/kidney/#diet">慢性腎病的食物選擇 →</a>')}
  if(E.dm){li.push(E.ckd?`糖尿病合併腎病：蛋白質不套用糖尿病的高蛋白目標，碳水仍以低於 12–15% 為參考${ref('17,18')}`:`糖尿病貓：蛋白質占熱量 40–45% 以上（每 100 kcal 超過 10 g），碳水低於 12–15%（每 100 kcal 低於 3 g）${ref(17)}`,`罐頭優先，或罐頭混搭乾糧${ref(17)}`)}
  if(E.hrt){if(mix.na==null&&act.some(x=>x.na===null))li.push(hot(`${act.filter(x=>x.na===null).map(x=>esc(x.nm)).join('、')}還沒填鈉，沒辦法判斷是否適合心臟病`));if(mix.na!=null&&E.day)li.push(`一天的鈉約 <b>${r(mix.na*E.day)} mg</b>，零食、包藥的食物也要算進去`);
-  li.push({b1:cat?'A、B1 期避免高鈉飲食即可，不需嚴格限鈉':`A、B1 期不建議特別的飲食介入${ref(24)}`,b2:`B2 期輕度限鈉：每 100 kcal 低於 100 mg${ref('23,24')}，太早嚴格限鈉可能刺激 RAAS`,c:`C 期：每 100 kcal 低於 80 mg${ref(23)}，約 50–80 mg${ref(24)}`,d:`D 期可能需要更低的鈉，但沒有明確數字${ref(23)}，請個別調整`}[E.hk]||`沒有心衰竭低於 100 mg，第一次心衰竭低於 80 mg（每 100 kcal）${ref(23)}`);
+  li.push({b1:cat?'A、B1 期避免高鈉飲食即可，不需嚴格限鈉':`A、B1 期不建議特別的飲食介入${ref(24)}`,b2:`B2 期輕度限鈉：每 100 kcal 低於 100 mg${ref('23,24')}，太早嚴格限鈉可能刺激 RAAS`,c:`C 期：每 100 kcal 低於 80 mg${ref(23)}，約 50–80 mg${ref(24)}`,d:`D 期：低於 80 mg；肺水腫難控制時，部分狗低於 50 mg 可能有幫助${ref(24)}，但要先確保吃得夠`}[E.hk]||`沒有心衰竭低於 100 mg，第一次心衰竭低於 80 mg（每 100 kcal）${ref(23)}`);
   li.push(E.ckd?`心臟病加腎病：腎臟處方的蛋白質偏低，心臟病通常只有在腎病較嚴重時才使用${ref(23)}，請權衡肌肉流失`:`不要限制蛋白質，避免肌肉流失${ref(23)}`)}
  if(E.dmd)li.push(`糖尿病狗沒有固定的碳水或脂肪數字；完整均衡、固定份量，纖維較高的飲食可減少餐後血糖上升，但太瘦的狗不適合低熱量高纖飲食${ref(21)}`);
  if(E.pan)li.push(cat?`貓胰臟炎一般<b>不需要限制脂肪</b>${ref('19,22')}`:`狗胰臟炎：脂肪每 1000 kcal 低於 30 g${ref(19)}，較嚴格是低於 20 g${ref(20)}；不能完全無脂，至少約 14 g${ref(19)}。零食也要算進去`)
