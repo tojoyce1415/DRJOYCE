@@ -237,7 +237,7 @@ f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML
  else if(ht<=t.ht[1])c.push(`<b>血容比 ${ht}%，偏低。</b>如果持續在這個範圍，建議討論治療。`);
  else c.push(`血容比 ${ht}%，沒有達到需要治療的貧血範圍，請和檢驗單的參考值一起看。`);
  h.push('<h4>也要一起檢查：血壓、尿蛋白和貧血</h4>'+li(c));
- h.push('<p><b>備註：</b>以上只適用於<b>水分充足、狀況穩定</b>的慢性腎病，而且需要至少兩次結果一致才能確定期別。毛孩不舒服時的數值不能用來分期。</p><p><a class="in" href="/kidney/#treat">看各期別治療建議總表 →</a></p>');
+ h.push('<p><b>備註：</b>以上只適用於<b>水分充足、狀況穩定</b>的慢性腎病，而且需要至少兩次結果一致才能確定期別。毛孩不舒服時的數值不能用來分期。</p><p><a class="in" href="/kidney/#staging">看腎病分級大表 →</a></p>');
  h.push('<div class="svb"><button type="button">儲存成圖片</button></div>');
  out.innerHTML='<div class="rs" tabindex="-1">'+h.join('')+'</div>';const r=out.firstChild;r.focus({preventScroll:true});r.scrollIntoView({block:'start',behavior:'smooth'});
 });
