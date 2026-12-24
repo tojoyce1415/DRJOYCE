@@ -191,7 +191,7 @@ const OPEN={"caninsulin": 42, "lantus": 28, "toujeo": 42, "tresiba": 56, "nph": 
 const SG={velag:'Senvelgo（velagliflozin）',bexag:'Bexacat（bexagliflozin）'};
 const DEF_HOURS='本院門診時間為 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)，若有狀況可於門診時間來電或回診。若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';
 const DEF_HOSP=[['格林威治動物醫院','04-23202279','台中市南屯區文心路一段486號'],['全國動物醫院(台中總院)','04-23710496','台中市西區五權八街100號'],['慈愛動物醫院(台中總院)','04-24066688','台中市大里區國光路二段539號']];
-let hosp=DEF_HOSP.map(r=>r.slice());const DEF_BR='若有緊急狀況，請至總院吉米哈利動物醫院回診。\n門診時間 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)\n若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';const JM=['吉米哈利動物醫院','04-23206910','台中市南屯區大聖街250號'];let hoursBy=[DEF_HOURS,DEF_BR,DEF_BR,DEF_BR,DEF_BR];let HI=0;
+let hosp=DEF_HOSP.map(r=>r.slice());const DEF_BR='若有緊急狀況，請至總院吉米哈利動物醫院回診。\n門診時間 9:00-21:30 (12:30-13:30，18:00-19:00 只看急診)\n若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';const JM=['吉米哈利動物醫院','04-23206910','台中市南屯區大聖街250號'];const BOBO_BR='請於門診時間回診。\n門診時間 10:00-22:00（21:30 為最後掛號時間）；每週三 15:00-18:00 暫停約診、看診；每週日休診\n若超過門診時間發生緊急狀況，可帶至以下醫院急診處理。';let hoursBy=[DEF_HOURS,DEF_BR,DEF_BR,DEF_BR,BOBO_BR];let HI=0;
 function load(){try{const s=JSON.parse(localStorage.getItem('dmClinic8')||'null');
   if(s){if(Array.isArray(s.hrs))hoursBy=[0,1,2,3,4].map(i=>typeof s.hrs[i]==='string'?s.hrs[i]:hoursBy[i]);if(Array.isArray(s.hosp))hosp=s.hosp}
   else{const o=JSON.parse(localStorage.getItem('dmClinic2')||'null');if(o){hoursBy[0]=o.hours||DEF_HOURS;if(Array.isArray(o.hosp))hosp=o.hosp}}}catch(e){}
@@ -282,7 +282,7 @@ function model(){
     B.push({t:'b1',r:[['口服SGLT2抑制劑會讓腎臟把多餘的糖分從尿液排出，用藥期間',''],['尿糖會一直呈現陽性','b'],['，是藥物正常的作用；也可能出現軟便或腹瀉。','']]});
     B.push({t:'b1',r:[['最需要注意的副作用是',''],['糖尿病酮酸中毒','bu'],['，可能在',''],['血糖正常時發生','b'],['，風險在剛開始用藥的前2週最高，請務必依照時間回診追蹤。','']]});
   }
-  {const rw=hosp.filter(r=>r.some(c=>c.trim())).map(r=>r.slice()),R=[];if(HI===0){const hr=$('hours').value.trim();if(hr)R.push({g:hr})}else{const ls=$('hours').value.split('\n').map(x=>x.trim()).filter(Boolean);if(ls[0])R.push({g:ls[0]});R.push(JM.slice());if(ls[1])R.push({w:ls[1]});if(ls.length>2)R.push({g:ls.slice(2).join('')})}R.push(...rw);if(R.length)B.push({t:'table',rows:R})}
+  {const rw=hosp.filter(r=>r.some(c=>c.trim())).map(r=>r.slice()),R=[];if(HI===0){const hr=$('hours').value.trim();if(hr)R.push({g:hr})}else{const ls=$('hours').value.split('\n').map(x=>x.trim()).filter(Boolean);if(ls[0])R.push({g:ls[0]});if(HI!==4)R.push(JM.slice());if(ls[1])R.push({w:ls[1]});if(ls.length>2)R.push({g:ls.slice(2).join('')})}R.push(...rw);if(R.length)B.push({t:'table',rows:R})}
   B.push({t:'qr'});
   return B;
 }
