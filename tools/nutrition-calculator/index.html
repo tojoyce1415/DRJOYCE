@@ -145,6 +145,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 .food{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.nt .wa{color:light-dark(#b45f06,#f0a54a);font-weight:700}.food>b{display:flex;justify-content:space-between;align-items:center;color:var(--g)}
 .out{border:2px solid var(--g);border-radius:16px;background:var(--card);padding:16px clamp(12px,3vw,24px);margin:14px 0}.out h3{margin:0 0 .3em;color:var(--g)}.out ul{padding-left:1.2em;margin:.4em 0}.out .hot{color:var(--red);font-weight:700}.out .big{font-size:24px;font-weight:700;color:var(--g);margin:.2em 0;line-height:1.4}.out .emp{color:var(--mute);margin:0}
 .rb{background:light-dark(#fde4e1,#4a1f1c);border:2px solid light-dark(#c62828,#ff8a80);border-radius:14px;padding:14px;margin:14px 0;font-weight:700;font-size:17px;line-height:1.5;color:light-dark(#8e1b1b,#ffd9d5)}.rb .rt{display:block;margin-bottom:8px;font-size:18px}.rb>div{display:flex;gap:10px;padding:8px 10px;border-radius:10px;margin-top:6px}.rb>div b{flex:none}.rb .on{background:#c62828;color:#fff}.rb p{margin:8px 0 0}
+.hb{border:2px solid var(--g);border-radius:14px;background:var(--card);padding:14px;margin:14px 0;font-weight:600;font-size:16px;line-height:1.6}.hb .rt{display:block;color:var(--g);font-size:18px;margin-bottom:6px}.hb ol{margin:0;padding-left:1.4em}.hb li{margin:6px 0}.hb li b{color:var(--red)}
 ul.note.nb{font-weight:700;font-size:16px;line-height:1.65;color:var(--ink);padding-left:1.2em}ul.note.nb li{margin:6px 0}
 .nt th,.nt td{padding:9px 8px;font-size:15px;line-height:1.5}.nt small{display:block;color:var(--mute);font-weight:400;font-size:12px}.nt .lo{color:var(--red);font-weight:700}.nt .ok{color:var(--g);font-weight:700}
 .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:6px 0}.bar span{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
@@ -228,7 +229,7 @@ ul.note.nb{font-weight:700;font-size:16px;line-height:1.65;color:var(--ink);padd
 <tr><th scope="row"><span class="sp2">狗</span>高血脂</th><td data-t="目標">脂肪每 1000 kcal 不超過 24 g<sup class="ref">[28]</sup>，效果不夠時低於 20 g<sup class="ref">[29]</sup></td></tr>
 <tr><th scope="row"><span class="sp2 cat">貓</span>高血脂</th><td data-t="目標">脂肪每 1000 kcal 低於 30 g，蛋白質超過 85 g<sup class="ref">[30]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>PLE（淋巴管擴張）</th><td data-t="目標">脂肪每 1000 kcal：低脂 16–25 g，極低脂 15 g 以下<sup class="ref">[31]</sup>；蛋白質要足夠，沒有公認數字</td></tr>
-<tr><th scope="row"><span class="sp2 cat">貓</span>高血鈣（特發性或腎病相關）</th><td data-t="目標">鈣每 100 kcal 低於 200 mg，鈣磷比低於 1.4：1<sup class="ref">[32]</sup>；小型病例研究</td></tr></tbody></table>
+<tr><th scope="row"><span class="sp2 cat">貓</span>高血鈣（特發性或腎病相關）</th><td data-t="目標">鈣每 100 kcal 200 mg 以下，而且鈣磷比低於 1.4：1<sup class="ref">[8,32]</sup>。合併腎病時，磷約 150 mg、鈣磷比約 1.3：1<sup class="ref">[34]</sup>；避免含鈣的磷結合劑<sup class="ref">[8]</sup>。仍偏高可加奇亞籽每天 1–2 g<sup class="ref">[8,35]</sup></td></tr></tbody></table>
 <ul class="note"><li>靜止熱量 RER ＝ 70 × 體重(kg)<sup>0.75</sup>；每日熱量 ＝ RER × 係數<sup class="ref">[1]</sup>。實際需求個體差異大，請依體重和體態調整。</li><li>碳水（NFE）＝ 100 − 蛋白質 − 脂肪 − 纖維 − 水分 − 灰分。</li><li>熱量估算（修正 Atwater）：每公斤 kcal ＝ 10 ×（3.5 × 蛋白質 ＋ 8.5 × 脂肪 ＋ 3.5 × 碳水）<sup class="ref">[11]</sup>。</li><li>疾病處方可能刻意低於上面的最低標準。老齡沒有另外的 AAFCO 標準，沿用成年值<sup class="ref">[12]</sup>。</li></ul></div>
 <p class="note">輸入的數值只在您的手機或電腦上計算，不會儲存或上傳。結果供獸醫師參考，請依病情調整。</p>
 <div class="refs">參考文獻<ol>
@@ -263,8 +264,10 @@ ul.note.nb{font-weight:700;font-size:16px;line-height:1.65;color:var(--ink);padd
 <li>Xenoulis PG, Cammarata PJ, Walzem RL, et al. Effect of a low-fat diet on serum triglyceride and cholesterol concentrations and lipoprotein profiles in Miniature Schnauzers with hypertriglyceridemia. J Vet Intern Med. 2020. doi:10.1111/jvim.15880.（試驗飲食 18.6 g/1000 kcal）</li>
 <li>Treatment of Hyperlipidemia. Encyclopedia of Feline Clinical Nutrition. IVIS.</li>
 <li>Protein-Losing Enteropathy in Dogs. Clinician’s Brief.</li>
-<li>Ehrlich MR, et al. Ionized hypercalcemia can resolve with nutritional modification in cats with idiopathic hypercalcemia or chronic kidney disease. J Feline Med Surg. 2024. PMC10911303.</li>
-<li>Cridge H, Parker VJ, Kathrani A. Nutritional management of pancreatitis and concurrent disease in dogs and cats. J Am Vet Med Assoc. 2024. doi:10.2460/javma.23.11.0641.</li></ol></div>
+<li>Ehrlich MR, Rudinsky AJ, Chew DJ, Parker VJ. Ionized hypercalcemia can resolve with nutritional modification in cats with idiopathic hypercalcemia or chronic kidney disease. J Feline Med Surg. 2024. PMC10911303.</li>
+<li>Cridge H, Parker VJ, Kathrani A. Nutritional management of pancreatitis and concurrent disease in dogs and cats. J Am Vet Med Assoc. 2024. doi:10.2460/javma.23.11.0641.</li>
+<li>Geddes RF, van den Broek DHN, Chang YM, et al. The effect of attenuating dietary phosphate restriction on blood ionized calcium concentrations in cats with chronic kidney disease and ionized hypercalcemia. J Vet Intern Med. 2021;35(2):997-1007. doi:10.1111/jvim.16050.</li>
+<li>Fantinati M, Priymenko N. Managing feline idiopathic hypercalcemia with chia seeds (Salvia hispanica L.): a case series. Front Vet Sci. 2020;7:421. doi:10.3389/fvets.2020.00421.</li></ol></div>
 <p class="back"><a href="/kidney/#diet">慢性腎病・食物選擇 →</a><a href="/diabetes/">糖尿病衛教 →</a><a href="/tools/">看其他門診小工具 →</a></p>
 </div></section></main>
 <footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
@@ -318,9 +321,10 @@ function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math
  if(E.dm&&E.ckd)N.push(`糖尿病合併慢性腎病：先以腎病安排飲食${ref(18)}，蛋白質用腎臟處方範圍比較，碳水仍看糖尿病目標`);
  if(E.hrt)N.push(`${E.hk==='c'||E.hk==='d'?'心衰竭時，<b>有吃、吃夠比嚴格限鈉重要</b>；':''}有腹水或水腫時體重會高估，請用沒有積水時的體重計算`);
  const rb=E.hrt&&E.ckd?`<div class="rb"><b class="rt">心臟病＋腎病：蛋白質看分期</b><div class="${E.k&&E.k<3?'on':''}"><b>第 1–2 期</b><span>不限制蛋白質，用心臟病標準</span></div><div class="${E.k>2?'on':''}"><b>第 3–4 期</b><span>用腎臟處方範圍，並追蹤肌肉量</span></div>${E.k?'':'<p>尚未分期，先用心臟病標準，請先完成分期</p>'}</div>`:'';
+ const hb=E.hca?`<div class="hb"><b class="rt">貓高血鈣：飲食怎麼做</b><ol><li>用<b>游離鈣</b>確認，先排除腫瘤等原因${ref(8)}</li><li>換食物，兩項都要符合：<b>鈣 ≤200 mg/100 kcal</b>，<b>鈣磷比低於 1.4：1</b>${ref('8,32')}</li>${E.ckd?`<li>有腎病：不要限磷太嚴，改用<b>磷約 150 mg/100 kcal、鈣磷比約 1.3：1</b>的飲食${ref(34)}。總鈣超過 12 mg/dL 就該換${ref(14)}</li><li>血磷仍高：用<b>不含鈣</b>的磷結合劑${ref(8)}</li>`:''}<li>約 4–9 週複驗游離鈣${ref('32,35')}</li><li>仍偏高：加奇亞籽<b>每隻每天 1–2 g</b>，泡水 20 分鐘後拌濕食${ref('8,35')}</li><li>還是偏高：再評估藥物，例如雙磷酸鹽${ref(8)}</li></ol></div>`:'';
  if(E.ple)N.push('PLE 有腹水或水腫時體重會高估，請用沒有積水時的體重計算，並追蹤白蛋白');
  if(E.ckd&&E.st==='w')N.push('慢性腎病不建議貿然減重，請先確認肌肉量');
- $('eo').innerHTML=(E.rer||E.kc?`<div class="kc">${E.rer?`<div><small>靜止熱量 RER</small><b>${r(E.rer)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>${c?'每日熱量（自訂）':`每日熱量（RER × ${f}）`}</small><b>${r(E.kc)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>蛋白質${E.pr[1]?'參考範圍':'至少'}（${E.pr[2]}）</small><b>${r(E.pr[0]*E.kc/100)}${E.pr[1]?`–${r(E.pr[1]*E.kc/100)}`:''} <i>g/天</i></b></div>`:''}</div>`:'')+rb+(N.length?`<ul class="note nb">${N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
+ $('eo').innerHTML=(E.rer||E.kc?`<div class="kc">${E.rer?`<div><small>靜止熱量 RER</small><b>${r(E.rer)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>${c?'每日熱量（自訂）':`每日熱量（RER × ${f}）`}</small><b>${r(E.kc)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>蛋白質${E.pr[1]?'參考範圍':'至少'}（${E.pr[2]}）</small><b>${r(E.pr[0]*E.kc/100)}${E.pr[1]?`–${r(E.pr[1]*E.kc/100)}`:''} <i>g/天</i></b></div>`:''}</div>`:'')+rb+hb+(N.length?`<ul class="note nb">${N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
  E.t=E.kc?`${s==='dog'?'狗':'貓'}${w?` ${w} kg`:''}（${x[0].replace(/（.*/,'')}${E.c.map(q=>'、'+({ckd:'慢性腎病'+(E.k?`第 ${E.k} 期`:''),dm:'糖尿病',pan:'胰臟炎',skn:'皮膚病',hl:'高血脂',ple:'PLE',hca:'高血鈣',hrt:'心臟病'+({b1:'（A 或 B1 期）',b2:'（B2 期）',c:'（C 期）',d:'（D 期）'}[E.hk]||'')})[q]).join('')}），每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
 function read(){FD=[];for(let i=1;i<=foods;i++){const u=$('fu'+i).value,t=$('ft'+i).value,k=n('fk'+i),g=n('fg'+i);$('fgw'+i).classList.toggle('hide',u!=='c');
   const ty={d:'乾糧',w:'罐頭',o:'鮮食',s:'零食'}[t],x={i,ty,nm:$('fn'+i).value.trim()||(foods>1?`食物 ${i}（${ty}）`:ty),t,sh:n('fp'+i),u,k,g};
@@ -371,6 +375,7 @@ function grams(){if(MD()==='g')return given();FT='';const o=$('fo');if(!E.kc){o.
 const NU=[['p','蛋白質'],['f','脂肪'],['c','碳水'],['ca','鈣',1],['ph','磷',1],['na','鈉',1],['ep','EPA＋DHA',1]];
 const U=(g,mg)=>mg?`${r(g*1000)} mg`:`${r(g,1)} g`;
 function judge(key,g,me){const s=sp(),S={...STD[s][E.grow?'g':'a']};if(s==='dog'&&E.st==='p'&&$('bg').value==='y')S.caMax=4.5;
+ if(E.hca&&E.ckd&&key==='ph'){const v=g*100;return `<span class="${v>=124.5&&v<=150.5?'ok':'wa'}">${v<124.5?'限磷較嚴':v<=150.5?'符合':'偏高'}</span><small>合併高血鈣參考約 150 mg；80 mg 的配方曾引起高血鈣<br>每 100 kcal</small>`}
  if(E.ckd&&(key==='ph'||key==='p'&&!(E.hrt&&E.k<3))){const [a,b]=REN[s][key],v=key==='ph'?g*100:g/10,t=key==='ph'?`${a}–${b} mg`:`${a}–${b} g`,sm=`<small>腎臟處方 ${t}<br>每 100 kcal</small>`;
   if(key==='ph'){if(v>150)return `<span class="lo">過高</span>${sm}`;if(s==='cat'&&E.k>=3&&v>120&&v<=b)return `<span class="wa">可再低一點</span><small>3–4 期理想 ≤120 mg<br>每 100 kcal</small>`;if(v>b)return `<span class="wa">略高</span>${sm}`;if(v<a)return `<span class="${s==='cat'&&E.k<3?'lo':'wa'}">偏低</span>${sm}`}
   else if(v>b)return `<span class="wa">較高</span>${sm}`;else if(v<a)return `<span class="wa">偏低</span>${sm}`;
@@ -382,7 +387,7 @@ function judge(key,g,me){const s=sp(),S={...STD[s][E.grow?'g':'a']};if(s==='dog'
  if(key==='f'&&s==='dog'&&(E.pan||E.hl||E.ple)){const c=[E.pan&&[30,20],E.hl&&[24,20],E.ple&&[25,15]].filter(Boolean),T=Math.min(...c.map(x=>x[0])),Q=Math.min(...c.map(x=>x[1])),t=g<13.8?(E.ple?['wa','極低脂']:['lo','不足']):g<=Q?['ok','低脂（較嚴格）']:g<=T?['ok','符合']:['lo','過高'];return `<span class="${t[0]}">${t[1]}</span><small>目標 ${r(T/10,1)} g 以下，<br>較嚴格 ${r(Q/10,1)} g 以下${g<13.8&&E.ple?'<br>注意必需脂肪酸':''}<br>每 100 kcal</small>`}
  if(key==='f'&&s==='cat'&&E.hl)return `<span class="${g<22.4?'lo':g<30?'ok':'lo'}">${g<22.4?'不足':g<30?'符合':'過高'}</span><small>高血脂目標低於 3 g<br>每 100 kcal</small>`;
  if(key==='p'&&s==='cat'&&E.hl&&!E.dm)return `<span class="${g>=85?'ok':'lo'}">${g>=85?'符合':'偏低'}</span><small>高血脂建議超過 8.5 g<br>每 100 kcal</small>`;
- if(key==='ca'&&E.hca)return `<span class="${g<STD.cat.a.ca*.995?'lo':g<2?'ok':'lo'}">${g<STD.cat.a.ca*.995?'不足':g<2?'符合':'過高'}</span><small>高血鈣目標低於 200 mg<br>成年最低 150 mg<br>每 100 kcal</small>`;
+ if(key==='ca'&&E.hca)return `<span class="${g<STD.cat.a.ca*.995?'lo':g<=2?'ok':'lo'}">${g<STD.cat.a.ca*.995?'不足':g<=2?'符合':'過高'}</span><small>高血鈣目標 200 mg 以下<br>成年最低 150 mg<br>每 100 kcal</small>`;
  const a=S[key],b=S[key+'Max'];if(key==='c')return '<small>沒有最低需求</small>';if(!a)return '—';
  const q=v=>key==='ca'||key==='ph'||key==='na'||key==='ep'?r(v*1000)+' mg':r(v,1)+' g',sm=`<small>最低 ${q(a/10)}${b?`<br>最高 ${q(b/10)}`:''}<br>每 100 kcal</small>`;
  return g<a*.995?`<span class="lo">不足</span>${sm}`:b&&g>b?`<span class="lo">超過</span>${sm}`:`<span class="ok">足夠</span>${sm}`}
@@ -417,7 +422,8 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
   if(E.ckd)li.push(`<b>心臟病＋腎病第 1–2 期</b>：不限制蛋白質，每 100 kcal 至少 ${cat?6.5:5.1} g${ref(23)}；磷仍看腎病目標`,`<b>心臟病＋腎病第 3–4 期</b>：蛋白質用腎臟處方範圍 ${REN[sp()].p.join('–')} g${ref(3)}，並追蹤肌肉量、鉀和鈉`,`文獻只寫「較嚴重的腎病」才限制蛋白質${ref(23)}，以第 3 期分界是臨床判斷`);else li.push(`不要限制蛋白質，避免肌肉流失${ref(23)}`)}
  if(E.hl)li.push(cat?`貓高血脂：脂肪每 1000 kcal 低於 30 g，蛋白質超過 85 g${ref(30)}`:`狗高血脂：脂肪每 1000 kcal 不超過 24 g${ref(28)}；效果不夠時降到 20 g 以下${ref(29)}。約 4–8 週後空腹複驗血脂`);
  if(E.ple)li.push(`PLE：淋巴管擴張時用低脂（16–25 g）或極低脂（15 g 以下，每 1000 kcal）${ref(31)}，低於成年最低 13.8 g 時要由營養專科設計，避免必需脂肪酸不足`,'PLE 的蛋白質要足夠且好消化，沒有查到公認的固定數字，請看白蛋白和肌肉量調整；慢性腸病為主時，水解或新蛋白可能比低脂重要');
- if(E.hca)li.push(`貓高血鈣：鈣低於 200 mg/100 kcal，而且鈣磷比低於 1.4：1${ref(32)}。10 隻貓的研究中，9 隻游離鈣下降、6 隻恢復正常；請先排除腫瘤等其他原因`);
+ if(E.hca)li.push(`貓高血鈣：鈣 ≤200 mg/100 kcal，而且鈣磷比低於 1.4：1${ref('8,32')}，兩項要一起看。10 隻貓的研究中，9 隻游離鈣下降、6 隻恢復正常${ref(32)}`);
+ if(E.hca&&E.ckd)li.push(`腎病貓吃磷 80 mg/100 kcal、鈣磷比 1.9：1 的處方時出現高血鈣，改成 150 mg、1.3：1 後，10 隻有 8 隻改善${ref('32,34')}；請和血磷一起權衡`);
  if(E.dmd)li.push(`糖尿病狗沒有固定的碳水或脂肪數字；完整均衡、固定份量，纖維較高的飲食可減少餐後血糖上升，但太瘦的狗不適合低熱量高纖飲食${ref(21)}`);
  if(E.pan)li.push(cat?`貓胰臟炎一般<b>不需要限制脂肪</b>${ref('19,22')}`:`狗胰臟炎：脂肪每 1000 kcal 低於 30 g${ref(19)}，較嚴格是低於 20 g${ref(20)}；不能完全無脂，至少約 14 g${ref(19)}。零食也要算進去`)
  const na=act.filter(x=>x.full&&(x.a===null||x.b===null));if(na.length)li.push(`${na.map(x=>esc(x.nm)).join('、')}沒有填灰分或纖維，<b>碳水會高估</b>`);
