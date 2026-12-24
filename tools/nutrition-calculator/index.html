@@ -138,7 +138,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 #kimg{width:min(94vw,640px);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:0 16px 16px;background:var(--card);color:var(--ink)}#kimg::backdrop{background:rgba(20,30,15,.6)}#kimg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}#kimg p{font-size:14px}.kbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;background:var(--card);padding:14px 0 8px}.kbar a,.kbar button{font:inherit;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:6px 16px;border-radius:12px;border:2px solid #4f8f1f;background:#4f8f1f;color:#fff;text-decoration:none;cursor:pointer}.kbar [hidden]{display:none}.kbar button.w{background:none;color:var(--g);margin-left:auto}
 
 .mdg .mr,.mdr .mg{display:none}.md span{flex-direction:column;line-height:1.35;padding:8px}.md small{font-weight:500;font-size:13px}.okk{color:var(--g)}.fw{font-size:14px;margin:10px 0 0;color:var(--red);font-weight:700}.fw[hidden]{display:none}
-.hc{margin-top:14px}.hc p{margin:0 0 6px;font-weight:500;font-size:15px}.hc .pick span{font-size:15px;padding:4px}
+.hc{margin-top:14px}.hc p{margin:0 0 6px;font-weight:500;font-size:15px}.hc .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.hc .pick span{font-size:15px;padding:4px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.tabs button{flex:1 1 90px;font:inherit;font-weight:700;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--g);background:var(--g2);color:var(--g)}.tabs button:focus-visible,.lk:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .kc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 0}.kc div{background:var(--g2);border-radius:12px;padding:10px 14px}.kc small{display:block;color:var(--mute);font-size:13px;line-height:1.4}.kc b{font-size:22px;color:var(--g);line-height:1.3}.kc b i{font-style:normal;font-size:14px}
 .lk{font:inherit;font-size:14px;font-weight:700;color:var(--g);background:none;border:0;padding:8px 0;min-height:40px;text-decoration:underline;cursor:pointer;text-align:left}
@@ -155,7 +155,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>營養計算小幫手</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>給獸醫師使用</small></div></div></header>
 <main><section class="band"><div class="wrap nar">
 <h2>營養計算小幫手</h2>
-<p class="lead">先填基本資料算出每日熱量，再選下面的項目。適用成年、幼齡、老齡、懷孕和哺乳，也可以選慢性腎病、糖尿病和胰臟炎。</p>
+<p class="lead">先填基本資料算出每日熱量，再選下面的項目。適用成年、幼齡、老齡、懷孕和哺乳，也可以選慢性腎病、糖尿病、胰臟炎和心臟病。</p>
 <form class="tool" id="nf" novalidate autocomplete="off">
 <fieldset><legend><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">基本資料與每日熱量</legend>
 <div class="pick"><label><input type="radio" name="sp" value="dog" checked><span>狗</span></label><label><input type="radio" name="sp" value="cat"><span>貓</span></label></div>
@@ -164,7 +164,8 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <div class="f"><label for="fa">係數（可自行修改）</label><div><input id="fa" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 1.4"></div></div>
 <div class="f hide" id="bgw"><label for="bg">預期成年體重</label><div><select id="bg" class="w"><option value="n">未達 32 kg</option><option value="y">32 kg (70 磅) 以上</option></select></div><p class="hint">大型幼犬的鈣上限較嚴格</p></div>
 <div class="f"><label for="kc">自訂每日熱量 (kcal)</label><div><input id="kc" type="number" inputmode="decimal" min="0" step="any" placeholder="不填就用公式"></div><p class="hint">知道實際吃進的熱量時填這裡，優先採用</p></div></div>
-<div class="hc" role="group" aria-label="健康狀況"><p>健康狀況（可複選，健康就不用選）</p><div class="pick"><label><input type="checkbox" id="h-ckd"><span>慢性腎病</span></label><label><input type="checkbox" id="h-dm"><span>糖尿病</span></label><label><input type="checkbox" id="h-pan"><span>胰臟炎</span></label></div></div>
+<div class="hc" role="group" aria-label="健康狀況"><p>健康狀況（可複選，健康就不用選）</p><div class="pick"><label><input type="checkbox" id="h-ckd"><span>慢性腎病</span></label><label><input type="checkbox" id="h-dm"><span>糖尿病</span></label><label><input type="checkbox" id="h-pan"><span>胰臟炎</span></label><label><input type="checkbox" id="h-hrt"><span>心臟病</span></label></div></div>
+<div class="f hide" id="hzw" style="margin-top:12px"><label for="hz">心臟病期別（ACVIM）</label><div><select id="hz" class="w"><option value="">尚未分期</option><option value="b1">A 或 B1 期：心臟沒有擴大</option><option value="b2">B2 期：心臟擴大，沒有症狀</option><option value="c">C 期：正在或曾經心衰竭</option><option value="d">D 期：難治型心衰竭</option></select></div></div>
 <div class="f hide" style="margin-top:12px" id="ksw"><label for="ks">IRIS 期別</label><div><select id="ks" class="w"><option value="0">尚未分期</option><option value="1">第 1 期</option><option value="2">第 2 期</option><option value="3">第 3 期</option><option value="4">第 4 期</option></select></div></div>
 <div id="eo" aria-live="polite"></div></fieldset>
 <div class="tabs" role="tablist" aria-label="計算項目"><button type="button" role="tab" id="t-food" aria-controls="p-food" aria-selected="true">食物克數</button><button type="button" role="tab" id="t-nut" aria-controls="p-nut" aria-selected="false">營養素</button><button type="button" role="tab" id="t-oil" aria-controls="p-oil" aria-selected="false">魚油</button></div>
@@ -198,6 +199,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <tr><th scope="row"><span class="sp2">狗</span>慢性腎病</th><td data-t="每天 EPA＋DHA"><b>50–75 mg/kg</b>，或最高 <b>140 mg/kg<sup>0.75</sup></b></td><td data-t="來源">專家建議<sup class="ref">[2,3,4]</sup></td></tr>
 <tr><th scope="row"><span class="sp2 cat">貓</span>慢性腎病</th><td data-t="每天 EPA＋DHA">每隻 <b>200–300 mg</b>；另一篇寫最高 500–600 mg</td><td data-t="來源">專家建議<sup class="ref">[2,5]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>慢性腎病</th><td data-t="每天 EPA＋DHA">EPA 40＋DHA 25 mg/kg（合計 <b>65 mg/kg</b>）</td><td data-t="來源">營養專欄，原文未附出處<sup class="ref">[3]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>心臟病</th><td data-t="每天 EPA＋DHA">EPA 40＋DHA 25 mg/kg（合計 <b>65 mg/kg</b>）</td><td data-t="來源">專家建議<sup class="ref">[23]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>腎絲球疾病</th><td data-t="每天 EPA＋DHA">不是劑量：飲食 omega-6：omega-3 約 <b>5：1</b></td><td data-t="來源">共識建議<sup class="ref">[6]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>健康成犬</th><td data-t="每天 EPA＋DHA">建議攝取量 <b>30 mg/kg<sup>0.75</sup></b></td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>安全上限</th><td data-t="每天 EPA＋DHA">健康成犬 <b>370 mg/kg<sup>0.75</sup></b>，食物和魚油合計；依據有限</td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup></td></tr>
@@ -206,7 +208,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 
 <div id="ref-nut"><h3 class="h3b">營養標準與公式</h3>
 <table class="tbl num nt"><thead><tr><th scope="col">每 1000 kcal<sup class="ref">[10]</sup></th><th scope="col"><span class="sp2">狗</span><small>成年</small></th><th scope="col"><span class="sp2">狗</span><small>生長繁殖</small></th><th scope="col"><span class="sp2 cat">貓</span><small>成年</small></th><th scope="col"><span class="sp2 cat">貓</span><small>生長繁殖</small></th></tr></thead><tbody>
-<tr><th scope="row">蛋白質<small>最低</small></th><td>45 g</td><td>56.3 g</td><td>65 g</td><td>75 g</td></tr><tr><th scope="row">脂肪<small>最低</small></th><td>13.8 g</td><td>21.3 g</td><td>22.5 g</td><td>22.5 g</td></tr><tr><th scope="row">鈣<small>最低</small></th><td>1.25 g</td><td>3.0 g</td><td>1.5 g</td><td>2.5 g</td></tr><tr><th scope="row">鈣<small>最高</small></th><td>6.25 g</td><td>6.25 g<small>大型幼犬 4.5 g</small></td><td>—</td><td>—</td></tr><tr><th scope="row">磷<small>最低</small></th><td>1.0 g</td><td>2.5 g</td><td>1.25 g</td><td>2.0 g</td></tr><tr><th scope="row">磷<small>最高</small></th><td>4.0 g</td><td>4.0 g</td><td>—</td><td>—</td></tr><tr><th scope="row">EPA＋DHA<small>最低</small></th><td>—</td><td>0.1 g</td><td>—</td><td>0.03 g</td></tr></tbody></table>
+<tr><th scope="row">蛋白質<small>最低</small></th><td>45 g</td><td>56.3 g</td><td>65 g</td><td>75 g</td></tr><tr><th scope="row">脂肪<small>最低</small></th><td>13.8 g</td><td>21.3 g</td><td>22.5 g</td><td>22.5 g</td></tr><tr><th scope="row">鈣<small>最低</small></th><td>1.25 g</td><td>3.0 g</td><td>1.5 g</td><td>2.5 g</td></tr><tr><th scope="row">鈣<small>最高</small></th><td>6.25 g</td><td>6.25 g<small>大型幼犬 4.5 g</small></td><td>—</td><td>—</td></tr><tr><th scope="row">磷<small>最低</small></th><td>1.0 g</td><td>2.5 g</td><td>1.25 g</td><td>2.0 g</td></tr><tr><th scope="row">磷<small>最高</small></th><td>4.0 g</td><td>4.0 g</td><td>—</td><td>—</td></tr><tr><th scope="row">鈉<small>最低</small></th><td>0.2 g</td><td>0.8 g</td><td>0.5 g</td><td>0.5 g</td></tr><tr><th scope="row">EPA＋DHA<small>最低</small></th><td>—</td><td>0.1 g</td><td>—</td><td>0.03 g</td></tr></tbody></table>
 <h3>疾病飲食參考</h3>
 <table class="tbl stack"><thead><tr><th scope="col">狀況</th><th scope="col">目標</th></tr></thead><tbody>
 <tr><th scope="row"><span class="sp2">狗</span>慢性腎病</th><td data-t="目標">處方範圍（每 100 kcal）：磷 40–120 mg、蛋白質 2.5–5.5 g<sup class="ref">[3]</sup></td></tr>
@@ -214,7 +216,8 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <tr><th scope="row"><span class="sp2 cat">貓</span>糖尿病</th><td data-t="目標">碳水約占熱量 12%，低於 12–15%（每 100 kcal 低於 3 g）；蛋白質 40–45% 以上（每 100 kcal 超過 10 g）<sup class="ref">[17]</sup>。iCatCare 建議碳水低於 15%，理想 ≤12%<sup class="ref">[18]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>糖尿病</th><td data-t="目標">沒有固定數字；完整均衡、固定時間和份量，可考慮較高纖維<sup class="ref">[21]</sup></td></tr>
 <tr><th scope="row"><span class="sp2">狗</span>胰臟炎</th><td data-t="目標">脂肪每 1000 kcal 低於 30 g<sup class="ref">[19]</sup>，較嚴格是低於 20 g<sup class="ref">[20]</sup>；至少約 14 g</td></tr>
-<tr><th scope="row"><span class="sp2 cat">貓</span>胰臟炎</th><td data-t="目標">一般不需要限制脂肪，重點是及早進食、不要禁食<sup class="ref">[19,22]</sup></td></tr></tbody></table>
+<tr><th scope="row"><span class="sp2 cat">貓</span>胰臟炎</th><td data-t="目標">一般不需要限制脂肪，重點是及早進食、不要禁食<sup class="ref">[19,22]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>心臟病</th><td data-t="目標">鈉（每 100 kcal）：沒有心衰竭低於 100 mg，心衰竭低於 80 mg<sup class="ref">[23]</sup>。蛋白質至少：狗 5.1 g、貓 6.5 g<sup class="ref">[23]</sup>。狗瓣膜病 A、B1 期不需特別介入，C 期約 50–80 mg<sup class="ref">[24]</sup></td></tr></tbody></table>
 <ul class="note"><li>靜止熱量 RER ＝ 70 × 體重(kg)<sup>0.75</sup>；每日熱量 ＝ RER × 係數<sup class="ref">[1]</sup>。實際需求個體差異大，請依體重和體態調整。</li><li>碳水（NFE）＝ 100 − 蛋白質 − 脂肪 − 纖維 − 水分 − 灰分。</li><li>熱量估算（修正 Atwater）：每公斤 kcal ＝ 10 ×（3.5 × 蛋白質 ＋ 8.5 × 脂肪 ＋ 3.5 × 碳水）<sup class="ref">[11]</sup>。</li><li>疾病處方可能刻意低於上面的最低標準。老齡沒有另外的 AAFCO 標準，沿用成年值<sup class="ref">[12]</sup>。</li></ul></div>
 <p class="note">輸入的數值只在您的手機或電腦上計算，不會儲存或上傳。結果供獸醫師參考，請依病情調整。</p>
 <div class="refs">參考文獻<ol>
@@ -239,7 +242,9 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 <li>To feed or not to feed? Controversies in the nutritional management of pancreatitis. ACVN Nutrition Notes. Today’s Veterinary Practice. 2016;November/December.</li>
 <li>Merck Veterinary Manual. Pancreatitis in dogs and cats.（低於 20 g/1000 kcal，引自其他整理）</li>
 <li>2026 AAHA Diabetes Management Guidelines for Dogs. Section 6: Dietary Management in Diabetic Dogs.</li>
-<li>Forman MA, Steiner JM, Armstrong PJ, et al. ACVIM consensus statement on pancreatitis in cats. J Vet Intern Med. 2021;35(2):703-723.</li></ol></div>
+<li>Forman MA, Steiner JM, Armstrong PJ, et al. ACVIM consensus statement on pancreatitis in cats. J Vet Intern Med. 2021;35(2):703-723.</li>
+<li>Freeman LM. Nutritional management of heart disease. Cardiac Education Group, Ask the Expert. 2015.</li>
+<li>Understanding nutrition in dogs with degenerative mitral valve disease. Veterinary Practice News.（整理 ACVIM 2019 瓣膜病共識的飲食建議）</li></ol></div>
 <p class="back"><a href="/kidney/#diet">慢性腎病・食物選擇 →</a><a href="/diabetes/">糖尿病衛教 →</a><a href="/tools/">看其他門診小工具 →</a></p>
 </div></section></main>
 <footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
@@ -250,7 +255,7 @@ const $=i=>document.getElementById(i),F=$('nf');
 const LS={dog:[['已絕育成犬（1.4–1.6）',1.4,'a'],['未絕育成犬（1.6–1.8）',1.6,'a'],['不活動或易胖（1.0–1.2）',1,'a'],['減重（1.0）',1,'a','w'],['老齡（先用成年係數，再個別調整）',1.4,'a','s'],['幼犬未滿 4 個月（3.0）',3,'g','p'],['幼犬 4 個月以上（2.0）',2,'g','p'],['懷孕最後 21 天（3.0）',3,'g','m'],['哺乳（3.0 到 6.0 以上）',3,'g','l'],['自訂係數','','a']],
 cat:[['已絕育成貓（1.2–1.4）',1.2,'a'],['未絕育成貓（1.4–1.6）',1.4,'a'],['不活動或易胖（1.0）',1,'a'],['減重（0.8）',.8,'a','w'],['老齡（先用成年係數，再個別調整）',1.2,'a','s'],['幼貓（2.5）',2.5,'g','p'],['懷孕（1.6–2.0）',1.6,'g','m'],['哺乳（2.0–6.0）',2,'g','l'],['自訂係數','','a']]};
 // AAFCO，每 1000 kcal 克數
-const STD={dog:{a:{p:45,f:13.8,ca:1.25,ph:1,caMax:6.25,phMax:4},g:{p:56.3,f:21.3,ca:3,ph:2.5,ep:.1,caMax:6.25,phMax:4}},cat:{a:{p:65,f:22.5,ca:1.5,ph:1.25},g:{p:75,f:22.5,ca:2.5,ph:2,ep:.03}}};
+const STD={dog:{a:{p:45,f:13.8,ca:1.25,ph:1,na:.2,caMax:6.25,phMax:4},g:{p:56.3,f:21.3,ca:3,ph:2.5,na:.8,ep:.1,caMax:6.25,phMax:4}},cat:{a:{p:65,f:22.5,ca:1.5,ph:1.25,na:.5},g:{p:75,f:22.5,ca:2.5,ph:2,na:.5,ep:.03}}};
 // 腎臟處方範圍，每 100 kcal（ACVN Nutrition Notes 2016）
 const REN={dog:{ph:[40,120],p:[2.5,5.5]},cat:{ph:[80,135],p:[5.8,8.2]}};
 const n=i=>{const e=$(i);if(!e||e.value.trim()==='')return null;const v=Number(e.value);return Number.isFinite(v)&&v>=0?v:null};
@@ -259,7 +264,7 @@ const sp=()=>F.elements.sp.value,L=()=>LS[sp()][+$('ls').value],hs=x=>$('h-'+x).
 const emp=t=>`<p class="emp">${t}</p>`,ref=x=>`<sup class="ref">[${x}]</sup>`,hot=t=>`<span class="hot">${t}</span>`;
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>h.replace(/<sup class="ref">.*?<\/sup>/g,'').replace(/<[^>]+>/g,'');
-const K1=['fn','ft','fk','fu','fg','fp','fa_','fq'],K2=['np','nl','nw','nb','na','nc','nh','ne'],MX=5,MD=()=>F.elements.md.value;
+const K1=['fn','ft','fk','fu','fg','fp','fa_','fq'],K2=['np','nl','nw','nb','na','nc','nh','ne','ns'],MX=5,MD=()=>F.elements.md.value;
 let E={},FD=[],M=null,foods=1,FT='',NT='',OT='';
 const opts=(id,a,keep)=>{const o=$(id),v=o.value;o.innerHTML=a.map(([t,x])=>`<option value="${x}">${t}</option>`).join('');if(keep&&a.some(x=>String(x[1])===v))o.value=v};
 const GP=x=>x[3]==='p'?'幼年':x[3]==='s'?'老年':x[3]==='m'||x[3]==='l'?'懷孕與哺乳':x[1]===''?'其他':'成年';
@@ -272,11 +277,11 @@ function food(i){return `<div class="food"><b><span>食物 ${i}</span>${i>1?`<bu
 <div class="f hide" id="fgw${i}"><label for="fg${i}">每罐或包重量 (g)</label><div><input id="fg${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 85"></div></div>
 <div class="f mr"><label for="fp${i}">想要的比例（占一天熱量 %）</label><div><input id="fp${i}" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="例如 50"></div><p class="hint">只剩一種沒填時，會自動用剩下的比例</p></div>
 <div class="f mg"><label for="fa_${i}">每天給多少<span id="fz${i}"> (g)</span></label><div><input id="fa_${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 40"><select id="fq${i}" aria-label="食物 ${i} 給予量單位"><option value="g">g</option><option value="c">罐或包</option></select></div></div></div><p class="fw hot" id="fw${i}" hidden></p></div>`}
-function ana(i){return `<div class="food"><b><span id="nt${i}">食物 ${i}</span></b><div class="fs n2">${fi('np'+i,'粗蛋白 (%)','例如 26')}${fi('nl'+i,'粗脂肪 (%)','例如 14')}${fi('nw'+i,'水分 (%)','例如 10')}${fi('nb'+i,'粗纖維 (%)','例如 3')}${fi('na'+i,'灰分 (%)','例如 7')}${fi('nc'+i,'鈣 (%)','例如 1.0')}${fi('nh'+i,'磷 (%)','例如 0.8')}${fi('ne'+i,'EPA＋DHA (%)','有標示再填')}</div></div>`}
+function ana(i){return `<div class="food"><b><span id="nt${i}">食物 ${i}</span></b><div class="fs n2">${fi('np'+i,'粗蛋白 (%)','例如 26')}${fi('nl'+i,'粗脂肪 (%)','例如 14')}${fi('nw'+i,'水分 (%)','例如 10')}${fi('nb'+i,'粗纖維 (%)','例如 3')}${fi('na'+i,'灰分 (%)','例如 7')}${fi('nc'+i,'鈣 (%)','例如 1.0')}${fi('nh'+i,'磷 (%)','例如 0.8')}${fi('ns'+i,'鈉 (%)','例如 0.3')}${fi('ne'+i,'EPA＋DHA (%)','有標示再填')}</div></div>`}
 function addFood(){foods++;$('fds').insertAdjacentHTML('beforeend',food(foods));$('nds').insertAdjacentHTML('beforeend',ana(foods));$('addf').hidden=foods>=MX}
-function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math.pow(w,.75):null,grow:x[2]==='g',st:x[3]||''};E.c=['ckd','dm','pan'].filter(hs);const on=q=>hs(q)&&!E.grow;E.ckd=on('ckd');E.dm=on('dm')&&s==='cat';E.dmd=on('dm')&&s==='dog';E.pan=on('pan');E.k=+$('ks').value||0;
+function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math.pow(w,.75):null,grow:x[2]==='g',st:x[3]||''};E.c=['ckd','dm','pan','hrt'].filter(hs);const on=q=>hs(q)&&!E.grow;E.ckd=on('ckd');E.dm=on('dm')&&s==='cat';E.dmd=on('dm')&&s==='dog';E.pan=on('pan');E.hrt=on('hrt');E.hk=$('hz').value;E.k=+$('ks').value||0;
  E.rer=w?70*E.m:null;E.kc=c||(E.rer&&f?E.rer*f:null);
- $('ksw').classList.toggle('hide',!hs('ckd'));$('bgw').classList.toggle('hide',!(s==='dog'&&E.st==='p'));
+ $('ksw').classList.toggle('hide',!hs('ckd'));$('hzw').classList.toggle('hide',!hs('hrt'));$('bgw').classList.toggle('hide',!(s==='dog'&&E.st==='p'));
  $('bwh').innerHTML=E.grow?'填<b>目前體重</b>，成長中請常常重新量、重新算':'過重或肥胖時，請填<b>理想體重</b>';
  const N=[];
  if(E.grow&&E.c.length)N.push(hot('幼齡、懷孕或哺乳同時有疾病，請個別評估')+'，這裡只用生長與繁殖標準，不套用疾病飲食的範圍');
@@ -287,13 +292,14 @@ function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math
  if(E.dmd)N.push(`糖尿病狗：每天固定時間、固定份量，配合胰島素${ref(21)}。<a class="in" href="/diabetes/">糖尿病衛教 →</a>`);
  if(E.pan)N.push(s==='cat'?`貓胰臟炎：<b>不要禁食</b>，吃不夠時及早考慮<a class="in" href="/feeding-tube/">餵食管</a>${ref(22)}`:'急性胰臟炎恢復期請少量多餐，再慢慢增加到每日熱量');
  if(E.dm&&E.ckd)N.push(`糖尿病合併慢性腎病：先以腎病安排飲食${ref(18)}，蛋白質用腎臟處方範圍比較，碳水仍看糖尿病目標`);
+ if(E.hrt)N.push(`${E.hk==='c'||E.hk==='d'?'心衰竭時，<b>有吃、吃夠比嚴格限鈉重要</b>；':''}有腹水或水腫時體重會高估，請用沒有積水時的體重計算`);
  if(E.ckd&&E.st==='w')N.push('慢性腎病不建議貿然減重，請先確認肌肉量');
  $('eo').innerHTML=(E.rer||E.kc?`<div class="kc">${E.rer?`<div><small>靜止熱量 RER</small><b>${r(E.rer)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>${c?'每日熱量（自訂）':`每日熱量（RER × ${f}）`}</small><b>${r(E.kc)} <i>kcal</i></b></div>`:''}</div>`:'')+(N.length?`<ul class="note">${N.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
- E.t=E.kc?`${s==='dog'?'狗':'貓'}${w?` ${w} kg`:''}（${x[0].replace(/（.*/,'')}${E.c.map(q=>'、'+({ckd:'慢性腎病'+(E.k?`第 ${E.k} 期`:''),dm:'糖尿病',pan:'胰臟炎'})[q]).join('')}），每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
+ E.t=E.kc?`${s==='dog'?'狗':'貓'}${w?` ${w} kg`:''}（${x[0].replace(/（.*/,'')}${E.c.map(q=>'、'+({ckd:'慢性腎病'+(E.k?`第 ${E.k} 期`:''),dm:'糖尿病',pan:'胰臟炎',hrt:'心臟病'+({b1:'（A 或 B1 期）',b2:'（B2 期）',c:'（C 期）',d:'（D 期）'}[E.hk]||'')})[q]).join('')}），每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
 function read(){FD=[];for(let i=1;i<=foods;i++){const u=$('fu'+i).value,t=$('ft'+i).value,k=n('fk'+i),g=n('fg'+i);$('fgw'+i).classList.toggle('hide',u!=='c');
   const ty={d:'乾糧',w:'罐頭',o:'鮮食',s:'零食'}[t],x={i,ty,nm:$('fn'+i).value.trim()||(foods>1?`食物 ${i}（${ty}）`:ty),t,sh:n('fp'+i),u,k,g};
   $('nt'+i).textContent=`食物 ${i}：${$('fn'+i).value.trim()||ty}`;$('nw'+i).placeholder=t==='d'?'例如 10':'例如 78';
-  const [p,f,w,b,a,c,h,e]=K2.map(q=>n(q+i));Object.assign(x,{p,f,w,b,a,ca:c,ph:h,ep:e});x.full=p!==null&&f!==null&&w!==null;x.c=null;
+  const [p,f,w,b,a,c,h,e,na]=K2.map(q=>n(q+i));Object.assign(x,{p,f,w,b,a,ca:c,ph:h,ep:e,na});x.full=p!==null&&f!==null&&w!==null;x.c=null;
   if(x.full){x.c=100-p-f-w-(b||0)-(a||0);if(x.c<-.5)x.bad='百分比加起來超過 100%';x.c=Math.max(0,x.c)}
   x.kg=k?(u==='kg'?k:u==='h'?k*10:g?k/g*1000:null):null;if(!x.kg&&x.full&&!x.bad){x.kg=10*(3.5*p+8.5*f+3.5*x.c);x.est=true}
   if(x.kg!==null&&(x.kg<200||x.kg>9500))x.bad=`每公斤熱量 ${r(x.kg)} kcal 不合理，請確認熱量單位`;
@@ -332,18 +338,20 @@ function grams(){if(MD()==='g')return given();FT='';const o=$('fo');if(!E.kc){o.
  const off=Math.abs(sum-100)>.5;
  o.innerHTML='<h3>每天餵食量</h3>'+er+R.map(a=>`<p class="big">${esc(a.x.nm)}：${line(a)}</p><p class="note" style="margin-top:0">${r(a.kcal)} kcal（${r(a.x.sh,1)}%${a.x.auto&&foods>1?'，自動帶入':''}）${meal(a)}${a.x.est?'；熱量由營養成分估算':''}</p>`).join('')+(off?`<p>${hot(`目前熱量比例加起來是 ${r(sum,1)}%，請調整成 100%。`)}</p>`:'')+(miss?'<p class="note">還有食物沒填完，沒有算進去。</p>':'')+`<ul class="note">${wok&&!miss?`<li>從食物得到的水分約 <b>${r(wt)} mL</b></li>`:''}<li>零食也要算在每日熱量裡，建議不超過 10%</li></ul>`;
  FT='每天餵食量：'+R.map(a=>`${a.x.nm} ${line(a)}${meal(a)}`).join('；')+(off?`（熱量比例合計 ${r(sum,1)}%）`:'')}
-const NU=[['p','蛋白質'],['f','脂肪'],['c','碳水'],['ca','鈣',1],['ph','磷',1],['ep','EPA＋DHA',1]];
+const NU=[['p','蛋白質'],['f','脂肪'],['c','碳水'],['ca','鈣',1],['ph','磷',1],['na','鈉',1],['ep','EPA＋DHA',1]];
 const U=(g,mg)=>mg?`${r(g*1000)} mg`:`${r(g,1)} g`;
 function judge(key,g,me){const s=sp(),S={...STD[s][E.grow?'g':'a']};if(s==='dog'&&E.st==='p'&&$('bg').value==='y')S.caMax=4.5;
  if(E.ckd&&(key==='p'||key==='ph')){const [a,b]=REN[s][key],v=key==='ph'?g*100:g/10,t=key==='ph'?`${a}–${b} mg`:`${a}–${b} g`,sm=`<small>腎臟處方 ${t}<br>每 100 kcal</small>`;
   if(key==='ph'){if(v>150)return `<span class="lo">過高</span>${sm}`;if(s==='cat'&&E.k>=3&&v>120&&v<=b)return `<span class="wa">可再低一點</span><small>3–4 期理想 ≤120 mg<br>每 100 kcal</small>`;if(v>b)return `<span class="wa">略高</span>${sm}`;if(v<a)return `<span class="${s==='cat'&&E.k<3?'lo':'wa'}">偏低</span>${sm}`}
   else if(v>b)return `<span class="wa">較高</span>${sm}`;else if(v<a)return `<span class="wa">偏低</span>${sm}`;
   return `<span class="ok">範圍內</span>${sm}`}
+ if(E.hrt&&key==='na'){const v=g*100;if(E.hk==='b1')return `<span class="${v<100?'ok':'wa'}">${v<100?'低於 100 mg':'偏高'}</span><small>A、B1 期不需特別限鈉，<br>避免過高即可<br>每 100 kcal</small>`;const t=E.hk==='b2'?100:E.hk?80:100;return v<S.na*100*.995?`<span class="lo">不足</span><small>低於成年最低 ${r(S.na*100)} mg<br>每 100 kcal</small>`:`<span class="${v<t?'ok':v<100?'wa':'lo'}">${v<t?'符合':v<100?'略高':'過高'}</span><small>目標低於 ${t} mg${E.hk==='c'?'<br>（約 50–80 mg）':E.hk==='d'?'<br>D 期可能要更低':''}<br>每 100 kcal</small>`}
+ if(E.hrt&&key==='p'&&!E.dm){const m=s==='dog'?5.1:6.5;return g/10<m?`<span class="lo">偏低</span><small>心臟病建議至少 ${m} g<br>每 100 kcal</small>`:`<span class="ok">足夠</span><small>心臟病建議至少 ${m} g<br>每 100 kcal</small>`}
  if(E.dm&&key==='c'){const m=me&&me.c;if(m==null)return '—';return `<span class="${m<=12?'ok':m<=15?'wa':'lo'}">${m<=12?'符合':m<=15?'接近':'過高'}</span><small>占熱量 ${r(m)}%<br>目標約 12%，低於 15%</small>`}
  if(E.dm&&key==='p'){const m=me&&me.p;if(m!=null)return `<span class="${m>=40?'ok':'lo'}">${m>=40?'符合':'偏低'}</span><small>占熱量 ${r(m)}%<br>目標 40–45% 以上</small>`}
  if(E.pan&&s==='dog'&&key==='f'){const t=g<13.8?['lo','不足']:g<20?['ok','低脂']:g<30?['wa','略高']:['lo','過高'];return `<span class="${t[0]}">${t[1]}</span><small>胰臟炎目標低於 3 g，<br>較嚴格低於 2 g<br>每 100 kcal</small>`}
  const a=S[key],b=S[key+'Max'];if(key==='c')return '<small>沒有最低需求</small>';if(!a)return '—';
- const q=v=>key==='ca'||key==='ph'||key==='ep'?r(v*1000)+' mg':r(v,1)+' g',sm=`<small>最低 ${q(a/10)}${b?`<br>最高 ${q(b/10)}`:''}<br>每 100 kcal</small>`;
+ const q=v=>key==='ca'||key==='ph'||key==='na'||key==='ep'?r(v*1000)+' mg':r(v,1)+' g',sm=`<small>最低 ${q(a/10)}${b?`<br>最高 ${q(b/10)}`:''}<br>每 100 kcal</small>`;
  return g<a*.995?`<span class="lo">不足</span>${sm}`:b&&g>b?`<span class="lo">超過</span>${sm}`:`<span class="ok">足夠</span>${sm}`}
 function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.some(([k])=>x[k]!==null)),er=FD.filter(x=>x.bad||x.warn).map(x=>`<p>${hot(`${esc(x.nm)}：${x.bad||x.warn}`)}</p>`).join('');
  if(!V.length){o.innerHTML=er||emp('先到「食物克數」填熱量，再填這裡的營養成分。沒有熱量時，填蛋白質、脂肪和水分，就會用公式估算。');return}
@@ -354,7 +362,7 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
  const rows=[],tx=[],cat0=sp()==='cat';
  for(const [k,nm,mg] of NU){if(mix[k]==null)continue;const v=mix[k],day=E.day?v*E.day/1000:null,dm=one&&X.w!==null&&X.w<100?X[k]*100/(100-X.w):null,j=judge(k,v,me);
   rows.push(`<tr><th scope="row">${nm}${dm!==null?`<small>乾物 ${r(dm,mg?2:1)}%</small>`:''}</th><td>${U(v/10,mg)}</td><td>${day!==null?U(day,mg):'—'}</td><td>${j}</td></tr>`);tx.push(`${nm} ${U(v/10,mg)}/100 kcal${day!==null?`、每天 ${U(day,mg)}`:''}`)}
- const ds=[E.ckd&&'腎病',E.dm&&'糖尿病',E.pan&&!cat0&&'胰臟炎'].filter(Boolean),std=E.grow?'生長與繁殖標準':ds.length?ds.join('、')+'與成年標準':'成年標準';
+ const ds=[E.ckd&&'腎病',E.dm&&'糖尿病',E.pan&&!cat0&&'胰臟炎',E.hrt&&'心臟病'].filter(Boolean),std=E.grow?'生長與繁殖標準':ds.length?ds.join('、')+'與成年標準':'成年標準';
  let h=`<h3>${one?'營養素分析':'混合後整體'}</h3>${er}`;
  if(one)h+=`<p style="margin-top:0">${esc(X.nm)}：<b>${r(X.kg)} kcal/kg</b>${X.est?'（公式估算）':''}</p>`;
  if(rows.length)h+=`<table class="tbl num nt"><thead><tr><th scope="col">營養素</th><th scope="col">每 100 kcal</th><th scope="col">每天吃進</th><th scope="col">對照<small>${std}</small></th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
@@ -370,14 +378,17 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
   if(mix.p!=null&&mix.p/10>REN[sp()].p[1])li.push('蛋白質較高不一定不好，請一起看蛋白尿、氮血症和肌肉量');
   li.push('<a class="in" href="/kidney/#diet">慢性腎病的食物選擇 →</a>')}
  if(E.dm){li.push(E.ckd?`糖尿病合併腎病：蛋白質不套用糖尿病的高蛋白目標，碳水仍以低於 12–15% 為參考${ref('17,18')}`:`糖尿病貓：蛋白質占熱量 40–45% 以上（每 100 kcal 超過 10 g），碳水低於 12–15%（每 100 kcal 低於 3 g）${ref(17)}`,`罐頭優先，或罐頭混搭乾糧${ref(17)}`)}
+ if(E.hrt){if(mix.na==null)li.push(hot('還沒填鈉，沒辦法判斷是否適合心臟病'));if(mix.na!=null&&E.day)li.push(`一天的鈉約 <b>${r(mix.na*E.day)} mg</b>，零食、包藥的食物也要算進去`);
+  li.push({b1:cat?'A、B1 期避免高鈉飲食即可，不需嚴格限鈉':`A、B1 期不建議特別的飲食介入${ref(24)}`,b2:`B2 期輕度限鈉：每 100 kcal 低於 100 mg${ref('23,24')}，太早嚴格限鈉可能刺激 RAAS`,c:`C 期：每 100 kcal 低於 80 mg${ref(23)}，約 50–80 mg${ref(24)}`,d:`D 期可能需要更低的鈉，但沒有明確數字${ref(23)}，請個別調整`}[E.hk]||`沒有心衰竭低於 100 mg，第一次心衰竭低於 80 mg（每 100 kcal）${ref(23)}`);
+  li.push(E.ckd?`心臟病加腎病：腎臟處方的蛋白質偏低，心臟病通常只有在腎病較嚴重時才使用${ref(23)}，請權衡肌肉流失`:`不要限制蛋白質，避免肌肉流失${ref(23)}`)}
  if(E.dmd)li.push(`糖尿病狗沒有固定的碳水或脂肪數字；完整均衡、固定份量，纖維較高的飲食可減少餐後血糖上升，但太瘦的狗不適合低熱量高纖飲食${ref(21)}`);
  if(E.pan)li.push(cat?`貓胰臟炎一般<b>不需要限制脂肪</b>${ref('19,22')}`:`狗胰臟炎：脂肪每 1000 kcal 低於 30 g${ref(19)}，較嚴格是低於 20 g${ref(20)}；不能完全無脂，至少約 14 g${ref(19)}。零食也要算進去`)
  const na=act.filter(x=>x.full&&(x.a===null||x.b===null));if(na.length)li.push(`${na.map(x=>esc(x.nm)).join('、')}沒有填灰分或纖維，<b>碳水會高估</b>`);
  o.innerHTML=h+`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;if(tx.length)NT=(one?'食物營養：':'混合後營養：')+tx.join('；')}
-function goals(){const s=sp(),c=E.ckd,t=c?'':'・慢性腎病';let a=[];
+function goals(){const s=sp(),c=E.ckd||E.hrt,t=c?'':'・慢性腎病';let a=[];
  if(!E.grow){const k=s==='dog'?[[`50 mg/kg（一般範圍低值${t}）`,'k50'],[`65 mg/kg（EPA 40＋DHA 25${t}）`,'k65'],[`75 mg/kg（一般範圍高值${t}）`,'k75'],[`140 mg/kg^0.75（上限${t}）`,'max']]:[[`每隻 200 mg（一般範圍低值${t}）`,'f200'],[`每隻 300 mg（一般範圍高值${t}）`,'f300'],[`65 mg/kg（EPA 40＋DHA 25${t}）`,'k65']];
-  a=c?[...k,['自訂','c']]:[...(s==='dog'?[['30 mg/kg^0.75（健康成犬建議攝取量）','ra']]:[]),['自訂','c'],...k]}else a=[['自訂','c']];
- const sig=s+c+E.grow;opts('og',a,goals.s===sig);goals.s=sig}
+  a=E.hrt?[[`65 mg/kg（EPA 40＋DHA 25・心臟病）`,'k65'],...k.filter(x=>x[1]!=='k65'),['自訂','c']]:c?[...k,['自訂','c']]:[...(s==='dog'?[['30 mg/kg^0.75（健康成犬建議攝取量）','ra']]:[]),['自訂','c'],...k]}else a=[['自訂','c']];
+ const sig=s+c+E.hrt+E.grow;opts('og',a,goals.s===sig);goals.s=sig}
 function oil(){OT='';goals();const o=$('oo'),g=$('og').value,s=sp(),w=E.w;$('ocw').classList.toggle('hide',g!=='c');$('opull').classList.toggle('hide',!(M&&M.ep!=null));
  let t=null,cap='';const top=s==='dog'&&w&&!E.grow?140*E.m:null;
  if(g==='c')t=n('oc');else if(g[0]==='f')t=+g.slice(1);else if(!w){o.innerHTML=emp('請先在上面填體重。');return}else if(g==='max')t=top;else if(g==='ra')t=30*E.m;else t=w*+g.slice(1);
