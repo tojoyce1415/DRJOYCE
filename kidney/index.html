@@ -137,7 +137,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>犬貓慢性腎病</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識疾病</a><a href="#signs">症狀</a><a href="#diagnosis">診斷</a><a href="#staging">腎病分級</a><a href="#treat">治療與預後</a><a href="#diet">飲食與喝水</a><a href="#supplement">保健品</a><a href="#home">居家照護</a>
+<a href="#learn">認識疾病</a><a href="#signs">症狀</a><a href="#diagnosis">診斷</a><a href="#staging">分級與治療建議</a><a href="#treat">治療與預後</a><a href="#diet">飲食與喝水</a><a href="#supplement">保健品</a><a href="#home">居家照護</a>
 </div></nav>
 
 <main>
@@ -178,7 +178,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li><div><b class="t">血壓測量</b>收縮壓 160 mmHg 以上屬於高血壓<sup class="ref">[4]</sup>。緊張會讓血壓升高，所以需要在安靜的環境多次測量。高血壓的貓咪最多有八成會傷到眼睛<sup class="ref">[1]</sup>，常會一起檢查眼底。</div></li>
 <li><div><b class="t">影像檢查</b>超音波、X 光看腎臟大小和構造，也檢查結石、阻塞、多囊腎或腫瘤。</div></li>
 </ol>
-<div class="next"><a href="#staging">下一頁：腎病分級 →</a></div>
+<div class="next"><a href="#staging">下一頁：分級與治療建議 →</a></div>
 </div></section>
 
 <!-- ============ 腎病分級 ============ -->
@@ -203,7 +203,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 
 <!-- ============ 分級小工具 ============ -->
 <section class="view band" id="v-stage"><div class="wrap">
-<p style="margin-top:0"><a class="in" href="#staging">← 回到腎病分級</a></p>
+<p style="margin-top:0"><a class="in" href="#staging">← 回到分級與治療建議</a></p>
 <h2>慢性腎病分級小工具</h2>
 <p class="lead">輸入檢查報告上的數值，了解大概的 IRIS 分期，以及接下來可以和獸醫師討論的照顧重點。<sup class="ref">[2,3,4]</sup></p>
 <div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>使用前請先確認</b><br>適用於<b>已由獸醫師確認為慢性腎病</b>，而且<b>水分充足、狀況穩定</b>的狗貓。脫水、急性生病、泌尿道阻塞或住院中的數值，不能用來分期。</div>
@@ -225,7 +225,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-treat"><div class="wrap">
 <h2>要怎麼治療？</h2>
 <p class="lead">慢性腎病<b>無法根治，但可以控制</b>。獸醫師會依期別、尿蛋白和血壓，安排毛孩需要的項目，不是每隻都需要全部。</p>
-<p><a class="in" href="#staging">各期別的建議治療，請看腎病分級大表 →</a></p>
+<p><a class="in" href="#staging">各期別的建議治療，請看分級與治療建議 →</a></p>
 <h3 class="h3b">每個項目怎麼做？</h3>
 <table class="tbl stack"><thead><tr><th scope="col">照顧項目</th><th scope="col">怎麼做</th><th scope="col">需要注意</th></tr></thead><tbody>
 <tr><th scope="row"><img class="emo-ic" src="/assets/icons/bowl.svg" width="64" height="64" alt="">腎臟處方飲食<br><a class="in" href="#diet" style="font-size:14px">看飲食與喝水 →</a></th><td data-t="怎麼做"><ul><li>第 2 期可考慮開始，<b>第 3、4 期建議使用</b><sup class="ref">[2,3]</sup></li><li>狗狗的隨機試驗顯示可減少尿毒危象、降低死亡率<sup class="ref">[7]</sup>；貓咪指引也指出可延長存活<sup class="ref">[1]</sup></li></ul></td><td data-t="需要注意"><ul><li>趁食慾還好時開始，比較容易接受<sup class="ref">[2,3]</sup></li><li><span class="sp2 cat">貓</span>第 1–2 期而且血磷正常時，<b>太早嚴格限磷可能讓血鈣過高</b><sup class="ref">[28]</sup> <a class="in" href="#diet">看說明 →</a></li></ul></td></tr>
@@ -470,7 +470,7 @@ f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML
  else if(ht<=t.ht[1])c.push(`<b>血容比 ${ht}%，偏低。</b>如果持續在這個範圍，建議討論治療。`);
  else c.push(`血容比 ${ht}%，沒有達到需要治療的貧血範圍，請和檢驗單的參考值一起看。`);
  h.push('<h4>也要一起檢查：血壓、尿蛋白和貧血</h4>'+li(c));
- h.push('<p><b>備註：</b>以上只適用於<b>水分充足、狀況穩定</b>的慢性腎病，而且需要至少兩次結果一致才能確定期別。毛孩不舒服時的數值不能用來分期。</p><p><a class="in" href="#staging">看腎病分級大表 →</a></p>');
+ h.push('<p><b>備註：</b>以上只適用於<b>水分充足、狀況穩定</b>的慢性腎病，而且需要至少兩次結果一致才能確定期別。毛孩不舒服時的數值不能用來分期。</p><p><a class="in" href="#staging">看分級與治療建議 →</a></p>');
  h.push('<div class="svb"><button type="button">儲存成圖片</button></div>');
  out.innerHTML='<div class="rs" tabindex="-1">'+h.join('')+'</div>';const r=out.firstChild;r.focus({preventScroll:true});r.scrollIntoView({block:'start',behavior:'smooth'});
 });
