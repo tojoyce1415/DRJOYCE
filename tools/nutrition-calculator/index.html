@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>營養計算小幫手｜毛路同行</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="給獸醫師用的犬貓營養計算：每日熱量、食物克數、蛋白質、脂肪、碳水、鈣、磷與魚油補充量。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="營養計算小幫手｜毛路同行">
+<meta property="og:description" content="給獸醫師用的犬貓營養計算：每日熱量、食物克數、蛋白質、脂肪、碳水、鈣、磷與魚油補充量。">
+<meta property="og:image" content="https://drjoyce.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+/* 餵食管頁 */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.tube{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tube img{width:100%;height:auto;display:block}
+.tube .body{padding:16px 20px 20px}
+.tube h3{margin:0 0 4px;font-size:21px}
+.tube .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.pro,.con{border-radius:12px;padding:10px 14px;margin-top:10px}
+.pro{background:var(--g2)}.con{background:var(--warn)}
+.pro b,.con b{display:block;margin-bottom:2px}.pro b{color:var(--g)}.con b{color:light-dark(#b45f06,#f0a54a)}
+.pro ul,.con ul{margin:0;padding-left:1.2em}
+.video{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid #e0393e;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-top:12px}
+.video.read{border-left-color:var(--g)}.video.read .play{background:var(--g2)}
+.video.story{border-left-color:#e07a8f}.video.story .play{background:#fdeef1}
+.video:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.video .play{flex:none;width:52px;height:52px;border-radius:50%;background:#e0393e;color:#fff;display:grid;place-items:center;font-size:22px}
+.video b{display:block;font-size:17px}.video small{color:var(--mute)}
+.photos{display:grid;grid-template-columns:minmax(0,75fr) minmax(0,133fr);gap:16px;align-items:start}
+@media(max-width:640px){.photos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+.cx{margin-top:10px;background:light-dark(#f1e4f5,#2f2436);border-radius:12px;padding:12px 14px}.cx>b{display:block;margin-bottom:4px;color:light-dark(#9a5aa3,#d7aee0)}.cx p{margin:0;font-size:15px}
+
+.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}
+footer .cta{display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid var(--g);border-radius:99px;color:var(--g);font-size:15px;font-weight:700;text-decoration:none}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child>*{border-bottom:0}.tbl thead th{background:var(--g2);color:var(--g)}
+.tbl ul{padding-left:1.2em;margin:0}.tbl li{margin:.2em 0}.tbl tbody th{width:19%}
+@media(max-width:700px){.tbl.stack thead{display:none}.tbl.stack tr,.tbl.stack th,.tbl.stack td{display:block;width:100%}.tbl.stack tbody th{background:var(--g2);color:var(--g);border-bottom:0}.tbl.stack tr:last-child>*:not(:last-child){border-bottom:1px solid var(--line)}.tbl.stack td::before{content:attr(data-t);display:block;font-weight:700;color:var(--g);font-size:14px}}
+
+.nar{max-width:880px}.sp2{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;margin-right:6px;white-space:nowrap}.sp2.cat{background:#fbe9ef;color:#b0486a}
+a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.hide{display:none!important}.h3b{font-size:clamp(20px,2.6vw,26px);margin-top:1.6em}.alert ul{margin:.3em 0 0;padding-left:1.3em}.tbl.num tbody th{width:auto}
+.back{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}.back a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--g);border-radius:12px;color:var(--g);font-weight:700;text-decoration:none}
+@media(max-width:700px){.tbl.ct td{display:flex;gap:10px;border-bottom:0!important;padding:5px 14px}.tbl.ct td::before{flex:none;width:2.6em}}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(12px,3vw,26px);margin:14px 0}.tool fieldset{border:0;padding:0;margin:0 0 14px}.tool legend{font-weight:700;padding:0;margin-bottom:8px;line-height:1.5}
+.pick{display:flex;gap:10px}.pick label,.fq label{flex:1 1 0;position:relative}.pick input,.fq input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span,.fq span{display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line);border-radius:12px;font-weight:700}.pick span{min-height:50px;font-size:17px}
+.pick input:checked+span,.fq input:checked+span{border-color:var(--g);background:var(--g2);color:var(--g);font-weight:700}.pick input:focus-visible+span,.fq input:focus-visible+span,.btns button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btns button{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:light-dark(#fff,#141a13);cursor:pointer}.btns button.w{background:none;color:var(--g)}
+.err{color:var(--red);font-weight:700}.rs{border:2px solid var(--g);border-radius:16px;background:var(--card);padding:18px clamp(14px,3vw,26px);margin:16px 0;scroll-margin-top:12px;outline:0}.rs h3{margin:0;font-size:24px;color:var(--g)}.rs h4{margin:1.1em 0 .3em;font-size:17px;color:var(--g)}.rs ul{padding-left:1.2em;margin:.3em 0}.rs .hot{color:var(--red);font-weight:700}
+.tool legend{color:var(--g)}.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.f label{display:block;font-weight:500;font-size:15px;margin-bottom:4px}.f div{display:flex;gap:6px}.f input,.f select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:8px 12px;width:100%}.f select{width:auto;flex:none}.f input:focus-visible,.f select:focus-visible{outline:2px solid var(--g)}.hint{font-size:13px;line-height:1.55;color:var(--mute);margin:5px 0 0}
+.svb{margin:12px 0}.svb button{font:inherit;font-weight:700;min-height:48px;padding:8px 22px;border-radius:12px;border:0;background:#4f8f1f;color:#fff;cursor:pointer}.svb button:focus-visible{outline:3px solid var(--warnline);outline-offset:2px}
+#kimg{width:min(94vw,640px);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:0 16px 16px;background:var(--card);color:var(--ink)}#kimg::backdrop{background:rgba(20,30,15,.6)}#kimg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}#kimg p{font-size:14px}.kbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;background:var(--card);padding:14px 0 8px}.kbar a,.kbar button{font:inherit;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:6px 16px;border-radius:12px;border:2px solid #4f8f1f;background:#4f8f1f;color:#fff;text-decoration:none;cursor:pointer}.kbar [hidden]{display:none}.kbar button.w{background:none;color:var(--g);margin-left:auto}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.tabs button{flex:1 1 90px;font:inherit;font-weight:700;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--g);background:var(--g2);color:var(--g)}.tabs button:focus-visible,.lk:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.kc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 0}.kc div{background:var(--g2);border-radius:12px;padding:10px 14px}.kc small{display:block;color:var(--mute);font-size:13px;line-height:1.4}.kc b{font-size:22px;color:var(--g);line-height:1.3}.kc b i{font-style:normal;font-size:14px}
+.lk{font:inherit;font-size:14px;font-weight:700;color:var(--g);background:none;border:0;padding:8px 0;min-height:40px;text-decoration:underline;cursor:pointer;text-align:left}
+.food{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.food>b{display:flex;justify-content:space-between;align-items:center;color:var(--g)}
+.out{border:2px solid var(--g);border-radius:16px;background:var(--card);padding:16px clamp(12px,3vw,24px);margin:14px 0}.out h3{margin:0 0 .3em;color:var(--g)}.out ul{padding-left:1.2em;margin:.4em 0}.out .hot{color:var(--red);font-weight:700}.out .big{font-size:24px;font-weight:700;color:var(--g);margin:.2em 0;line-height:1.4}.out .emp{color:var(--mute);margin:0}
+.nt th,.nt td{padding:9px 8px;font-size:15px;line-height:1.5}.nt small{display:block;color:var(--mute);font-weight:400;font-size:12px}.nt .lo{color:var(--red);font-weight:700}.nt .ok{color:var(--g);font-weight:700}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:6px 0}.bar span{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
+.f{align-self:start}#p-nut .fs{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.f select.w{width:100%;flex:auto}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="home" href="/tools/" aria-label="回到門診小工具"><img src="/assets/favicon.png" alt="">門診小工具</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>營養計算小幫手</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>給獸醫師使用</small></div></div></header>
+<main><section class="band"><div class="wrap nar">
+<h2>營養計算小幫手</h2>
+<p class="lead">先填基本資料算出每日熱量，再選下面的項目。數字一改，結果就會跟著更新。</p>
+<form class="tool" id="nf" novalidate autocomplete="off">
+<fieldset><legend><img class="emo-ic" src="/assets/icons/scale.svg" width="64" height="64" alt="">基本資料與每日熱量</legend>
+<div class="pick"><label><input type="radio" name="sp" value="dog" checked><span>狗</span></label><label><input type="radio" name="sp" value="cat"><span>貓</span></label></div>
+<div class="fs" style="margin-top:12px"><div class="f"><label for="bw">體重 (kg)</label><div><input id="bw" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 10"></div><p class="hint">過重或肥胖時，請填<b>理想體重</b></p></div>
+<div class="f"><label for="ls">生活階段<sup class="ref">[1]</sup></label><div><select id="ls" class="w"></select></div></div>
+<div class="f"><label for="fa">係數（可自行修改）</label><div><input id="fa" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 1.4"></div></div>
+<div class="f"><label for="kc">自訂每日熱量 (kcal)</label><div><input id="kc" type="number" inputmode="decimal" min="0" step="any" placeholder="不填就用公式"></div><p class="hint">知道實際吃進的熱量時填這裡，優先採用</p></div></div>
+<div id="eo" aria-live="polite"></div></fieldset>
+<div class="tabs" role="tablist" aria-label="計算項目"><button type="button" role="tab" id="t-food" aria-controls="p-food" aria-selected="true">食物克數</button><button type="button" role="tab" id="t-nut" aria-controls="p-nut" aria-selected="false">營養素</button><button type="button" role="tab" id="t-oil" aria-controls="p-oil" aria-selected="false">魚油</button></div>
+
+<div id="p-food" role="tabpanel" aria-labelledby="t-food"><h3>每天要吃幾克？</h3>
+<p class="note">可以混搭最多 3 種食物，填入每種占一天熱量的比例。</p>
+<div id="fds"></div><button type="button" class="lk" id="addf">＋ 再加一種食物</button>
+<div class="fs"><div class="f"><label for="ml">一天分幾餐</label><div><input id="ml" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 2"></div></div></div>
+<div class="out" id="fo" aria-live="polite"></div></div>
+
+<div id="p-nut" role="tabpanel" aria-labelledby="t-nut" hidden><h3>這款食物的營養素夠不夠？</h3>
+<p class="note">填包裝上<b>餵食狀態（as fed）</b>的百分比，不用先換成乾物。包裝的「保證分析值」只是最低或最高值，能向原廠要到平均分析值會更準。</p>
+<div class="fs"><div class="f"><label for="np">粗蛋白 (%)</label><div><input id="np" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 26"></div></div><div class="f"><label for="nf_">粗脂肪 (%)</label><div><input id="nf_" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 14"></div></div><div class="f"><label for="nw">水分 (%)</label><div><input id="nw" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 10"></div></div><div class="f"><label for="nb">粗纖維 (%)</label><div><input id="nb" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 3"></div></div><div class="f"><label for="na">灰分 (%)</label><div><input id="na" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 7"></div><p class="hint">沒有灰分資料時，碳水會高估</p></div><div class="f"><label for="nca">鈣 (%)</label><div><input id="nca" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 1.0"></div></div><div class="f"><label for="nph">磷 (%)</label><div><input id="nph" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 0.8"></div></div><div class="f"><label for="nep">EPA＋DHA (%)</label><div><input id="nep" type="number" inputmode="decimal" min="0" step="any" placeholder="有標示再填"></div></div><div class="f"><label for="nk">熱量 (kcal/kg)</label><div><input id="nk" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 3700"></div><p class="hint">沒填就用修正 Atwater 公式估算</p></div></div>
+<div class="out" id="no" aria-live="polite"></div></div>
+
+<div id="p-oil" role="tabpanel" aria-labelledby="t-oil" hidden><h3>魚油要補多少？</h3>
+<p class="note">目標量 − 食物已提供的量 ＝ 要補的量。以下都是 <b>EPA＋DHA 合計</b>。</p>
+<div class="fs"><div class="f"><label for="og">每日目標</label><div><select id="og" class="w"></select></div></div>
+<div class="f hide" id="ocw"><label for="oc">自訂目標 (mg/天)</label><div><input id="oc" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 500"></div></div>
+<div class="f"><label for="od">食物裡的 EPA＋DHA</label><div><input id="od" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 100"><select id="odu" aria-label="食物 EPA＋DHA 單位"><option value="m">mg/100 kcal</option><option value="g">g/1000 kcal</option></select></div><p class="hint">標示只有「總 omega-3」不能直接用，可能含亞麻籽油的 ALA。</p><button type="button" class="lk hide" id="opull">帶入「營養素」分頁的數值</button></div></div>
+<h4 style="margin:1em 0 .4em;color:var(--g)">魚油標示</h4>
+<div class="fs"><div class="f"><label for="ou">計量單位</label><div><select id="ou" class="w"><option>顆</option><option>mL</option><option>按壓</option></select></div></div><div class="f"><label for="oe">每單位 EPA (mg)</label><div><input id="oe" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 180"></div></div><div class="f"><label for="oh">每單位 DHA (mg)</label><div><input id="oh" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 120"></div><p class="hint">只有合計數字時，填在其中一格就好</p></div><div class="f"><label for="ow">每單位魚油重量 (mg)</label><div><input id="ow" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 1000"></div><p class="hint">可不填，用來算熱量</p></div></div>
+<div class="out" id="oo" aria-live="polite"></div></div>
+<div class="btns"><button type="button" id="cp">複製結果</button><button type="button" class="w" id="clr">全部清除</button></div><p class="note" id="cpm" role="status"></p>
+</form>
+
+<div id="ref-oil"><h3 class="h3b">EPA＋DHA 建議劑量</h3>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>指引沒有固定劑量</b><br>iCatCare 2026 貓慢性腎病指引提到腎臟處方可添加 EPA，但沒有給劑量<sup class="ref">[8]</sup>。腎病動物的<b>最佳劑量還沒有確定</b><sup class="ref">[2]</sup>，下表多為專家建議。</div>
+<table class="tbl stack"><thead><tr><th scope="col">對象</th><th scope="col">每天 EPA＋DHA</th><th scope="col">來源</th></tr></thead><tbody>
+<tr><th scope="row"><span class="sp2">狗</span>慢性腎病</th><td data-t="每天 EPA＋DHA"><b>50–75 mg/kg</b>，或最高 <b>140 mg/kg<sup>0.75</sup></b></td><td data-t="來源">專家建議<sup class="ref">[2,3,4]</sup></td></tr>
+<tr><th scope="row"><span class="sp2 cat">貓</span>慢性腎病</th><td data-t="每天 EPA＋DHA">每隻 <b>200–300 mg</b>；另一篇寫最高 500–600 mg</td><td data-t="來源">專家建議<sup class="ref">[2,5]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span><span class="sp2 cat">貓</span>慢性腎病</th><td data-t="每天 EPA＋DHA">EPA 40＋DHA 25 mg/kg（合計 <b>65 mg/kg</b>）</td><td data-t="來源">營養專欄，原文未附出處<sup class="ref">[3]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span>腎絲球疾病</th><td data-t="每天 EPA＋DHA">不是劑量：飲食 omega-6：omega-3 約 <b>5：1</b></td><td data-t="來源">共識建議<sup class="ref">[6]</sup></td></tr>
+<tr><th scope="row"><span class="sp2">狗</span>安全上限</th><td data-t="每天 EPA＋DHA">健康成犬 <b>370 mg/kg<sup>0.75</sup></b>，食物和魚油合計；依據有限</td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup></td></tr>
+<tr><th scope="row"><span class="sp2 cat">貓</span>安全上限</th><td data-t="每天 EPA＋DHA">NRC 沒有訂出上限</td><td data-t="來源">NRC 2006<sup class="ref">[7]</sup></td></tr></tbody></table>
+<div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>開始前先確認</b><ul><li>正在使用影響血小板的藥物（例如 clopidogrel、aspirin、NSAIDs）、有出血傾向或準備手術<sup class="ref">[9]</sup></li><li>容易腹瀉，或需要控制體重、血糖<sup class="ref">[9]</sup></li><li>可以先從一半的量開始，觀察 1–2 週再加到目標（一般做法，不是指引規定）</li></ul></div></div>
+
+<div id="ref-nut"><h3 class="h3b">營養標準與公式</h3>
+<table class="tbl num"><thead><tr><th scope="col">成年維持，每 1000 kcal<sup class="ref">[10]</sup></th><th scope="col"><span class="sp2">狗</span></th><th scope="col"><span class="sp2 cat">貓</span></th></tr></thead><tbody><tr><th scope="row">蛋白質（最低）</th><td>45 g</td><td>65 g</td></tr><tr><th scope="row">脂肪（最低）</th><td>13.8 g</td><td>22.5 g</td></tr><tr><th scope="row">鈣（最低）</th><td>1.25 g</td><td>1.5 g</td></tr><tr><th scope="row">磷（最低）</th><td>1.0 g</td><td>1.25 g</td></tr><tr><th scope="row">鈣／磷（最高）</th><td>6.25 g／4.0 g</td><td>未訂</td></tr><tr><th scope="row">碳水化合物</th><td>沒有最低需求</td><td>沒有最低需求</td></tr></tbody></table>
+<ul class="note"><li>靜止熱量 RER ＝ 70 × 體重(kg)<sup>0.75</sup>；每日熱量 ＝ RER × 係數<sup class="ref">[1]</sup>。實際需求個體差異大，請依體重和體態調整。</li><li>碳水（NFE）＝ 100 − 蛋白質 − 脂肪 − 纖維 − 水分 − 灰分。</li><li>熱量估算（修正 Atwater）：每公斤 kcal ＝ 10 ×（3.5 × 蛋白質 ＋ 8.5 × 脂肪 ＋ 3.5 × 碳水）<sup class="ref">[11]</sup>。</li><li>上面是<b>健康成年</b>動物的標準。腎臟、減敏等處方可能刻意低於標準，幼年、懷孕和哺乳也不適用。</li></ul></div>
+<p class="note">輸入的數值只在您的手機或電腦上計算，不會儲存或上傳。結果供獸醫師參考，請依病情調整。</p>
+<div class="refs">參考文獻<ol>
+<li>Cline MG, Burns KM, Coe JB, et al. 2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats. J Am Anim Hosp Assoc. 2021;57(4):153-178.</li>
+<li>Parker VJ. Nutritional management for dogs and cats with chronic kidney disease. Vet Clin North Am Small Anim Pract. 2021;51(3):685-710.</li>
+<li>Cline MG. Nutritional management of chronic kidney disease in cats &amp; dogs. ACVN Nutrition Notes. Today’s Veterinary Practice. 2016;March/April.</li>
+<li>Bauer JE. Therapeutic use of fish oils in companion animals. J Am Vet Med Assoc. 2011;239(11):1441-1451.（140 mg/kg^0.75 引自 [3]）</li>
+<li>Parker VJ. Nutritional management of cats with chronic kidney disease. Royal Canin Academy.</li>
+<li>Consensus recommendations for standard therapy of glomerular disease in dogs. J Vet Intern Med. 2013. doi:10.1111/jvim.12230.</li>
+<li>National Research Council. Nutrient Requirements of Dogs and Cats. 2006.（狗的上限引自 J Anim Sci 論文 academic.oup.com/jas/article/8761384；貓引自 PMC7540550）</li>
+<li>Taylor S, Finch N, Caney S, et al. 2026 iCatCare consensus guidelines on the diagnosis and management of chronic kidney disease in cats. J Feline Med Surg. 2026;28(9). doi:10.1177/1098612X261466553.</li>
+<li>Lenox CE, Bauer JE. Potential adverse effects of omega-3 fatty acids in dogs and cats. J Vet Intern Med. 2013;27(2):217-226.</li>
+<li>Association of American Feed Control Officials (AAFCO). Dog and Cat Food Nutrient Profiles.</li>
+<li>Hall JA, Melendez LD, Jewell DE. Using gross energy improves metabolizable energy predictive equations for pet foods whereas undigested protein and fiber content predict stool quality. PLoS One. 2013;8(1):e54405.</li></ol></div>
+<p class="back"><a href="/kidney/#diet">慢性腎病・食物選擇 →</a><a href="/tools/">看其他門診小工具 →</a></p>
+</div></section></main>
+<footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<script>
+{
+const $=i=>document.getElementById(i),F=$('nf');
+// 係數：2021 AAHA Box 1（範圍取低值，可自行修改）
+const LS={dog:[['已絕育成犬（1.4–1.6）',1.4],['未絕育成犬（1.6–1.8）',1.6],['不活動或易胖（1.0–1.2）',1],['減重（1.0，用理想體重）',1],['自訂係數','']],
+cat:[['已絕育成貓（1.2–1.4）',1.2],['未絕育成貓（1.4–1.6）',1.4],['不活動或易胖（1.0）',1],['減重（0.8，用理想體重）',.8],['自訂係數','']]};
+const OG={dog:[['50 mg/kg（一般範圍低值）','k50'],['65 mg/kg（EPA 40＋DHA 25）','k65'],['75 mg/kg（一般範圍高值）','k75'],['140 mg/kg^0.75（上限）','max'],['自訂','c']],
+cat:[['每隻 200 mg（一般範圍低值）','f200'],['每隻 300 mg（一般範圍高值）','f300'],['65 mg/kg（EPA 40＋DHA 25）','k65'],['自訂','c']]};
+// 成年維持，每 1000 kcal 最低量（AAFCO）；腎臟處方範圍為每 100 kcal（ACVN Nutrition Notes 2016）
+const STD={dog:{p:45,f:13.8,ca:1.25,ph:1,caMax:6.25,phMax:4,kph:'40–120 mg',kp:'2.5–5.5 g'},cat:{p:65,f:22.5,ca:1.5,ph:1.25,kph:'80–135 mg',kp:'5.8–8.2 g'}};
+const n=i=>{const e=$(i);if(!e||e.value.trim()==='')return null;const v=Number(e.value);return Number.isFinite(v)&&v>=0?v:null};
+const r=(v,d=0)=>v.toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:0});
+const sp=()=>F.elements.sp.value;
+const opt=(id,a)=>{$(id).innerHTML=a.map(([t,v])=>`<option value="${v}">${t}</option>`).join('')};
+const emp=t=>`<p class="emp">${t}</p>`;
+let E={},N=null,foods=1;
+function species(){opt('ls',LS[sp()]);opt('og',OG[sp()]);$('fa').value=LS[sp()][0][1]}
+function food(i){return `<div class="food" data-i="${i}"><b>食物 ${i}${i>1?`<button type="button" class="lk" data-del="${i}">移除</button>`:''}</b><div class="fs">
+<div class="f"><label for="fn${i}">名稱（可不填）</label><div><input id="fn${i}" type="text" maxlength="24" placeholder="例如 乾糧"></div></div>
+<div class="f"><label for="fk${i}">熱量</label><div><input id="fk${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 3700"><select id="fu${i}" aria-label="食物 ${i} 熱量單位"><option value="kg">kcal/kg</option><option value="h">kcal/100 g</option><option value="c">kcal/罐或包</option></select></div></div>
+<div class="f hide" id="fgw${i}"><label for="fg${i}">每罐或包重量 (g)</label><div><input id="fg${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 85"></div></div>
+<div class="f"><label for="fp${i}">占一天熱量 (%)</label><div><input id="fp${i}" type="number" inputmode="decimal" min="0" max="100" step="any" value="${i===1?100:''}" placeholder="例如 50"></div></div></div></div>`}
+function energy(){const w=n('bw'),f=n('fa'),c=n('kc');E={w,m:w?Math.pow(w,.75):null};E.rer=w?70*E.m:null;E.kc=c||(E.rer&&f?E.rer*f:null);
+ $('eo').innerHTML=E.kc||E.rer?`<div class="kc">${E.rer?`<div><small>靜止熱量 RER</small><b>${r(E.rer)} <i>kcal</i></b></div>`:''}${E.kc?`<div><small>${c?'每日熱量（自訂）':`每日熱量（RER × ${f}）`}</small><b>${r(E.kc)} <i>kcal</i></b></div>`:''}</div>`:'';
+ E.t=E.kc?`${sp()==='dog'?'狗':'貓'}${w?` ${w} kg`:''}，每日熱量 ${r(E.kc)} kcal${E.rer?`（RER ${r(E.rer)}）`:''}`:''}
+let FT='',NT='',OT='';
+function grams(){FT='';const o=$('fo');if(!E.kc){o.innerHTML=emp('請先填上面的體重，或自訂每日熱量。');return}
+ const rows=[];let sum=0,miss=false;const m=n('ml');
+ for(let i=1;i<=foods;i++){const u=$('fu'+i).value;$('fgw'+i).classList.toggle('hide',u!=='c');const k=n('fk'+i),p=n('fp'+i),g=n('fg'+i);if(p!==null)sum+=p;
+  if(!k||p===null){miss=true;continue}
+  const kcal=E.kc*p/100,nm=$('fn'+i).value.trim()||`食物 ${i}`;let gr=null,cn=null;
+  if(u==='kg')gr=kcal/k*1000;else if(u==='h')gr=kcal/k*100;else{cn=kcal/k;gr=g?cn*g:null}
+  rows.push({nm,kcal,gr,cn})}
+ if(!rows.length){o.innerHTML=emp('填入食物熱量，就會算出每天幾克。');return}
+ const line=x=>{const a=[];if(x.gr!==null)a.push(`${r(x.gr,x.gr<20?1:0)} g`);if(x.cn!==null)a.push(`${r(x.cn,1)} 罐或包`);return a.join('（約 ')+(a.length>1?'）':'')};
+ const meal=x=>m&&m>1?`，每餐約 ${x.gr!==null?`${r(x.gr/m,x.gr/m<20?1:0)} g`:`${r(x.cn/m,2)} 罐或包`}`:'';
+ const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ o.innerHTML='<h3>每天餵食量</h3>'+rows.map(x=>`<p class="big">${esc(x.nm)}：${line(x)}</p><p class="note" style="margin-top:0">${r(x.kcal)} kcal${meal(x)}</p>`).join('')+(Math.abs(sum-100)>.5?`<p class="hot">目前熱量比例加起來是 ${r(sum,1)}%，請調整成 100%。</p>`:'')+(miss?'<p class="note">還有食物沒填完，沒有算進去。</p>':'')+'<p class="note">零食也要算在每日熱量裡，建議不超過 10%。</p>';
+ FT='每天餵食量：'+rows.map(x=>`${x.nm} ${line(x)}${meal(x)}`).join('；')+(Math.abs(sum-100)>.5?`（熱量比例合計 ${r(sum,1)}%）`:'')}
+function nutri(){NT='';N=null;const o=$('no'),p=n('np'),f=n('nf_'),w=n('nw'),b=n('nb'),a=n('na'),ca=n('nca'),ph=n('nph'),ep=n('nep');let k=n('nk');
+ const full=p!==null&&f!==null&&w!==null;let c=null;
+ if(full){c=100-p-f-w-(b||0)-(a||0);if(c<-.5){o.innerHTML='<p class="hot">百分比加起來超過 100%，請再確認一次。</p>';return}c=Math.max(0,c)}
+ const est=!k&&full;if(est)k=10*(3.5*p+8.5*f+3.5*c);
+ if(!k||[p,f,ca,ph,ep].every(v=>v===null)){o.innerHTML=emp('填入熱量和至少一項營養素；或填蛋白質、脂肪、水分，由公式估算熱量。');return}
+ if(k<200||k>9500){o.innerHTML=`<p class="hot">每公斤熱量 ${r(k)} kcal 看起來不合理，請確認單位是 kcal/kg。</p>`;return}
+ const S=STD[sp()],dm=w!==null&&w<100?100/(100-w):null,rows=[],txt=[];
+ const add=(nm,v,key,mg)=>{if(v===null)return;const g=v*10000/k,mn=S[key],mx=S[key+'Max']; // 每 1000 kcal 克數
+  const day=E.kc?g*E.kc/1000:null,u=x=>mg?`${r(x*1000)} mg`:`${r(x,1)} g`;let j='—';
+  if(mn)j=g<mn*.995?`<span class="lo">低於 ${mn} g</span>`:mx&&g>mx?`<span class="lo">高於 ${mx} g</span>`:`<span class="ok">達到 ${mn} g</span>`;
+  if(key==='c')j='無最低需求';
+  rows.push(`<tr><th scope="row">${nm}${dm?`<small>乾物 ${r(v*dm,mg?2:1)}%</small>`:''}</th><td>${u(g/10)}</td><td>${day!==null?u(day):'—'}</td><td>${j}${mn?`<small>這款 ${r(g,mg?2:1)} g</small>`:''}</td></tr>`);
+  txt.push(`${nm} ${u(g/10)}/100 kcal${day!==null?`、每天 ${u(day)}`:''}`)};
+ add('蛋白質',p,'p');add('脂肪',f,'f');add('碳水',c,'c');add('鈣',ca,'ca',1);add('磷',ph,'ph',1);add('EPA＋DHA',ep,'ep',1);
+ if(ep!==null)N={ep:ep*1e6/k};
+ let h=`<h3>營養素分析</h3><p style="margin-top:0">熱量 <b>${r(k)} kcal/kg</b>${est?'（公式估算）':''}</p><table class="tbl num nt"><thead><tr><th scope="col">營養素</th><th scope="col">每 100 kcal</th><th scope="col">每天吃進</th><th scope="col">成年最低標準<small>每 1000 kcal</small></th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+ if(full){const P=3.5*p,A=8.5*f,C=3.5*c,t=P+A+C,q=[['蛋白質',P,'#4f8f1f'],['脂肪',A,'#b45f06'],['碳水',C,'#3a6a94']].map(x=>[x[0],x[1]/t*100,x[2]]);
+  h+=`<p style="margin-bottom:0"><b>熱量來源比例</b></p><div class="bar" aria-hidden="true">${q.map(x=>`<span style="width:${x[1]}%;background:${x[2]}">${x[1]>=14?r(x[1])+'%':''}</span>`).join('')}</div><p class="note" style="margin-top:0">${q.map(x=>`<b style="color:light-dark(${x[2]},inherit)">${x[0]}</b> ${r(x[1])}%`).join('　')}</p>`;txt.push('熱量比例 '+q.map(x=>`${x[0]} ${r(x[1])}%`).join('、'))}
+ const li=[];if(ca!==null&&ph){const z=ca/ph;li.push(`鈣磷比 <b>${r(z,2)}：1</b>${z<1||(sp()==='dog'&&z>2)?`，<span class="hot">超出${sp()==='dog'?' 1–2：1 ':'至少 1：1 '}的一般範圍</span>`:''}`);txt.push(`鈣磷比 ${r(z,2)}:1`)}
+ if(ph!==null||p!==null)li.push(`腎臟處方參考範圍（每 100 kcal）：磷 ${S.kph}、蛋白質 ${S.kp}<sup class="ref">[3]</sup>`);
+ if(full&&a===null)li.push('沒有填灰分，<b>碳水會高估</b>');if(full&&b===null)li.push('沒有填纖維，<b>碳水會高估</b>');
+ o.innerHTML=h+`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;NT=`食物營養（${r(k)} kcal/kg）：`+txt.join('；')}
+function oil(){OT='';const o=$('oo'),g=$('og').value,s=sp(),w=E.w;$('ocw').classList.toggle('hide',g!=='c');$('opull').classList.toggle('hide',!N);
+ let t=null,cap='';const top=s==='dog'&&w?140*E.m:null;
+ if(g==='c')t=n('oc');else if(g[0]==='f')t=+g.slice(1);else if(!w){o.innerHTML=emp('請先在上面填體重。');return}else if(g==='max')t=top;else t=w*+g.slice(1);
+ if(!t){o.innerHTML=emp('請填自訂的目標量。');return}
+ if(top&&g!=='c'&&t>top+.5){cap=`<li>用 mg/kg 算是 ${r(t)} mg，超過 140 mg/kg^0.75，所以改用上限 ${r(top)} mg</li>`;t=top}
+ if(top&&g==='c'&&t>top)cap=`<li class="hot">自訂目標超過 140 mg/kg^0.75（${r(top)} mg）</li>`;
+ const d=n('od');let diet=0,note='';
+ if(d!==null&&d>0){if(!E.kc){o.innerHTML=emp('要扣掉食物裡的量，請先填體重或每日熱量。');return}diet=($('odu').value==='g'?d*100:d)*E.kc/100}
+ else if(d===null)note='<li class="hot">還沒填食物裡的含量，結果可能高估</li>';
+ const need=Math.max(0,t-diet),a=(n('oe')||0)+(n('oh')||0),u=$('ou').value,wt=n('ow'),L=[];
+ let h=`<h3>魚油補充量</h3><div class="kc"><div><small>每日目標</small><b>${r(t)} <i>mg</i></b></div><div><small>食物已提供</small><b>${d===null?'未填':r(diet)+' <i>mg</i>'}</b></div><div><small>還需要補</small><b>${r(need)} <i>mg</i></b></div></div>`;
+ OT=`魚油（EPA＋DHA）：目標 ${r(t)} mg/天，食物提供 ${d===null?'未填':r(diet)+' mg'}，需補 ${r(need)} mg`;
+ let tot=diet;
+ if(need<1)h+='<p class="big">食物已達目標，不需要另外補</p>';
+ else if(!a)h+='<p>填入魚油的 EPA、DHA 含量，就會算出要幾顆。</p>';
+ else{const x=need/a,st=u==='mL'?.1:1,lo=Math.floor(x/st+1e-6)*st,hi=Math.ceil(x/st-1e-6)*st,f=v=>r(v,1);
+  h+=`<p class="big">每天 ${r(x,2)} ${u}</p>`;const it=v=>`${f(v)} ${u}：補 ${r(v*a)} mg，合計 ${r(diet+v*a)} mg${wt?`，約 ${r(v*wt/1000*9)} kcal`:''}${top&&diet+v*a>top*1.005?' <span class="hot">（超過 140 mg/kg^0.75）</span>':''}`;
+  if(lo>0)L.push(`<li>取 <b>${it(lo)}</b></li>`);if(hi!==lo)L.push(`<li>取 <b>${it(hi)}</b></li>`);tot=diet+hi*a;
+  if(u!=='mL'&&x<.75)L.push('<li>不到一整份，可考慮改用液態魚油，比較好量</li>');
+  OT+=`，約 ${r(x,2)} ${u}/天（每${u} ${r(a)} mg）`}
+ if(s==='dog'&&w){const nr=370*E.m;L.push(tot>nr?`<li class="hot">合計超過健康成犬安全上限 ${r(nr)} mg（370 mg/kg^0.75）</li>`:`<li>健康成犬安全上限 ${r(nr)} mg，目前沒有超過</li>`)}
+ o.innerHTML=h+`<ul>${cap}${note}${L.join('')}</ul>`}
+function all(){energy();grams();nutri();oil()}
+function tab(k){for(const x of ['food','nut','oil']){const on=x===k;$('t-'+x).setAttribute('aria-selected',on);$('t-'+x).tabIndex=on?0:-1;$('p-'+x).hidden=!on}$('ref-oil').hidden=k!=='oil';$('ref-nut').hidden=k==='oil'}
+function init(){species();foods=1;$('fds').innerHTML=food(1);$('addf').hidden=false;all()}
+F.addEventListener('submit',e=>e.preventDefault());
+F.addEventListener('input',e=>{const t=e.target;if(t.name==='sp')species();if(t.id==='ls'){$('fa').value=t.value;if(t.value==='')$('fa').focus()}if(t.id==='fa')$('ls').selectedIndex=$('ls').options.length-1;$('cpm').textContent='';all()});
+for(const x of ['food','nut','oil'])$('t-'+x).addEventListener('click',()=>{tab(x);history.replaceState(null,'','#'+x)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{const a=['food','nut','oil'],i=a.findIndex(x=>$('t-'+x).getAttribute('aria-selected')==='true'),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const k=a[(i+d+3)%3];tab(k);$('t-'+k).focus()}});
+$('addf').addEventListener('click',()=>{if(foods>=3)return;foods++;$('fds').insertAdjacentHTML('beforeend',food(foods));$('addf').hidden=foods>=3;all()});
+$('fds').addEventListener('click',e=>{const i=+e.target.dataset.del;if(!i)return;
+ for(let j=i;j<foods;j++)for(const k of ['fn','fk','fu','fg','fp'])$(k+j).value=$(k+(j+1)).value;
+ $('fds').lastElementChild.remove();foods--;$('addf').hidden=false;all()});
+$('opull').addEventListener('click',()=>{if(N){$('od').value=Math.round(N.ep*10)/10;$('odu').value='m';all()}});
+$('clr').addEventListener('click',()=>{F.reset();$('cpm').textContent='';init()});
+$('cp').addEventListener('click',async()=>{const t=[E.t,FT,NT,$('od').value||$('oe').value||$('oh').value?OT:''].filter(Boolean).join('\n');if(!t){$('cpm').textContent='還沒有結果可以複製。';return}
+ try{await navigator.clipboard.writeText(t);$('cpm').textContent='已複製，可以貼到病歷。'}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const k=document.execCommand('copy');a.remove();$('cpm').textContent=k?'已複製，可以貼到病歷。':'複製失敗，請手動選取文字。'}});
+init();tab(['food','nut','oil'].includes(location.hash.slice(1))?location.hash.slice(1):'food');
+
+}
+</script>
+<script defer src="/assets/share.js"></script>
+</body>
+</html>
