@@ -181,7 +181,7 @@ const snack='<b>零食不超過一天總熱量的 10%</b>，避免高磷、高�
 const care={1:['找出並治療可以處理的原因，停用可能傷腎的藥物','通常尚不需要更換處方飼料；有蛋白尿時使用','鼓勵喝水、多給濕食，定期追蹤數值變化'],
 2:['可以和獸醫師討論是否開始腎臟處方飲食，依血磷、血鈣和蛋白尿決定','控制血磷；飲食調整後仍偏高，再討論磷結合劑','注意貧血，定期檢查血容比','噁心、食慾差時，和獸醫師討論止吐或促進食慾的藥物','留意體重、肌肉和喝水量的變化'],
 3:['建議使用腎臟處方飲食','控制血磷，必要時和食物一起給磷結合劑','處理噁心、食慾差；脫水時輸液','檢查血鉀、酸鹼值和貧血'],
-4:['建議使用腎臟處方飲食，但以吃得下、吃得夠為優先','積極控制噁心、血磷、貧血、脫水和酸鹼異常','吃不夠時討論<a class="in" href="/feeding-tube/">餵食管</a>，也可以討論透析','和獸醫師一起定期評估<a class="in" href="/quality-of-life/">生活品質</a>']};
+4:['建議使用腎臟處方飲食，但以吃得下、吃得夠為優先','積極控制噁心、血磷、貧血、脫水和酸鹼異常','吃不夠時討論<a class="in" href="/feeding-tube/">餵食管</a>','和獸醫師一起定期評估<a class="in" href="/quality-of-life/">生活品質</a>']};
 f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML='';
  const bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})};
  const sp=f.elements.sp.value;if(!sp)return bad('請先選擇狗或貓。');
