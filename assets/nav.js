@@ -32,7 +32,9 @@
     /* ext: true = 其他網站，另開新分頁 */
     { group: "好用小工具傳送門", icon: "compass", items: [
       { href: "https://veterinary-education-library.vercel.app/tools/ccecai-cie-assessment/", label: "狗狗慢性腸病 CCECAI 計算 ↗", sp: "d", ext: true },
-      { href: "https://veterinary-education-library.vercel.app/tools/weight-management-assessment/", label: "體重管理評估 ↗", sp: "dc", ext: true }
+      { href: "https://veterinary-education-library.vercel.app/tools/weight-management-assessment/", label: "體重管理評估 ↗", sp: "dc", ext: true },
+      { href: "https://veterinary-education-library.vercel.app/tools/behavior-screening/", label: "行為與就診壓力篩檢 ↗", sp: "dc", ext: true },
+      { href: "https://veterinary-education-library.vercel.app/tools/fas-score/", label: "FAS 壓力分級 ↗", sp: "dc", ext: true }
     ]},
     { href: "/contact/", label: "聯絡我們" }
   ];
