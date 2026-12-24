@@ -138,7 +138,7 @@ a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.
 #kimg{width:min(94vw,640px);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:0 16px 16px;background:var(--card);color:var(--ink)}#kimg::backdrop{background:rgba(20,30,15,.6)}#kimg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}#kimg p{font-size:14px}.kbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;background:var(--card);padding:14px 0 8px}.kbar a,.kbar button{font:inherit;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:6px 16px;border-radius:12px;border:2px solid #4f8f1f;background:#4f8f1f;color:#fff;text-decoration:none;cursor:pointer}.kbar [hidden]{display:none}.kbar button.w{background:none;color:var(--g);margin-left:auto}
 
 .mdg .mr,.mdr .mg{display:none}.md span{flex-direction:column;line-height:1.35;padding:8px}.md small{font-weight:500;font-size:13px}.okk{color:var(--g)}.fw{font-size:14px;margin:10px 0 0;color:var(--red);font-weight:700}.fw[hidden]{display:none}
-.hc{margin-top:14px}.hc p{margin:0 0 6px;font-weight:500;font-size:15px}.hc .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.hc .pick span{font-size:15px;padding:4px}
+.wide{grid-column:1/-1}.hc{margin-top:14px}.hc p{margin:0 0 6px;font-weight:500;font-size:15px}.hc .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.hc .pick span{font-size:15px;padding:4px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.tabs button{flex:1 1 90px;font:inherit;font-weight:700;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--g);background:var(--g2);color:var(--g)}.tabs button:focus-visible,.lk:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .kc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 0}.kc div{background:var(--g2);border-radius:12px;padding:10px 14px}.kc small{display:block;color:var(--mute);font-size:13px;line-height:1.4}.kc b{font-size:22px;color:var(--g);line-height:1.3}.kc b i{font-style:normal;font-size:14px}
 .lk{font:inherit;font-size:14px;font-weight:700;color:var(--g);background:none;border:0;padding:8px 0;min-height:40px;text-decoration:underline;cursor:pointer;text-align:left}
@@ -270,7 +270,7 @@ const sp=()=>F.elements.sp.value,L=()=>LS[sp()][+$('ls').value],hs=x=>$('h-'+x).
 const emp=t=>`<p class="emp">${t}</p>`,ref=x=>`<sup class="ref">[${x}]</sup>`,hot=t=>`<span class="hot">${t}</span>`;
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>h.replace(/<sup class="ref">.*?<\/sup>/g,'').replace(/<[^>]+>/g,'');
-const K1=['fn','ft','fk','fu','fg','fp','fa_','fq'],K2=['np','nl','nw','nb','na','nc','nh','ne','ns'],MX=5,MD=()=>F.elements.md.value;
+const K1=['fn','ft','fk','fu','fg','fp','fa_','fq'],K2=['np','nl','nw','nb','na','nc','nh','ne','ns','nx'],MX=5,MD=()=>F.elements.md.value;
 let E={},FD=[],M=null,foods=1,FT='',NT='',OT='';
 const opts=(id,a,keep)=>{const o=$(id),v=o.value;o.innerHTML=a.map(([t,x])=>`<option value="${x}">${t}</option>`).join('');if(keep&&a.some(x=>String(x[1])===v))o.value=v};
 const GP=x=>x[3]==='p'?'幼年':x[3]==='s'?'老年':x[3]==='m'||x[3]==='l'?'懷孕與哺乳':x[1]===''?'其他':'成年';
@@ -283,7 +283,7 @@ function food(i){return `<div class="food"><b><span>食物 ${i}</span>${i>1?`<bu
 <div class="f hide" id="fgw${i}"><label for="fg${i}">每罐或包重量 (g)</label><div><input id="fg${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 85"></div></div>
 <div class="f mr"><label for="fp${i}">想要的比例（占一天熱量 %）</label><div><input id="fp${i}" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="例如 50"></div><p class="hint">只剩一種沒填時，會自動用剩下的比例</p></div>
 <div class="f mg"><label for="fa_${i}">每天給多少<span id="fz${i}"> (g)</span></label><div><input id="fa_${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 40"><select id="fq${i}" aria-label="食物 ${i} 給予量單位"><option value="g">g</option><option value="c">罐或包</option></select></div></div></div><p class="fw hot" id="fw${i}" hidden></p></div>`}
-function ana(i){return `<div class="food"><b><span id="nt${i}">食物 ${i}</span></b><div class="fs n2">${fi('np'+i,'粗蛋白 (%)','例如 26')}${fi('nl'+i,'粗脂肪 (%)','例如 14')}${fi('nw'+i,'水分 (%)','例如 10')}${fi('nb'+i,'粗纖維 (%)','例如 3')}${fi('na'+i,'灰分 (%)','例如 7')}${fi('nc'+i,'鈣 (%)','例如 1.0')}${fi('nh'+i,'磷 (%)','例如 0.8')}${fi('ns'+i,'鈉 (%)','例如 0.3')}${fi('ne'+i,'EPA＋DHA (%)','有標示再填')}</div></div>`}
+function ana(i){return `<div class="food"><b><span id="nt${i}">食物 ${i}</span></b><div class="fs n2">${fi('np'+i,'粗蛋白 (%)','例如 26')}${fi('nl'+i,'粗脂肪 (%)','例如 14')}${fi('nw'+i,'水分 (%)','例如 10')}${fi('nb'+i,'粗纖維 (%)','例如 3')}${fi('na'+i,'灰分 (%)','例如 7')}${fi('nc'+i,'鈣 (%)','例如 1.0')}${fi('nh'+i,'磷 (%)','例如 0.8')}${fi('ns'+i,'鈉 (%)','例如 0.3')}<div class="f wide"><label for="ne${i}">EPA＋DHA（有標示再填）</label><div><input id="ne${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 0.4"><select id="nx${i}" aria-label="食物 ${i} EPA＋DHA 單位"><option value="p">%</option><option value="m">mg/100 kcal</option></select></div></div></div></div>`}
 function addFood(){foods++;$('fds').insertAdjacentHTML('beforeend',food(foods));$('nds').insertAdjacentHTML('beforeend',ana(foods));$('addf').hidden=foods>=MX}
 function energy(){const w=n('bw'),f=n('fa'),c=n('kc'),x=L(),s=sp();E={w,m:w?Math.pow(w,.75):null,grow:x[2]==='g',st:x[3]||''};E.c=['ckd','dm','pan','hrt','skn'].filter(hs);const on=q=>hs(q)&&!E.grow;E.ckd=on('ckd');E.dm=on('dm')&&s==='cat';E.dmd=on('dm')&&s==='dog';E.pan=on('pan');E.hrt=on('hrt');E.skn=on('skn');E.hk=$('hz').value;E.k=+$('ks').value||0;
  E.rer=w?70*E.m:null;E.kc=c||(E.rer&&f?E.rer*f:null);
@@ -310,6 +310,8 @@ function read(){FD=[];for(let i=1;i<=foods;i++){const u=$('fu'+i).value,t=$('ft'
   x.kg=k?(u==='kg'?k:u==='h'?k*10:g?k/g*1000:null):null;if(!x.kg&&x.full&&!x.bad){x.kg=10*(3.5*p+8.5*f+3.5*x.c);x.est=true}
   if(x.kg!==null&&(x.kg<200||x.kg>9500))x.bad=`每公斤熱量 ${r(x.kg)} kcal 不合理，請確認熱量單位`;
   if(!x.bad&&t==='d'&&w>50)x.warn='乾糧水分填了超過 50%，請確認種類';if(!x.bad&&t==='w'&&w!==null&&w<30)x.warn='罐頭水分填了不到 30%，請確認是不是乾物數值';
+  if(x.ep!==null){if($('nx'+i).value==='m')x.ep=x.kg?x.ep*x.kg/1e6:null;else if(x.ep>5){x.warn=`EPA＋DHA 填了 ${x.ep}%，看起來是 mg/100 kcal，請改單位；這次先不計算`;x.ep=null}}
+  for(const [q,nm] of [['ca','鈣'],['ph','磷'],['na','鈉']])if(x[q]>10){x.warn=`${nm}填了 ${x[q]}%，請確認單位是 %；這次先不計算`;x[q]=null}
   // 單位常見錯誤：100 g 的數字填成 kcal/kg，或相反
   let uw='';if(k&&u==='kg'&&k<(t==='d'?1500:t==='w'?250:0))uw='h';if(k&&u==='h'&&k>950)uw='kg';
   const e2=$('fw'+i);e2.hidden=!uw;e2.innerHTML=uw?`${k} 看起來像是 ${uw==='h'?'kcal/100 g':'kcal/kg'}，單位可能選錯了。<button type="button" class="lk" data-fix="${i}" data-u="${uw}">改成 ${uw==='h'?'kcal/100 g':'kcal/kg'}</button>`:'';if(uw)x.bad='請先確認熱量單位';
@@ -319,7 +321,9 @@ function read(){FD=[];for(let i=1;i<=foods;i++){const u=$('fu'+i).value,t=$('ft'
  if(gm){let t=0;for(const x of FD){const a=n('fa_'+x.i),q=x.u==='c'?$('fq'+x.i).value:'g';x.amt=a;x.kcal=null;x.gr=null;
    if(a!==null&&!x.bad){if(q==='c'){x.kcal=x.k?a*x.k:null;x.gr=x.g?a*x.g:null}else if(x.kg){x.kcal=a*x.kg/1000;x.gr=a}x.q=q}if(x.kcal!==null)t+=x.kcal}
   E.sum=t||null;E.day=t||null;for(const x of FD)x.sh=x.kcal!==null&&t?x.kcal/t*100:x.amt===0?0:null}
- else{const z=FD.filter(x=>x.sh===null),q=FD.reduce((a,x)=>a+(x.sh||0),0);if(z.length===1&&q<100){z[0].sh=100-q;z[0].auto=true}}}
+ if(FD.length===1&&FD[0].sh===null)FD[0].sh=100;
+ if(gm&&!E.sum){E.day=E.kc;E.byNeed=true}else E.byNeed=false;
+ if(!gm){const z=FD.filter(x=>x.sh===null),q=FD.reduce((a,x)=>a+(x.sh||0),0);if(z.length===1&&q<100){z[0].sh=100-q;z[0].auto=true}}}
 const G=v=>`${r(v,v<20?1:0)} g`;
 function given(){FT='';const o=$('fo'),R=FD.filter(x=>x.kcal!==null),er=FD.filter(x=>x.bad).map(x=>`<p>${hot(`${esc(x.nm)}：${x.bad}`)}</p>`).join('');
  if(!R.length){o.innerHTML=er||emp('填入每種食物的熱量和每天給多少，就會算出總熱量。');return}
@@ -371,8 +375,8 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
  const ds=[E.ckd&&'腎病',E.dm&&'糖尿病',E.pan&&!cat0&&'胰臟炎',E.hrt&&'心臟病'].filter(Boolean),std=E.grow?'生長與繁殖標準':ds.length?ds.join('、')+'與成年標準':'成年標準';
  let h=`<h3>${one?'營養素分析':'混合後整體'}</h3>${er}`;
  if(one)h+=`<p style="margin-top:0">${esc(X.nm)}：<b>${r(X.kg)} kcal/kg</b>${X.est?'（公式估算）':''}</p>`;
- if(rows.length)h+=`<table class="tbl num nt"><thead><tr><th scope="col">營養素</th><th scope="col">每 100 kcal</th><th scope="col">每天吃進</th><th scope="col">對照<small>${std}</small></th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
- const mk=Object.keys(miss);if(mk.length)h+=`<p class="note">還缺資料，沒有算混合值：${mk.map(k=>`${NU.find(x=>x[0]===k)[1]}（${miss[k].map(x=>esc(x.nm)).join('、')||'請填比例或給予量'}）`).join('、')}</p>`;
+ if(rows.length)h+=`<table class="tbl num nt"><thead><tr><th scope="col">營養素</th><th scope="col">每 100 kcal</th><th scope="col">每天吃進${E.byNeed?'<small>以每日需要估</small>':''}</th><th scope="col">對照<small>${std}</small></th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+ const mk=Object.keys(miss);if(mk.length&&!tot)h+=`<p>${hot('請先到「食物克數」填每種食物的量或比例')}，才能算混合後的整體；下面先列出每種食物的比較。</p>`;else if(mk.length)h+=`<p class="note">還缺資料，沒有算混合值：${mk.map(k=>`${NU.find(x=>x[0]===k)[1]}（${miss[k].map(x=>esc(x.nm)).join('、')||'請填比例或給予量'}）`).join('、')}</p>`;
  if(me){const q=[['蛋白質',me.p,'#4f8f1f'],['脂肪',me.f,'#b45f06'],['碳水',me.c,'#3a6a94']];h+=`<p style="margin-bottom:0"><b>熱量來源比例</b></p><div class="bar" aria-hidden="true">${q.map(x=>`<span style="width:${x[1]}%;background:${x[2]}">${x[1]>=14?r(x[1])+'%':''}</span>`).join('')}</div><p class="note" style="margin-top:0">${q.map(x=>`<b style="color:${x[2]}">■</b> ${x[0]} ${r(x[1])}%`).join('　')}</p>`;tx.push('熱量比例 '+q.map(x=>`${x[0]} ${r(x[1])}%`).join('、'))}
  if(!one&&V.length>1)h+=`<h4>乾糧和罐頭怎麼比？</h4><p class="note" style="margin-top:0">罐頭水分多，包裝上的 % 不能直接比，要看<b>每 100 kcal</b>。</p><div class="scroll"><table class="tbl num nt"><thead><tr><th scope="col">每 100 kcal</th>${V.map(x=>`<th scope="col">${esc(x.nm)}</th>`).join('')}</tr></thead><tbody>${NU.filter(([k])=>V.some(x=>x[k]!==null)).map(([k,nm,mg])=>`<tr><th scope="row">${nm}</th>${V.map(x=>`<td>${x[k]===null?'—':U(g(x,k)/10,mg)}${x[k]!==null&&x.w!==null&&x.w<100?`<small>乾物 ${r(x[k]*100/(100-x.w),mg?2:1)}%</small>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const li=[],cat=sp()==='cat';
@@ -384,7 +388,7 @@ function nutri(){NT='';M=null;const o=$('no'),V=FD.filter(x=>x.kg&&!x.bad&&NU.so
   if(mix.p!=null&&mix.p/10>REN[sp()].p[1])li.push('蛋白質較高不一定不好，請一起看蛋白尿、氮血症和肌肉量');
   li.push('<a class="in" href="/kidney/#diet">慢性腎病的食物選擇 →</a>')}
  if(E.dm){li.push(E.ckd?`糖尿病合併腎病：蛋白質不套用糖尿病的高蛋白目標，碳水仍以低於 12–15% 為參考${ref('17,18')}`:`糖尿病貓：蛋白質占熱量 40–45% 以上（每 100 kcal 超過 10 g），碳水低於 12–15%（每 100 kcal 低於 3 g）${ref(17)}`,`罐頭優先，或罐頭混搭乾糧${ref(17)}`)}
- if(E.hrt){if(mix.na==null)li.push(hot('還沒填鈉，沒辦法判斷是否適合心臟病'));if(mix.na!=null&&E.day)li.push(`一天的鈉約 <b>${r(mix.na*E.day)} mg</b>，零食、包藥的食物也要算進去`);
+ if(E.hrt){if(mix.na==null&&act.some(x=>x.na===null))li.push(hot(`${act.filter(x=>x.na===null).map(x=>esc(x.nm)).join('、')}還沒填鈉，沒辦法判斷是否適合心臟病`));if(mix.na!=null&&E.day)li.push(`一天的鈉約 <b>${r(mix.na*E.day)} mg</b>，零食、包藥的食物也要算進去`);
   li.push({b1:cat?'A、B1 期避免高鈉飲食即可，不需嚴格限鈉':`A、B1 期不建議特別的飲食介入${ref(24)}`,b2:`B2 期輕度限鈉：每 100 kcal 低於 100 mg${ref('23,24')}，太早嚴格限鈉可能刺激 RAAS`,c:`C 期：每 100 kcal 低於 80 mg${ref(23)}，約 50–80 mg${ref(24)}`,d:`D 期可能需要更低的鈉，但沒有明確數字${ref(23)}，請個別調整`}[E.hk]||`沒有心衰竭低於 100 mg，第一次心衰竭低於 80 mg（每 100 kcal）${ref(23)}`);
   li.push(E.ckd?`心臟病加腎病：腎臟處方的蛋白質偏低，心臟病通常只有在腎病較嚴重時才使用${ref(23)}，請權衡肌肉流失`:`不要限制蛋白質，避免肌肉流失${ref(23)}`)}
  if(E.dmd)li.push(`糖尿病狗沒有固定的碳水或脂肪數字；完整均衡、固定份量，纖維較高的飲食可減少餐後血糖上升，但太瘦的狗不適合低熱量高纖飲食${ref(21)}`);
