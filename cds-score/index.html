@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>認知功能（失智）評分｜毛路同行</title>
+<meta name="robots" content="noindex,nofollow"><!-- 可用網址開啟，但不給搜尋引擎收錄：正式公開時移除這一行 -->
+<meta name="description" content="犬貓認知功能（失智）線上評分：狗狗用 CADES 量表計分，貓咪勾選行為改變。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="認知功能（失智）評分｜毛路同行">
+<meta property="og:description" content="犬貓認知功能（失智）線上評分：狗狗用 CADES 量表計分，貓咪勾選行為改變。">
+<meta property="og:image" content="https://drjoyce.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+/* 餵食管頁 */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.tube{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tube img{width:100%;height:auto;display:block}
+.tube .body{padding:16px 20px 20px}
+.tube h3{margin:0 0 4px;font-size:21px}
+.tube .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.pro,.con{border-radius:12px;padding:10px 14px;margin-top:10px}
+.pro{background:var(--g2)}.con{background:var(--warn)}
+.pro b,.con b{display:block;margin-bottom:2px}.pro b{color:var(--g)}.con b{color:light-dark(#b45f06,#f0a54a)}
+.pro ul,.con ul{margin:0;padding-left:1.2em}
+.video{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid #e0393e;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-top:12px}
+.video.read{border-left-color:var(--g)}.video.read .play{background:var(--g2)}
+.video.story{border-left-color:#e07a8f}.video.story .play{background:#fdeef1}
+.video:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.video .play{flex:none;width:52px;height:52px;border-radius:50%;background:#e0393e;color:#fff;display:grid;place-items:center;font-size:22px}
+.video b{display:block;font-size:17px}.video small{color:var(--mute)}
+.photos{display:grid;grid-template-columns:minmax(0,75fr) minmax(0,133fr);gap:16px;align-items:start}
+@media(max-width:640px){.photos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+.cx{margin-top:10px;background:light-dark(#f1e4f5,#2f2436);border-radius:12px;padding:12px 14px}.cx>b{display:block;margin-bottom:4px;color:light-dark(#9a5aa3,#d7aee0)}.cx p{margin:0;font-size:15px}
+
+.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}
+footer .cta{display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid var(--g);border-radius:99px;color:var(--g);font-size:15px;font-weight:700;text-decoration:none}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child>*{border-bottom:0}.tbl thead th{background:var(--g2);color:var(--g)}
+.tbl ul{padding-left:1.2em;margin:0}.tbl li{margin:.2em 0}.tbl tbody th{width:19%}
+@media(max-width:700px){.tbl.stack thead{display:none}.tbl.stack tr,.tbl.stack th,.tbl.stack td{display:block;width:100%}.tbl.stack tbody th{background:var(--g2);color:var(--g);border-bottom:0}.tbl.stack tr:last-child>*:not(:last-child){border-bottom:1px solid var(--line)}.tbl.stack td::before{content:attr(data-t);display:block;font-weight:700;color:var(--g);font-size:14px}}
+
+.nar{max-width:880px}.sp2{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;margin-right:6px;white-space:nowrap}.sp2.cat{background:#fbe9ef;color:#b0486a}
+a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.hide{display:none!important}.h3b{font-size:clamp(20px,2.6vw,26px);margin-top:1.6em}.alert ul{margin:.3em 0 0;padding-left:1.3em}.tbl.num tbody th{width:auto}
+.back{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}.back a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--g);border-radius:12px;color:var(--g);font-weight:700;text-decoration:none}
+@media(max-width:700px){.tbl.ct td{display:flex;gap:10px;border-bottom:0!important;padding:5px 14px}.tbl.ct td::before{flex:none;width:2.6em}}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(12px,3vw,26px);margin:14px 0}.tool fieldset{border:0;padding:0;margin:0 0 14px}.tool legend{font-weight:700;padding:0;margin-bottom:8px;line-height:1.5}
+.pick{display:flex;gap:10px}.pick label,.fq label{flex:1 1 0;position:relative}.pick input,.fq input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span,.fq span{display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line);border-radius:12px;font-weight:700}.pick span{min-height:50px;font-size:17px}
+.pick input:checked+span,.fq input:checked+span{border-color:var(--g);background:var(--g2);color:var(--g);font-weight:700}.pick input:focus-visible+span,.fq input:focus-visible+span,.btns button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btns button{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:light-dark(#fff,#141a13);cursor:pointer}.btns button.w{background:none;color:var(--g)}
+.err{color:var(--red);font-weight:700}.rs{border:2px solid var(--g);border-radius:16px;background:var(--card);padding:18px clamp(14px,3vw,26px);margin:16px 0;scroll-margin-top:12px;outline:0}.rs h3{margin:0;font-size:24px;color:var(--g)}.rs h4{margin:1.1em 0 .3em;font-size:17px;color:var(--g)}.rs ul{padding-left:1.2em;margin:.3em 0}.rs .hot{color:var(--red);font-weight:700}
+.fq{display:flex;gap:6px}.fq span{min-height:54px;font-size:14px;line-height:1.3;padding:4px 2px;font-weight:500;height:100%}.tool h3{color:var(--g);border-top:1px solid var(--line);padding-top:18px;margin:22px 0 10px}.q{padding:12px 0!important}.q.miss legend{color:var(--red)}.q small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}.ck:last-child{border-bottom:0}.ck input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--g)}
+.br{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:9px 0;font-size:15px}.br i{height:16px;border-radius:99px;background:var(--g2);overflow:hidden}.br u{display:block;height:100%;border-radius:99px;background:var(--g)}
+.mt{position:relative;display:grid;grid-template-columns:8fr 16fr 21fr 51fr;gap:3px;margin:34px 0 4px}.mt i{height:14px;background:var(--g2)}.mt i:first-child{border-radius:99px 0 0 99px}.mt i:nth-child(4){border-radius:0 99px 99px 0}.mt i.on{background:var(--g)}.mt em{position:absolute;top:-28px;transform:translateX(-50%);font-style:normal;font-weight:700;color:var(--g);white-space:nowrap}.mt em::after{content:"";display:block;width:3px;height:20px;background:var(--ink);margin:0 auto}
+@media(max-width:560px){.fq{gap:4px}.fq span{font-size:13px}.br{grid-template-columns:6em minmax(0,1fr) 3.8em}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>認知功能（失智）評分</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<main><section class="band"><div class="wrap nar">
+<h2>認知功能評分小工具</h2>
+<p class="lead">回想<b>過去 6 個月</b>，由最常照顧的家人填寫，約 5 分鐘。結果可以複製下來，回診時給獸醫師看。</p>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>使用前請先看</b><br>這是<b>篩檢工具，不是診斷</b>。疼痛、聽力視力退化、腎病、甲狀腺亢進等，也會讓分數變高。請和毛孩<b>以前的樣子</b>比較，例如一直都不愛撒嬌，就不算改變。</div>
+<form class="tool" id="cf" novalidate>
+<div class="btns" style="margin:0 0 14px;justify-content:flex-end"><button type="reset" class="w">一鍵清除</button></div>
+<fieldset><legend>1. 毛孩是？</legend><div class="pick"><label><input type="radio" name="sp" id="sp-dog" value="dog"><span>狗</span></label><label><input type="radio" name="sp" id="sp-cat" value="cat"><span>貓</span></label></div></fieldset>
+<fieldset style="margin-top:20px"><legend>2. 有沒有這些狀況？（有就勾選）</legend><label class="ck"><input type="checkbox" id="rf0" name="rf"><span>行為改變是突然發生的（幾小時到幾天內）</span></label><label class="ck"><input type="checkbox" id="rf1" name="rf"><span>抽搐、昏倒，或意識不清</span></label><label class="ck"><input type="checkbox" id="rf2" name="rf"><span>頭歪一邊、眼睛不停晃動，或一直往同一側繞圈</span></label><label class="ck"><input type="checkbox" id="rf3" name="rf"><span>突然看不見、站不起來或走路不穩</span></label><label class="ck"><input type="checkbox" id="rf4" name="rf"><span>不吃不喝</span></label></fieldset>
+<div id="dogq" class="hide"><fieldset style="margin-top:20px"><legend>3. 這些行為多久出現一次？</legend><p class="note" style="margin:0">共 17 題。沒有出現過，請選「沒有」。</p></fieldset><h3>A. 方向感</h3><fieldset class="q" id="cq1"><legend>1. 在熟悉的地方迷失方向<small>家裡或常去的戶外</small></legend><div class="fq"><label><input type="radio" name="c1" id="c1-0" value="0"><span>沒有</span></label><label><input type="radio" name="c1" id="c1-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c1" id="c1-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c1" id="c1-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c1" id="c1-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq2"><legend>2. 認不得熟悉的人或動物</legend><div class="fq"><label><input type="radio" name="c2" id="c2-0" value="0"><span>沒有</span></label><label><input type="radio" name="c2" id="c2-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c2" id="c2-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c2" id="c2-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c2" id="c2-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq3"><legend>3. 對熟悉的物品反應異常<small>例如對椅子、垃圾桶感到陌生或害怕</small></legend><div class="fq"><label><input type="radio" name="c3" id="c3-0" value="0"><span>沒有</span></label><label><input type="radio" name="c3" id="c3-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c3" id="c3-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c3" id="c3-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c3" id="c3-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq4"><legend>4. 漫無目的走動，或白天坐立不安</legend><div class="fq"><label><input type="radio" name="c4" id="c4-0" value="0"><span>沒有</span></label><label><input type="radio" name="c4" id="c4-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c4" id="c4-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c4" id="c4-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c4" id="c4-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq5"><legend>5. 以前學會的事變得做不好</legend><div class="fq"><label><input type="radio" name="c5" id="c5-0" value="0"><span>沒有</span></label><label><input type="radio" name="c5" id="c5-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c5" id="c5-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c5" id="c5-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c5" id="c5-5" value="5"><span>每週<br>數次</span></label></div></fieldset><h3>B. 互動與行為</h3><fieldset class="q" id="cq6"><legend>6. 和人或其他狗的互動改變<small>例如玩耍、撫摸、迎接家人</small></legend><div class="fq"><label><input type="radio" name="c6" id="c6-0" value="0"><span>沒有</span></label><label><input type="radio" name="c6" id="c6-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c6" id="c6-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c6" id="c6-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c6" id="c6-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq7"><legend>7. 自己的行為習慣改變<small>例如探索、玩玩具、做平常會做的事</small></legend><div class="fq"><label><input type="radio" name="c7" id="c7-0" value="0"><span>沒有</span></label><label><input type="radio" name="c7" id="c7-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c7" id="c7-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c7" id="c7-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c7" id="c7-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq8"><legend>8. 對指令的反應或學新事物的能力改變</legend><div class="fq"><label><input type="radio" name="c8" id="c8-0" value="0"><span>沒有</span></label><label><input type="radio" name="c8" id="c8-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c8" id="c8-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c8" id="c8-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c8" id="c8-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq9"><legend>9. 容易煩躁、不耐煩</legend><div class="fq"><label><input type="radio" name="c9" id="c9-0" value="0"><span>沒有</span></label><label><input type="radio" name="c9" id="c9-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c9" id="c9-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c9" id="c9-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c9" id="c9-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq10"><legend>10. 出現攻擊行為</legend><div class="fq"><label><input type="radio" name="c10" id="c10-0" value="0"><span>沒有</span></label><label><input type="radio" name="c10" id="c10-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c10" id="c10-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c10" id="c10-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c10" id="c10-5" value="5"><span>每週<br>數次</span></label></div></fieldset><h3>C. 睡眠</h3><fieldset class="q" id="cq11"><legend>11. 夜間行為異常<small>例如走來走去、吠叫、無法安靜</small></legend><div class="fq"><label><input type="radio" name="c11" id="c11-0" value="0"><span>沒有</span></label><label><input type="radio" name="c11" id="c11-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c11" id="c11-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c11" id="c11-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c11" id="c11-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq12"><legend>12. 從睡不著變成睡太多<small>睡眠型態明顯改變</small></legend><div class="fq"><label><input type="radio" name="c12" id="c12-0" value="0"><span>沒有</span></label><label><input type="radio" name="c12" id="c12-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c12" id="c12-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c12" id="c12-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c12" id="c12-5" value="5"><span>每週<br>數次</span></label></div></fieldset><h3>D. 大小便</h3><fieldset class="q" id="cq13"><legend>13. 在家裡隨處大小便</legend><div class="fq"><label><input type="radio" name="c13" id="c13-0" value="0"><span>沒有</span></label><label><input type="radio" name="c13" id="c13-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c13" id="c13-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c13" id="c13-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c13" id="c13-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq14"><legend>14. 在睡窩或籠子裡大小便</legend><div class="fq"><label><input type="radio" name="c14" id="c14-0" value="0"><span>沒有</span></label><label><input type="radio" name="c14" id="c14-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c14" id="c14-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c14" id="c14-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c14" id="c14-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq15"><legend>15. 想上廁所時的表示方式改變<small>例如不再去門口等</small></legend><div class="fq"><label><input type="radio" name="c15" id="c15-0" value="0"><span>沒有</span></label><label><input type="radio" name="c15" id="c15-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c15" id="c15-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c15" id="c15-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c15" id="c15-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq16"><legend>16. 剛從外面回來，又在室內大小便</legend><div class="fq"><label><input type="radio" name="c16" id="c16-0" value="0"><span>沒有</span></label><label><input type="radio" name="c16" id="c16-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c16" id="c16-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c16" id="c16-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c16" id="c16-5" value="5"><span>每週<br>數次</span></label></div></fieldset><fieldset class="q" id="cq17"><legend>17. 在平常不會去的地方大小便<small>例如以前只在草地，現在改在水泥地</small></legend><div class="fq"><label><input type="radio" name="c17" id="c17-0" value="0"><span>沒有</span></label><label><input type="radio" name="c17" id="c17-2" value="2"><span>半年內<br>有過</span></label><label><input type="radio" name="c17" id="c17-3" value="3"><span>每月<br>至少 1 次</span></label><label><input type="radio" name="c17" id="c17-4" value="4"><span>每月<br>2–4 次</span></label><label><input type="radio" name="c17" id="c17-5" value="5"><span>每週<br>數次</span></label></div></fieldset></div>
+<div id="catq" class="hide"><fieldset style="margin-top:20px"><legend>3. 和以前比，貓咪有這些改變嗎？（可複選）</legend><p class="note" style="margin:0">貓咪目前沒有經過完整驗證的評分量表，所以這裡只做症狀勾選，不計算分數。</p><label class="ck"><input type="checkbox" id="ct0" name="ct"><span>半夜或白天無故大聲嚎叫</span></label><label class="ck"><input type="checkbox" id="ct1" name="ct"><span>和家人或其他貓的互動改變（冷淡或特別黏人）</span></label><label class="ck"><input type="checkbox" id="ct2" name="ct"><span>睡眠改變，晚上常常醒著走動</span></label><label class="ck"><input type="checkbox" id="ct3" name="ct"><span>不在貓砂盆裡大小便</span></label><label class="ck"><input type="checkbox" id="ct4" name="ct"><span>在熟悉的地方迷路、發呆、卡住</span></label><label class="ck"><input type="checkbox" id="ct5" name="ct"><span>漫無目的走動，或明顯變得不愛動</span></label><label class="ck"><input type="checkbox" id="ct6" name="ct"><span>容易緊張、害怕或生氣</span></label><label class="ck"><input type="checkbox" id="ct7" name="ct"><span>忘記學過的事，例如吃飯或貓砂盆的位置</span></label><label class="ck"><input type="checkbox" id="ct8" name="ct"><span>不太理毛，或食慾改變</span></label></fieldset></div>
+<p class="err" id="cerr" role="alert" hidden></p>
+<div class="btns"><button type="submit">看結果</button><button type="reset" class="w">一鍵清除</button></div>
+</form>
+<div id="cout" aria-live="polite"></div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>這些狀況請立刻就醫，不要先填表</b><br><b>突然發生</b>的行為改變、抽搐、頭歪一邊、一直往同一側繞圈、突然看不見、站不起來、不吃不喝，可能是中風、腦瘤、嚴重高血壓或其他急症。</div>
+<h3>分數怎麼算？</h3>
+<div class="card"><p style="margin-top:0"><span class="sp2">狗</span>題目依據<b>犬失智量表 CADES</b>（CAnine DEmentia Scale）<sup class="ref">[1,2,3]</sup>，由本站翻譯並用較好懂的文字改寫，<b>中文版沒有另外做過驗證</b>。</p>
+<ul><li>每題依頻率給 0、2、3、4、5 分</li><li>睡眠的 2 題分數乘以 2</li><li>總分 0–95 分</li></ul>
+<table class="tbl num"><thead><tr><th scope="col">總分</th><th scope="col">量表分級</th></tr></thead><tbody><tr><td>0–7</td><td>正常老化範圍</td></tr><tr><td>8–23</td><td>輕度認知功能障礙範圍</td></tr><tr><td>24–44</td><td>中度認知功能障礙範圍</td></tr><tr><td>45–95</td><td>重度認知功能障礙範圍</td></tr></tbody></table></div>
+<p class="note">作答只在您的手機或電腦上計算，不會儲存或上傳。結果<b>不能取代獸醫師的診斷</b>，也請不要依分數自行用藥。</p>
+<div class="refs">參考文獻<ol><li>Vikartovska Z, Farbakova J, Smolek T, et al. Novel diagnostic tools for identifying cognitive impairment in dogs: behavior, biomarkers, and pathology. Front Vet Sci. 2021;7:551895.</li><li>Madari A, Farbakova J, Katina S, et al. Assessment of severity and progression of canine cognitive dysfunction syndrome using the CAnine DEmentia Scale (CADES). Appl Anim Behav Sci. 2015;171:138-145.</li><li>Canine Dementia Scale (CADES). Animal Health Foundation. 2024.（量表題目）</li></ol></div>
+<p class="back"><a href="/owner-tools/">看其他飼主小工具 →</a></p>
+</div></section></main>
+<footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<script>
+{
+// 認知功能評分小工具（狗：CADES；貓：症狀勾選，不計分）
+const $=i=>document.getElementById(i),f=$('cf'),out=$('cout'),err=$('cerr');
+const DOM=[['方向感',1,5,1],['互動與行為',6,10,1],['睡眠',11,12,2],['大小便',13,17,1]]; // 名稱、起題、迄題、倍數
+const LV=[[0,7,'正常老化範圍'],[8,23,'輕度認知功能障礙範圍'],[24,44,'中度認知功能障礙範圍'],[45,95,'重度認知功能障礙範圍']];
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const NEXT=[['目前的行為改變不多。7 歲以上每年篩檢一次，10 歲以上每 6 個月再填一次。','如果有任何一項是<b>最近才出現</b>的改變，仍建議告訴獸醫師。'],
+['建議安排檢查，排除疼痛、視力聽力退化和其他疾病。','開始固定作息、增加白天的溫和活動，並把環境布置得更安全。','和獸醫師討論飲食和是否需要用藥。'],
+['建議<b>近期安排回診</b>，做身體、神經學、血液、尿液和血壓檢查。','討論藥物、飲食和睡眠問題，通常需要多種方法一起使用。','加強居家安全：止滑、擋住樓梯、增加上廁所的次數。'],
+['建議<b>盡快和獸醫師討論</b>，確認有沒有其他可以治療的疾病。','優先處理睡眠、疼痛、焦慮和安全問題。','一起評估毛孩的生活品質，也照顧好自己和家人。']];
+const checked=n=>[...f.querySelectorAll(`input[name=${n}]:checked`)].map(e=>e.nextElementSibling.textContent);
+const sync=()=>{const s=f.elements.sp.value;$('dogq').classList.toggle('hide',s!=='dog');$('catq').classList.toggle('hide',s!=='cat')};
+const clear=()=>{out.innerHTML='';err.hidden=true};
+const bad=(m,el)=>{err.textContent=m;err.hidden=false;(el||err).scrollIntoView({block:'center'})};
+function show(html,text){out.innerHTML='<div class="rs" tabindex="-1">'+html+'<div class="btns"><button type="button" id="ccopy">複製結果給獸醫師</button></div><textarea id="ctext" class="hide" readonly aria-label="結果文字" style="width:100%;height:9em;margin-top:12px;font:inherit"></textarea><p id="cmsg" role="status"></p></div>';
+ $('ctext').value=text;
+ $('ccopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('cmsg').textContent='已複製，可以貼到訊息或筆記。'}catch{$('ctext').classList.remove('hide');$('ctext').select();$('cmsg').textContent='請長按上方文字複製。'}});
+ const r=out.firstChild;r.focus({preventScroll:true});r.scrollIntoView({block:'start',behavior:'smooth'})}
+f.addEventListener('submit',e=>{e.preventDefault();clear();
+ const sp=f.elements.sp.value;if(!sp)return bad('請先選擇狗或貓。');
+ const rf=checked('rf'),d=new Date(),day=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+ const warn=rf.length?'<div class="alert" style="margin-top:0"><b>請立刻聯絡獸醫師或就醫</b><br>您勾選了：'+rf.join('、')+'。這些不像單純的認知功能障礙，請不要等，也不要只看下面的結果。</div>':'';
+ const rt=rf.length?'\n需要留意：'+rf.join('、'):'';
+ if(sp==='cat'){const c=checked('ct');
+  const h=c.length?`<h3>貓咪有 ${c.length} 項改變</h3><p>這<b>不代表一定是認知功能障礙</b>，但建議和獸醫師討論。</p>${li(c)}<h4>接下來可以怎麼做？</h4>${li(['檢查<a class="in" href="/hyperthyroid/">甲狀腺</a>、腎臟、血糖和<b>血壓</b>。這些疾病也常讓老貓半夜嚎叫或亂尿。','檢查關節、牙齒疼痛，以及視力和聽力。','把半夜嚎叫或走動的樣子錄下來。'])}`
+   :'<h3>目前沒有勾選到改變</h3><p>10 歲以上的貓咪，建議每次健康檢查時再填一次，並和以前比較。</p>';
+  return show(warn+h,`【貓咪行為改變勾選】${day}\n${c.length?c.map(x=>'・'+x).join('\n'):'沒有勾選到改變'}${rt}\n（毛路同行症狀勾選表，未計分，非診斷）`)}
+ const v=[],miss=[];for(let i=1;i<=17;i++){const x=f.elements['c'+i].value;$('cq'+i).classList.toggle('miss',x==='');if(x==='')miss.push(i);v[i]=Number(x)}
+ if(miss.length&&!rf.length)return bad(`還有 ${miss.length} 題沒有回答：第 ${miss.join('、')} 題。`,$('cq'+miss[0]));
+ if(miss.length)return show(warn+'<p>題目還沒填完，沒有計算分數。請先處理上面的狀況。</p>',`【狗狗行為篩檢】${day}\n題目未填完，未計分${rt}`);
+ const s=DOM.map(([n,a,b,m])=>{let t=0;for(let i=a;i<=b;i++)t+=v[i];return[n,t*m,(b-a+1)*5*m]}),T=s.reduce((a,x)=>a+x[1],0),k=LV.findIndex(x=>T<=x[1]);
+ const pos=Math.min(96,Math.max(4,(T+.5)/96*100));
+ show(warn+`<h3>總分 ${T} 分：${LV[k][2]}</h3><div class="mt" aria-hidden="true">${LV.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}<em style="left:${pos}%">${T}</em></div><p class="note">由左到右：0–7 正常老化、8–23 輕度、24–44 中度、45–95 重度</p><p><b>這是篩檢結果，不是診斷。</b>要先排除疼痛、感官退化和其他疾病，才能確定是不是認知功能障礙。</p><h4>各部分的分數</h4>${s.map(([n,x,m])=>`<div class="br"><span>${n}</span><i><u style="width:${x/m*100}%"></u></i><b>${x} / ${m}</b></div>`).join('')}<h4>接下來可以怎麼做？</h4>${li(NEXT[k])}<p>治療後請由<b>同一位家人</b>再填一次，比較分數的變化。</p>`,
+ `【狗狗認知功能篩檢 CADES】${day}\n總分 ${T} / 95：${LV[k][2]}\n${s.map(x=>`${x[0]} ${x[1]} / ${x[2]}`).join('\n')}${rt}\n（毛路同行中文改寫版，篩檢用，非診斷）`);
+});
+f.addEventListener('reset',()=>{clear();setTimeout(()=>{sync();f.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'))})});
+f.addEventListener('input',e=>{clear();sync();const q=e.target.closest('.q');if(q)q.classList.remove('miss')});
+sync();
+}
+</script>
+
+<script defer src="/assets/share.js"></script>
+</body>
+</html>

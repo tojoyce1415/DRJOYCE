@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>狗狗慢性腸病（CIE）症狀計分｜毛路同行</title>
+<meta name="robots" content="noindex,nofollow"><!-- 可用網址開啟，但不給搜尋引擎收錄：正式公開時移除這一行 -->
+<meta name="description" content="狗狗慢性發炎性腸病症狀計分：CIBDAI、CCECAI 自動算分，可以存紀錄比較治療前後。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="狗狗慢性腸病（CIE）症狀計分｜毛路同行">
+<meta property="og:description" content="狗狗慢性發炎性腸病症狀計分：CIBDAI、CCECAI 自動算分，可以存紀錄比較治療前後。">
+<meta property="og:image" content="https://drjoyce.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+/* 餵食管頁 */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.tube{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tube img{width:100%;height:auto;display:block}
+.tube .body{padding:16px 20px 20px}
+.tube h3{margin:0 0 4px;font-size:21px}
+.tube .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.pro,.con{border-radius:12px;padding:10px 14px;margin-top:10px}
+.pro{background:var(--g2)}.con{background:var(--warn)}
+.pro b,.con b{display:block;margin-bottom:2px}.pro b{color:var(--g)}.con b{color:light-dark(#b45f06,#f0a54a)}
+.pro ul,.con ul{margin:0;padding-left:1.2em}
+.video{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid #e0393e;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-top:12px}
+.video.read{border-left-color:var(--g)}.video.read .play{background:var(--g2)}
+.video.story{border-left-color:#e07a8f}.video.story .play{background:#fdeef1}
+.video:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.video .play{flex:none;width:52px;height:52px;border-radius:50%;background:#e0393e;color:#fff;display:grid;place-items:center;font-size:22px}
+.video b{display:block;font-size:17px}.video small{color:var(--mute)}
+.photos{display:grid;grid-template-columns:minmax(0,75fr) minmax(0,133fr);gap:16px;align-items:start}
+@media(max-width:640px){.photos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+.cx{margin-top:10px;background:light-dark(#f1e4f5,#2f2436);border-radius:12px;padding:12px 14px}.cx>b{display:block;margin-bottom:4px;color:light-dark(#9a5aa3,#d7aee0)}.cx p{margin:0;font-size:15px}
+
+.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}
+footer .cta{display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid var(--g);border-radius:99px;color:var(--g);font-size:15px;font-weight:700;text-decoration:none}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child>*{border-bottom:0}.tbl thead th{background:var(--g2);color:var(--g)}
+.tbl ul{padding-left:1.2em;margin:0}.tbl li{margin:.2em 0}.tbl tbody th{width:19%}
+@media(max-width:700px){.tbl.stack thead{display:none}.tbl.stack tr,.tbl.stack th,.tbl.stack td{display:block;width:100%}.tbl.stack tbody th{background:var(--g2);color:var(--g);border-bottom:0}.tbl.stack tr:last-child>*:not(:last-child){border-bottom:1px solid var(--line)}.tbl.stack td::before{content:attr(data-t);display:block;font-weight:700;color:var(--g);font-size:14px}}
+
+.nar{max-width:880px}.sp2{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;margin-right:6px;white-space:nowrap}.sp2.cat{background:#fbe9ef;color:#b0486a}
+a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.hide{display:none!important}.h3b{font-size:clamp(20px,2.6vw,26px);margin-top:1.6em}.alert ul{margin:.3em 0 0;padding-left:1.3em}.tbl.num tbody th{width:auto}
+.back{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}.back a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--g);border-radius:12px;color:var(--g);font-weight:700;text-decoration:none}
+@media(max-width:700px){.tbl.ct td{display:flex;gap:10px;border-bottom:0!important;padding:5px 14px}.tbl.ct td::before{flex:none;width:2.6em}}
+
+.sw{display:flex;gap:8px;margin:14px 0}.sw button,.opt label,.act button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;cursor:pointer}
+.sw button{flex:1;font-weight:700}.sw button[aria-pressed=true]{background:var(--g);color:light-dark(#fff,#10200a);border-color:var(--g)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}.q legend{float:left;width:100%;font-weight:700;margin-bottom:8px}.q .opt{clear:both}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt label{display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:15px;line-height:1.4}.opt input{accent-color:var(--g);width:18px;height:18px;flex:none;margin:0}
+.opt label:has(:checked){background:var(--g2);border-color:var(--g)}.opt label:focus-within{outline:2px solid var(--g);outline-offset:1px}
+.opt i{font-style:normal;font-weight:700;color:var(--g)}
+.wt{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px;clear:both;font-size:15px}.wt label{flex:1 1 130px}.wt input,.act input{display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.vet>summary{cursor:pointer;font-weight:700;color:var(--g);padding:12px 4px;min-height:44px}
+.res{position:sticky;top:12px;background:var(--card);border:2px solid var(--g);border-radius:16px;padding:16px 18px}
+.num{font-size:46px;font-weight:700;line-height:1.1;color:var(--g)}.num small{font-size:16px;color:var(--mute);font-weight:400}
+.res p{margin:.4em 0}.res .bad{color:var(--red);font-weight:700}
+.act{display:grid;gap:8px;margin-top:10px}.act button{font-weight:700}.act .pri{background:var(--g);color:light-dark(#fff,#10200a);border-color:var(--g)}
+.log td button{border:0;background:none;color:var(--red);font:inherit;min-height:44px;cursor:pointer}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>狗狗慢性腸病（CIE）症狀計分</b><span class="sps"><span class="sp">狗</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<main><section class="band"><div class="wrap nar">
+<h2>狗狗慢性腸病（CIE）症狀計分</h2>
+<p class="lead">把最近的症狀換成分數，<b>和牠自己以前的分數比較</b>，就能看出治療有沒有進步。請用<b>最近 1 週</b>的整體狀況來選，不要只看今天。</p>
+<div class="act" style="justify-content:end;margin:0 0 12px"><button type="button" id="sclr" style="padding:0 22px;border:2px solid var(--g);color:var(--g)">一鍵清除</button></div>
+<div class="tool"><form id="sform"></form>
+<div class="res" id="sres"><div id="sout" aria-live="polite"></div>
+<div class="act"><label>日期<input type="date" id="sdate"></label><button type="button" class="pri" id="ssave">存成一筆紀錄</button><button type="button" id="scopy">複製結果給獸醫師</button><button type="button" id="sreset">一鍵清除</button><span id="smsg" role="status" style="font-size:14px;color:var(--mute)"></span></div></div></div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>分數低不代表不用看獸醫師</b><br>這個工具<b>不能診斷疾病</b>，也不能取代檢查。出現大量血便或黑便、一直嘔吐、非常虛弱、肚子變大或四肢水腫、突然喘或呼吸困難、完全不吃時，不論幾分都請立刻就醫。<b>不要依分數自行調整藥物。</b></div>
+<h3>我的紀錄</h3><div id="slog"></div>
+<p style="font-size:14px;color:var(--mute)">紀錄只存在這台裝置的瀏覽器裡，不會上傳；換手機或清除瀏覽資料就會消失，重要結果請複製保存。</p>
+<h3 class="h3b">計分表格</h3><div id="stables"></div>
+<h3>分數怎麼看？</h3>
+<table class="tbl stack"><thead><tr><th scope="col">總分</th><th scope="col">CIBDAI（滿分 18）</th><th scope="col">CCECAI（滿分 27）</th></tr></thead><tbody>
+<tr><th scope="row">0–3 分</th><td data-t="CIBDAI">症狀不明顯</td><td data-t="CCECAI">症狀不明顯</td></tr>
+<tr><th scope="row">4–5 分</th><td data-t="CIBDAI">輕度</td><td data-t="CCECAI">輕度</td></tr>
+<tr><th scope="row">6–8 分</th><td data-t="CIBDAI">中度</td><td data-t="CCECAI">中度</td></tr>
+<tr><th scope="row">9–11 分</th><td data-t="CIBDAI">重度（9 分以上都是）</td><td data-t="CCECAI">重度</td></tr>
+<tr><th scope="row">12 分以上</th><td data-t="CIBDAI">重度</td><td data-t="CCECAI">非常嚴重</td></tr></tbody></table>
+<ul><li><b>CIBDAI</b> 是 6 項在家就能觀察的症狀；由獸醫師加上白蛋白、腹水或水腫、搔癢，就是 <b>CCECAI</b>。<sup class="ref">[1,2]</sup></li>
+<li><b>治療反應</b>：和治療前相比，分數下降<b>超過 75%</b> 是緩解、<b>25–75%</b> 是部分反應、<b>少於 25%</b> 是沒有反應。<sup class="ref">[3]</sup></li>
+<li>研究發現不同人評分會有落差，<b>建議每次由同一個人評分</b>。<sup class="ref">[1]</sup></li></ul>
+<div class="refs">參考文獻<ol><li>Maufras T, Méric T, Darnis E, et al. Towards a better understanding of clinical disease activity scores in dogs with chronic enteropathies. Vet Q. 2025;45(1):2573447.</li><li>Jergens AE, Simpson KW. Inflammatory bowel disease in veterinary medicine. Front Biosci (Elite Ed). 2012;E4:1404-1419.</li><li>Heilmann RM, Jergens AE, Kathrani A, et al. ACVIM-endorsed statement: consensus statement and systematic review on guidelines for the diagnosis and treatment of chronic inflammatory enteropathy in dogs. J Vet Intern Med. 2026;40(1):aalaf017.</li></ol></div>
+<p class="back"><a href="/owner-tools/">看其他飼主小工具 →</a></p>
+</div></section></main>
+<footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<script>
+{
+const D=['正常','稍微下降','明顯下降','嚴重下降'],W=['沒有下降','輕度，少於 5%','中度，5–10%','重度，超過 10%'],V=['沒有，或每週不到 1 次','每週 1 次','每週 2–3 次','每週超過 3 次'];
+const S={dog:{n:'狗狗',q:[['att','精神、活動力',D],['app','食慾',D],['vom','嘔吐',V],['con','便便軟硬',['正常','稍微軟','很軟、不成形','水便']],['frq','排便次數',['正常','稍多（每天 2–3 次），或有血、黏液','明顯增加（每天 4–5 次）','非常多（每天超過 5 次）']],['wt','體重下降',W]],
+ v:[['alb','白蛋白（抽血）',['2.0 g/dL 以上','1.5–1.99 g/dL','1.2–1.49 g/dL','低於 1.2 g/dL']],['asc','腹水、四肢水腫',['沒有','輕度','中度','重度，或有胸水']],['pru','搔癢',['不會癢','偶爾癢','經常癢，但睡覺時不會','會癢到醒來']]]},
+cat:{n:'貓咪',q:[['att','精神、活動力',D],['app','食慾',D],['vom','嘔吐',V],['con','拉肚子',['正常','稍微軟','很軟、不成形','水便']],['wt','體重下降',W]],
+ v:[['tp','血清總蛋白',['正常','升高']],['alt','ALT 或 ALP',['正常','升高']],['phos','血磷',['正常','降低']],['endo','內視鏡病灶',['沒有','有']]]}};
+const $=i=>document.getElementById(i),K='cie-score-dog-v1';
+const SP='dog';
+let st={sp:SP,a:{dog:{},cat:{}},w:{dog:{},cat:{}},log:[]};
+try{const o=JSON.parse(localStorage.getItem(K));if(o&&o.a)st=Object.assign(st,o,{sp:SP})}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(st));return true}catch(e){return false}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const field=(q)=>`<fieldset class="q" style="border:1px solid var(--line)"><legend>${q[1]}</legend>${q[0]==='wt'?`<div class="wt"><label>生病前體重（kg）<input type="number" inputmode="decimal" step="0.01" min="0" id="w0"></label><label>現在體重（kg）<input type="number" inputmode="decimal" step="0.01" min="0" id="w1"></label><span id="wmsg" style="flex:1 1 100%;color:var(--mute)">不確定下降多少？填體重會自動幫你選。</span></div>`:''}<div class="opt">${q[2].map((t,i)=>`<label><input type="radio" name="${q[0]}" id="${q[0]}-${i}" value="${i}"><span><i>${i}</i> ${t}</span></label>`).join('')}</div></fieldset>`;
+function calc(sp,a){const s=S[sp],done=s.q.filter(q=>a[q[0]]!=null).length,vd=s.v.filter(q=>a[q[0]]!=null).length;
+ const base=s.q.reduce((t,q)=>t+(a[q[0]]||0),0),ex=s.v.reduce((t,q)=>t+(a[q[0]]||0),0),full=vd===s.v.length;
+ const r={ok:done===s.q.length,left:s.q.length-done,vd,full,base,vleft:s.v.length-vd};
+ if(sp==='dog'){r.name=full?'CCECAI':'CIBDAI';r.score=full?base+ex:base;r.max=full?27:18;r.lv=r.score<=3?'症狀不明顯':r.score<=5?'輕度':r.score<=8?'中度':full&&r.score>=12?'非常嚴重':'重度'}
+ else{r.name=full?'FCEAI':'症狀分數（FCEAI 的症狀部分）';r.score=full?base+ex:base;r.max=full?19:15;r.lv=''}
+ return r}
+const cmp=(r,sp)=>{const f=st.log.filter(x=>x.sp===sp&&x.name===r.name).sort((x,y)=>x.d<y.d?-1:1)[0];if(!f||!f.score)return null;return{f,p:Math.round((f.score-r.score)/f.score*1000)/10}};
+const word=(p,sp)=>(p>0?`下降 ${p}%`:p<0?`上升 ${-p}%`:'沒有變化')+(sp==='dog'?`（${p>75?'緩解':p>=25?'部分反應':'沒有明顯反應'}）`:'');
+function text(){const a=st.a[st.sp],r=calc(st.sp,a),s=S[st.sp];return `【${s.n} CIE 症狀計分】${$('sdate').value||today()}\n${r.name}：${r.score} / ${r.max}${r.lv?'（'+r.lv+'）':''}\n`+s.q.concat(s.v).filter(q=>a[q[0]]!=null).map(q=>`${q[1]}：${a[q[0]]} 分（${q[2][a[q[0]]]}）`).join('\n')}
+function out(){const sp=st.sp,a=st.a[sp],r=calc(sp,a);
+ if(!r.ok){$('sout').innerHTML=`<b>還有 ${r.left} 題</b><p>選完上面的症狀，就會自動算出分數。</p>`}
+ else{const c=cmp(r,sp);$('sout').innerHTML=`<b>${r.name}</b><div class="num">${r.score} <small>/ ${r.max} 分</small></div>${r.lv?`<p>程度：<b>${r.lv}</b></p>`:'<p>請看分數的變化，不分輕重度。</p>'}${r.vd&&!r.full?`<p style="font-size:14px;color:var(--mute)">檢查項目還有 ${r.vleft} 題沒選，先不列入計算。</p>`:''}${c?`<p>和第一筆紀錄（${c.f.d}，${c.f.score} 分）相比：<b>${word(c.p,sp)}</b></p>`:''}`}
+ const red=[];if(a.app===3)red.push(sp==='cat'?'幾乎不吃東西（貓咪超過 24 小時沒吃，請盡快就醫）':'幾乎不吃東西');if(a.att===3)red.push('精神很差');if(a.vom===3)red.push('頻繁嘔吐');if(a.con===3)red.push('水便');if(a.wt===3)red.push('體重明顯下降');if(sp==='dog'&&a.asc>0)red.push('腹水或水腫');if(sp==='dog'&&a.alb>0)red.push('白蛋白偏低');
+ if(red.length)$('sout').innerHTML+=`<p class="bad">有需要注意的狀況：${red.join('、')}。不論總分多少，請盡快聯絡獸醫師。</p>`;
+ $('ssave').disabled=$('scopy').disabled=!r.ok;for(const b of[$('ssave'),$('scopy')])b.style.opacity=r.ok?1:.45}
+function weight(){const w=st.w[st.sp],m=$('wmsg');if(!(w.w0>0&&w.w1>0)){m.textContent='不確定下降多少？填體重會自動幫你選。';return}
+ const p=(w.w0-w.w1)/w.w0*100,s=p<=0?0:p<5?1:p<=10?2:3;st.a[st.sp].wt=s;$('wt-'+s).checked=true;m.textContent=p>0?`下降約 ${p.toFixed(1)}%，已選 ${s} 分。`:'體重沒有下降，已選 0 分。'}
+function form(){const s=S[st.sp],a=st.a[st.sp];$('sform').innerHTML=s.q.map(field).join('')+`<details class="vet" id="svet"${s.v.some(q=>a[q[0]]!=null)?' open':''}><summary>獸醫師檢查項目（有檢查報告再填，全部填完才計入）</summary>${s.v.map(field).join('')}</details>`;
+ for(const q of s.q.concat(s.v))if(a[q[0]]!=null)$(q[0]+'-'+a[q[0]]).checked=true;
+ for(const k of['w0','w1'])if(st.w[st.sp][k])$(k).value=st.w[st.sp][k];out()}
+function log(){const L=st.log.map((x,i)=>[x,i]).sort((p,q)=>p[0].d<q[0].d?1:-1);
+ $('slog').innerHTML=L.length?`<table class="tbl stack log"><thead><tr><th scope="col">日期</th><th scope="col">分數</th><th scope="col">操作</th></tr></thead><tbody>${L.map(([x,i])=>`<tr><th scope="row"></th><td data-t="分數"></td><td data-t="操作"><button type="button" data-i="${i}">刪除</button></td></tr>`).join('')}</tbody></table>`:'<p>還沒有紀錄。第一筆建議在治療開始前就先存下來，之後才能比較。</p>';
+ [...$('slog').querySelectorAll('tbody tr')].forEach((t,k)=>{const x=L[k][0];t.cells[0].textContent=x.d;t.cells[1].textContent=`${x.name} ${x.score} / ${x.max}${x.lv?'（'+x.lv+'）':''}`})}
+$('sform').addEventListener('change',e=>{const t=e.target;if(t.type==='radio')st.a[st.sp][t.name]=+t.value;out();keep()});
+$('sform').addEventListener('input',e=>{const t=e.target;if(t.id==='w0'||t.id==='w1'){st.w[st.sp][t.id]=parseFloat(t.value)||null;weight();out();keep()}});
+$('sform').addEventListener('submit',e=>e.preventDefault());
+$('ssave').addEventListener('click',()=>{const r=calc(st.sp,st.a[st.sp]);if(!r.ok)return;st.log.push({d:$('sdate').value||today(),sp:st.sp,name:r.name,score:r.score,max:r.max,lv:r.lv});const k=keep();log();out();$('smsg').textContent=k?'已存成一筆紀錄。':'這個瀏覽器不能保存，關掉頁面後紀錄會消失，請先複製結果。'});
+$('scopy').addEventListener('click',()=>{const t=text(),f=()=>{$('smsg').textContent='沒辦法自動複製，請截圖保存。'};try{navigator.clipboard.writeText(t).then(()=>{$('smsg').textContent='已複製，可以貼給獸醫師。'},f)}catch(e){f()}});
+for(const b of ['sreset','sclr'])$(b).addEventListener('click',()=>{st.a[st.sp]={};st.w[st.sp]={};form();keep();$('smsg').textContent='已清空，紀錄還在。'});
+$('slog').addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null){st.log.splice(+i,1);keep();log();out()}});
+$('stables').innerHTML=[SP].map(k=>{const s=S[k],four=s.q.concat(k==='dog'?s.v:[]);return `<h3>${k==='dog'?'CIBDAI（前 6 項）與 CCECAI（全部 9 項）':'FCEAI'}</h3><table class="tbl stack ct"><thead><tr><th scope="col">項目</th>${[0,1,2,3].map(i=>`<th scope="col">${i} 分</th>`).join('')}</tr></thead><tbody>${four.map(q=>`<tr><th scope="row">${q[1]}</th>${q[2].map((t,i)=>`<td data-t="${i} 分">${t}</td>`).join('')}</tr>`).join('')}</tbody></table>`+(k==='cat'?`<table class="tbl stack"><thead><tr><th scope="col">檢查項目</th><th scope="col">0 分</th><th scope="col">1 分</th></tr></thead><tbody>${s.v.map(q=>`<tr><th scope="row">${q[1]}</th>${q[2].map((t,i)=>`<td data-t="${i} 分">${t}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'')}).join('');
+$('sdate').value=today();form();log();
+}
+</script>
+<script defer src="/assets/share.js"></script>
+</body>
+</html>

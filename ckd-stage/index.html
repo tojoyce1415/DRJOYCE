@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慢性腎病分級小工具｜毛路同行</title>
+<meta name="robots" content="noindex,nofollow"><!-- 可用網址開啟，但不給搜尋引擎收錄：正式公開時移除這一行 -->
+<meta name="description" content="輸入肌酸酐、SDMA 等數值，了解狗貓慢性腎病大概的 IRIS 2026 分期與照顧重點。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="慢性腎病分級小工具｜毛路同行">
+<meta property="og:description" content="輸入肌酸酐、SDMA 等數值，了解狗貓慢性腎病大概的 IRIS 2026 分期與照顧重點。">
+<meta property="og:image" content="https://drjoyce.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+/* 餵食管頁 */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.tube{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tube img{width:100%;height:auto;display:block}
+.tube .body{padding:16px 20px 20px}
+.tube h3{margin:0 0 4px;font-size:21px}
+.tube .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.pro,.con{border-radius:12px;padding:10px 14px;margin-top:10px}
+.pro{background:var(--g2)}.con{background:var(--warn)}
+.pro b,.con b{display:block;margin-bottom:2px}.pro b{color:var(--g)}.con b{color:light-dark(#b45f06,#f0a54a)}
+.pro ul,.con ul{margin:0;padding-left:1.2em}
+.video{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid #e0393e;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-top:12px}
+.video.read{border-left-color:var(--g)}.video.read .play{background:var(--g2)}
+.video.story{border-left-color:#e07a8f}.video.story .play{background:#fdeef1}
+.video:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.video .play{flex:none;width:52px;height:52px;border-radius:50%;background:#e0393e;color:#fff;display:grid;place-items:center;font-size:22px}
+.video b{display:block;font-size:17px}.video small{color:var(--mute)}
+.photos{display:grid;grid-template-columns:minmax(0,75fr) minmax(0,133fr);gap:16px;align-items:start}
+@media(max-width:640px){.photos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.2;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.07}}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+.cx{margin-top:10px;background:light-dark(#f1e4f5,#2f2436);border-radius:12px;padding:12px 14px}.cx>b{display:block;margin-bottom:4px;color:light-dark(#9a5aa3,#d7aee0)}.cx p{margin:0;font-size:15px}
+
+.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}
+footer .cta{display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid var(--g);border-radius:99px;color:var(--g);font-size:15px;font-weight:700;text-decoration:none}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child>*{border-bottom:0}.tbl thead th{background:var(--g2);color:var(--g)}
+.tbl ul{padding-left:1.2em;margin:0}.tbl li{margin:.2em 0}.tbl tbody th{width:19%}
+@media(max-width:700px){.tbl.stack thead{display:none}.tbl.stack tr,.tbl.stack th,.tbl.stack td{display:block;width:100%}.tbl.stack tbody th{background:var(--g2);color:var(--g);border-bottom:0}.tbl.stack tr:last-child>*:not(:last-child){border-bottom:1px solid var(--line)}.tbl.stack td::before{content:attr(data-t);display:block;font-weight:700;color:var(--g);font-size:14px}}
+
+.nar{max-width:880px}.sp2{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;margin-right:6px;white-space:nowrap}.sp2.cat{background:#fbe9ef;color:#b0486a}
+a.in,.ln{color:var(--g);font-weight:700}.note{font-size:14px;color:var(--mute)}.hide{display:none!important}.h3b{font-size:clamp(20px,2.6vw,26px);margin-top:1.6em}.alert ul{margin:.3em 0 0;padding-left:1.3em}.tbl.num tbody th{width:auto}
+.back{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}.back a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--g);border-radius:12px;color:var(--g);font-weight:700;text-decoration:none}
+@media(max-width:700px){.tbl.ct td{display:flex;gap:10px;border-bottom:0!important;padding:5px 14px}.tbl.ct td::before{flex:none;width:2.6em}}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(12px,3vw,26px);margin:14px 0}.tool fieldset{border:0;padding:0;margin:0 0 14px}.tool legend{font-weight:700;padding:0;margin-bottom:8px;line-height:1.5}
+.pick{display:flex;gap:10px}.pick label,.fq label{flex:1 1 0;position:relative}.pick input,.fq input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span,.fq span{display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line);border-radius:12px;font-weight:700}.pick span{min-height:50px;font-size:17px}
+.pick input:checked+span,.fq input:checked+span{border-color:var(--g);background:var(--g2);color:var(--g);font-weight:700}.pick input:focus-visible+span,.fq input:focus-visible+span,.btns button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btns button{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:light-dark(#fff,#141a13);cursor:pointer}.btns button.w{background:none;color:var(--g)}
+.err{color:var(--red);font-weight:700}.rs{border:2px solid var(--g);border-radius:16px;background:var(--card);padding:18px clamp(14px,3vw,26px);margin:16px 0;scroll-margin-top:12px;outline:0}.rs h3{margin:0;font-size:24px;color:var(--g)}.rs h4{margin:1.1em 0 .3em;font-size:17px;color:var(--g)}.rs ul{padding-left:1.2em;margin:.3em 0}.rs .hot{color:var(--red);font-weight:700}
+.tool legend{color:var(--g)}.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.f label{display:block;font-weight:500;font-size:15px;margin-bottom:4px}.f div{display:flex;gap:6px}.f input,.f select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:8px 12px;width:100%}.f select{width:auto;flex:none}.f input:focus-visible,.f select:focus-visible{outline:2px solid var(--g)}.hint{font-size:13px;line-height:1.55;color:var(--mute);margin:5px 0 0}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>慢性腎病分級小工具</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<main><section class="band"><div class="wrap nar">
+<h2>慢性腎病分級小工具</h2>
+<p class="lead">輸入檢查報告上的數值，了解大概的 IRIS 分期，以及接下來可以和獸醫師討論的照顧重點。<sup class="ref">[1,2,3]</sup></p>
+<div class="tip"><img class="emo-ic" src="/assets/icons/bulb.svg" width="64" height="64" alt=""><b>使用前請先確認</b><br>適用於<b>已由獸醫師確認為慢性腎病</b>，而且<b>水分充足、狀況穩定</b>的狗貓。脫水、急性生病、泌尿道阻塞或住院中的數值，不能用來分期。</div>
+<form class="tool" id="kf" novalidate>
+<div class="btns" style="margin:0 0 14px;justify-content:flex-end"><button type="reset" class="w">一鍵清除</button></div>
+<fieldset><legend>1. 毛孩是？</legend><div class="pick"><label><input type="radio" name="sp" id="ksp-dog" value="dog"><span>狗</span></label><label><input type="radio" name="sp" id="ksp-cat" value="cat"><span>貓</span></label></div></fieldset>
+<fieldset><legend>2. 腎臟數值（至少填一項）</legend><div class="fs"><div class="f"><label for="kcr">肌酸酐 CREA</label><div><input id="kcr" aria-describedby="kcrh" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 2.1"><select id="kcru" aria-label="肌酸酐 CREA單位"><option>mg/dL</option><option>µmol/L</option></select></div><p class="hint" id="kcrh"><b>肌肉量過少</b>的毛孩，肌酸酐可能偏低，而<b>低估腎病</b>的程度，建議一起看 SDMA。</p></div><div class="f"><label for="ksd">SDMA (µg/dL)</label><div><input id="ksd" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 20"></div></div></div></fieldset>
+<fieldset><legend>3. 其他數值（有就填）</legend><div class="fs"><div class="f"><label for="kph">血磷 PHOS</label><div><input id="kph" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 4.8"><select id="kphu" aria-label="血磷 PHOS單位"><option>mg/dL</option><option>mmol/L</option></select></div></div><div class="f"><label for="kup">尿蛋白／肌酸酐比 UPC</label><div><select id="kups" aria-label="UPC 符號：等於、小於或大於"><option value="=">＝</option><option value="&lt;">＜</option><option value="&gt;">＞</option></select><input id="kup" aria-describedby="kuph" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 0.3"></div><p class="hint" id="kuph">報告寫「&lt;0.2」時，左邊選「＜」，再輸入 0.2。</p></div><div class="f"><label for="kbp">收縮壓 (mmHg)</label><div><input id="kbp" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 150"></div></div><div class="f"><label for="kht">血容比 HCT／PCV (%)</label><div><input id="kht" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 32"></div></div></div></fieldset>
+<p class="err" id="kerr" role="alert" hidden></p>
+<div class="btns"><button type="submit">看分期與建議</button><button type="reset" class="w">一鍵清除</button></div>
+</form>
+<div id="kout" aria-live="polite"></div>
+<div class="alert"><img class="emo-ic" src="/assets/icons/siren.svg" width="64" height="64" alt=""><b>出現這些狀況請立刻就醫，不要等分期結果</b><br>完全不吃不喝、持續嘔吐、尿很少或尿不出來、非常虛弱、抽搐、突然看不見或瞳孔放大。</div>
+<h3>各期的數值範圍<sup class="ref">[3]</sup></h3>
+<table class="tbl num"><thead><tr><th scope="col">分期</th><th scope="col">肌酸酐 (mg/dL)</th><th scope="col">SDMA (µg/dL)</th></tr></thead><tbody>
+<tr><th scope="row">第 1 期</th><td>狗 &lt;1.4<br>貓 &lt;1.6</td><td>狗、貓 &lt;18</td></tr>
+<tr><th scope="row">第 2 期</th><td>狗 1.4–2.8<br>貓 1.6–2.8</td><td>狗 18–35<br>貓 18–25</td></tr>
+<tr><th scope="row">第 3 期</th><td>狗、貓 2.9–5.0</td><td>狗 36–54<br>貓 26–38</td></tr>
+<tr><th scope="row">第 4 期</th><td>狗、貓 &gt;5.0</td><td>狗 &gt;54<br>貓 &gt;38</td></tr></tbody></table>
+<p class="note">採用國際腎臟權益協會（IRIS）2026 年的標準，至少要兩次結果一致才能確定期別。不同檢驗方法可能有差異，請由獸醫師判讀。</p>
+<p class="note">輸入的數值只在您的手機或電腦上計算，不會儲存或上傳。結果是衛教參考，<b>不能取代獸醫師的診斷</b>，也不要依結果自行用藥或停藥。</p>
+<div class="refs">參考文獻<ol><li>International Renal Interest Society (IRIS). Treatment Recommendations for CKD in Dogs (2026).</li><li>International Renal Interest Society (IRIS). Treatment Recommendations for CKD in Cats (2026).</li><li>International Renal Interest Society (IRIS). Pocket Guide to CKD: Diagnosing, Staging, and Treating Chronic Kidney Disease in Dogs and Cats. 2026.</li><li>Schauf S, Coltherd JC, Atwal J, et al. Clinical progression of cats with early-stage chronic kidney disease fed diets with varying protein and phosphorus contents and calcium to phosphorus ratios. J Vet Intern Med. 2021;35(6):2797-2811.</li><li>Gibeley M, Linder DE. What treats can I give my dog with kidney disease? Tufts Petfoodology. 2018.</li></ol></div>
+<p class="back"><a href="/owner-tools/">看其他飼主小工具 →</a></p>
+</div></section></main>
+<footer><a class="cta" href="/contact/">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<script>
+{
+// 慢性腎病分級小工具（IRIS 2026）
+const $=i=>document.getElementById(i),f=$('kf'),out=$('kout'),err=$('kerr');
+const T={dog:{n:'狗狗',cr:[1.4,2.8,5],sd:[18,35,54],upc:.5,ph:[null,4.6,5,6],ht:[30,35]},cat:{n:'貓咪',cr:[1.6,2.8,5],sd:[18,25,38],upc:.4,ph:[null,4.5,5,6],ht:[25,28]}};
+const st=(v,c)=>v<c[0]?1:v<=c[1]?2:v<=c[2]?3:4;
+const num=i=>{const e=$(i);if(e.validity.badInput)return NaN;return e.value.trim()===''?null:Number(e.value)};
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const snack='<b>零食不超過一天總熱量的 10%</b>，避免高磷、高鈉、高蛋白零食，例如肉類、肉乾、牛皮骨、豬耳朵、骨頭、起司和內臟。<sup class="ref">[5]</sup>';
+const care={1:['找出並治療可以處理的原因，停用可能傷腎的藥物','腎臟處方飲食不一定需要；有蛋白尿時再使用','鼓勵喝水、多給濕食，定期追蹤數值變化'],
+2:['可以和獸醫師討論是否開始腎臟處方飲食，依血磷、血鈣和蛋白尿決定','控制血磷；飲食調整後仍偏高，再討論磷結合劑','留意體重、肌肉和喝水量的變化'],
+3:['建議使用腎臟處方飲食','控制血磷，必要時和食物一起給磷結合劑','處理噁心、食慾差；脫水時輸液','檢查血鉀、酸鹼值和貧血'],
+4:['建議使用腎臟處方飲食，但以吃得下、吃得夠為優先','積極控制噁心、血磷、貧血、脫水和酸鹼異常','吃不夠時討論<a class="in" href="/feeding-tube/">餵食管</a>，也可以討論透析','和獸醫師一起定期評估<a class="in" href="/quality-of-life/">生活品質</a>']};
+f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML='';
+ const bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})};
+ const sp=f.elements.sp.value;if(!sp)return bad('請先選擇狗或貓。');
+ let cr=num('kcr'),sd=num('ksd'),ph=num('kph'),up=num('kup'),bp=num('kbp'),ht=num('kht');
+ if([cr,sd,ph,up,bp,ht].some(v=>v!==null&&(Number.isNaN(v)||v<0)))return bad('請輸入正確的數字，不要包含文字或符號。');
+ if(cr===null&&sd===null)return bad('請至少輸入肌酸酐或 SDMA 其中一項。');
+ if(cr!==null&&$('kcru').value!=='mg/dL')cr/=88.4;
+ if(ph!==null&&$('kphu').value!=='mg/dL')ph*=3.097;
+ if(cr!==null){cr=Math.round(cr*10)/10;if(cr<.1||cr>30)return bad('肌酸酐數值看起來不合理，請確認單位是 mg/dL 還是 µmol/L。')}
+ if(sd!==null&&(sd<1||sd>200))return bad('SDMA 數值看起來不合理，請再確認一次。');
+ if(ph!==null){ph=Math.round(ph*10)/10;if(ph<.5||ph>40)return bad('血磷數值看起來不合理，請確認單位是 mg/dL 還是 mmol/L。')}
+ if(up!==null&&up>50)return bad('UPC 數值看起來不合理，請再確認一次。');
+ if(bp!==null&&(bp<40||bp>350))return bad('收縮壓數值看起來不合理，請再確認一次。');
+ if(ht!==null&&(ht<3||ht>80))return bad('血容比請輸入百分比，例如 32。');
+ const t=T[sp],a=cr===null?0:st(cr,t.cr),b=sd===null?0:st(Math.round(sd),t.sd),s=Math.max(a,b),h=[];
+ h.push(`<h3>${t.n}：${s===1?'數值落在第 1 期的範圍':'參考分期為第 '+s+' 期'}</h3>`);
+ h.push(`<p>${[a?`肌酸酐 ${cr} mg/dL（第 ${a} 期範圍）`:'',b?`SDMA ${sd} µg/dL（第 ${b} 期範圍）`:''].filter(Boolean).join('、')}</p>`);
+ if(s===1)h.push('<p><b>這不代表一定有慢性腎病。</b>第 1 期的腎指數通常還正常，要有持續的尿比重偏低、蛋白尿或影像異常等證據，才能診斷。</p>');
+ if(a&&b&&a!==b)h.push(`<p><b>兩項指標的期別不同</b>，這裡先用較高的期別提供建議。可能和肌肉量或水分有關，建議 2–4 週後複驗，再由獸醫師確認。</p>`);
+ if(a)h.push('<p><b>肌肉量過少</b>的毛孩，肌酸酐可能偏低，實際期別可能更高。</p>');
+ if(!a||!b)h.push(`<p>建議補驗<b>${a?'SDMA':'肌酸酐'}</b>，兩項一起看比較準確。</p>`);
+ if(s===4)h.push('<p class="hot">第 4 期的數值很高，請盡快和獸醫師確認。如果是最近突然升高，或正在嘔吐、不吃、尿很少，請立刻就醫。</p>');
+ h.push('<h4>這個期別的照顧重點</h4>'+li([...care[s],snack+(sp==='cat'?'貓肉泥條也含磷，要一起算進去。':'')]));
+ const p=[];
+ if(ph===null)p.push(s===1?'尚未輸入。第 1 期沒有另訂血磷目標，仍建議一起追蹤。':`尚未輸入。這個期別的控制目標是 <b>2.7–${t.ph[s-1].toFixed(1)} mg/dL</b>。`);
+ else if(s===1)p.push(`血磷 ${ph} mg/dL。第 1 期沒有另訂目標，請和檢驗單的參考值比較並追蹤變化。`);
+ else if(ph>t.ph[s-1])p.push(`血磷 ${ph} mg/dL，<b>高於這個期別的目標（2.7–${t.ph[s-1].toFixed(1)}）</b>。先檢查飲食和零食，並和獸醫師討論磷結合劑。`);
+ else if(ph<2.7)p.push(`血磷 ${ph} mg/dL，低於建議下限 2.7，請和獸醫師討論是否需要調整飲食或磷結合劑。`);
+ else p.push(`血磷 ${ph} mg/dL，在這個期別的目標範圍內（2.7–${t.ph[s-1].toFixed(1)}）。`+(s>2&&ph>t.ph[1]?`能降到 ${t.ph[1]} 以下更理想。`:''));
+ if(sp==='cat'&&s<=2&&(ph===null||ph<=4.5))p.push('<b>早期貓咪不急著吃嚴格低磷處方。</b>血磷正常時太早嚴格限磷，可能讓血鈣過高；換處方前後請驗血磷和血鈣（最好含游離鈣）。<sup class="ref">[4]</sup>');
+ h.push('<h4>血磷</h4>'+li(p));
+ const c=[];
+ if(bp===null)c.push('<b>血壓：建議檢測。</b>腎病常合併高血壓，會傷害眼睛、腦、心臟和腎臟。');
+ else if(bp>=180)c.push(`<span class="hot">收縮壓 ${bp} mmHg，屬於嚴重高血壓範圍，請盡快聯絡獸醫師；突然看不見、瞳孔放大、抽搐或走路不穩，請立刻就醫。</span>`);
+ else if(bp>=160)c.push(`<b>收縮壓 ${bp} mmHg，屬於高血壓範圍。</b>緊張也會升高，需要多次測量確認；持續偏高就需要治療。`);
+ else if(bp>=140)c.push(`收縮壓 ${bp} mmHg，偏高，建議追蹤。`);
+ else if(bp<120)c.push(`收縮壓 ${bp} mmHg。正在吃血壓藥，或有虛弱、脫水時，請告訴獸醫師，避免血壓過低。`);
+ else c.push(`收縮壓 ${bp} mmHg，在正常範圍，仍建議定期測量。`);
+ if(up===null)c.push('<b>尿蛋白（UPC）：建議檢測。</b>蛋白尿和腎病惡化有關，也會影響治療方式。');
+ else{
+  // sg：報告上的符號。< 或 > 只知道範圍，無法判斷時請使用者確認數值
+  const sg=$('kups').value,v=`UPC ${sg==='='?'':sg==='<'?'&lt;':'&gt;'}${up}`;
+  const hi=sg==='>'?up>=t.upc:sg==='='&&up>t.upc,lo=sg==='<'?up<=.2:sg==='='&&up<.2;
+  if(hi)c.push(`<b>${v}，屬於蛋白尿（${t.n}大於 ${t.upc}）。</b>需要複驗並排除感染等原因，和獸醫師討論處方飲食和減少蛋白尿的藥物。`);
+  else if(lo)c.push(`${v}，沒有明顯蛋白尿，仍建議定期檢測。`);
+  else if(sg==='=')c.push(`${v}，屬於臨界值，建議密切追蹤。`);
+  else if(sg==='<'&&up<=t.upc)c.push(`${v}，沒有達到蛋白尿的標準，但無法分辨是正常還是臨界值，建議定期追蹤。`);
+  else if(sg==='>'&&up>=.2)c.push(`${v}，至少是臨界值，也可能已經是蛋白尿，請向獸醫師確認實際數值。`);
+  else c.push(`${v}，這個範圍無法判斷有沒有蛋白尿，請確認報告上的符號和數值。`);
+ }
+ if(ht===null)c.push('<b>貧血：建議檢查血容比。</b>在家也可以留意牙齦變白、沒力氣、食慾變差。');
+ else if(ht<t.ht[0])c.push(`<b>血容比 ${ht}%，已達建議治療的貧血範圍</b>，請和獸醫師討論原因和治療。`);
+ else if(ht<=t.ht[1])c.push(`<b>血容比 ${ht}%，偏低。</b>如果持續在這個範圍，建議討論治療。`);
+ else c.push(`血容比 ${ht}%，沒有達到需要治療的貧血範圍，請和檢驗單的參考值一起看。`);
+ h.push('<h4>也要一起檢查：血壓、尿蛋白和貧血</h4>'+li(c));
+ h.push('<p><b>備註：</b>以上只適用於<b>水分充足、狀況穩定</b>的慢性腎病，而且需要至少兩次結果一致才能確定期別。毛孩不舒服時的數值不能用來分期。</p>');
+ out.innerHTML='<div class="rs" tabindex="-1">'+h.join('')+'</div>';const r=out.firstChild;r.focus({preventScroll:true});r.scrollIntoView({block:'start',behavior:'smooth'});
+});
+f.addEventListener('reset',()=>{out.innerHTML='';err.hidden=true});
+f.addEventListener('input',()=>{out.innerHTML='';err.hidden=true});
+}
+</script>
+
+<script defer src="/assets/share.js"></script>
+</body>
+</html>
