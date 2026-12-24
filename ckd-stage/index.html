@@ -204,14 +204,14 @@ f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML
  if(a)h.push('<p><b>肌肉量過少</b>的毛孩，肌酸酐可能偏低，實際期別可能更高。</p>');
  if(!a||!b)h.push(`<p>建議補驗<b>${a?'SDMA':'肌酸酐'}</b>，兩項一起看比較準確。</p>`);
  if(s===4)h.push('<p class="hot">第 4 期的數值很高，請盡快和獸醫師確認。如果是最近突然升高，或正在嘔吐、不吃、尿很少，請立刻就醫。</p>');
- h.push('<h4>這個期別的照顧重點</h4>'+li([...care[s],snack+(sp==='cat'?'貓肉泥條也含磷，要一起算進去。':'')+' <a class="in" href="/kidney/#diet">看零食怎麼挑 →</a>']));
+ h.push('<h4>這個期別的照顧重點</h4>'+li([...care[s],snack+(sp==='cat'?'貓肉泥條也含磷，要一起算進去。':'')+' <a class="in" href="/kidney/#faq">看零食怎麼挑 →</a>']));
  const p=[];
  if(ph===null)p.push(s===1?'尚未輸入。第 1 期沒有另訂血磷目標，仍建議一起追蹤。':`尚未輸入。這個期別的控制目標是 <b>2.7–${t.ph[s-1].toFixed(1)} mg/dL</b>。`);
  else if(s===1)p.push(`血磷 ${ph} mg/dL。第 1 期沒有另訂目標，請和檢驗單的參考值比較並追蹤變化。`);
  else if(ph>t.ph[s-1])p.push(`血磷 ${ph} mg/dL，<b>高於這個期別的目標（2.7–${t.ph[s-1].toFixed(1)}）</b>。先檢查飲食和零食，並和獸醫師討論磷結合劑。`);
  else if(ph<2.7)p.push(`血磷 ${ph} mg/dL，低於建議下限 2.7，請和獸醫師討論是否需要調整飲食或磷結合劑。`);
  else p.push(`血磷 ${ph} mg/dL，在這個期別的目標範圍內（2.7–${t.ph[s-1].toFixed(1)}）。`+(s>2&&ph>t.ph[1]?`能降到 ${t.ph[1]} 以下更理想。`:''));
- if(sp==='cat'&&s<=2&&(ph===null||ph<=4.5))p.push('<b>早期貓咪不急著吃嚴格低磷處方。</b>血磷正常時太早嚴格限磷，可能讓血鈣過高；換處方前後請驗血磷和血鈣（最好含游離鈣）。<sup class="ref">[4]</sup><a class="in" href="/kidney/#diet">看說明 →</a>');
+ if(sp==='cat'&&s<=2&&(ph===null||ph<=4.5))p.push('<b>早期貓咪不急著吃嚴格低磷處方。</b>血磷正常時太早嚴格限磷，可能讓血鈣過高；換處方前後請驗血磷和血鈣（最好含游離鈣）。<sup class="ref">[4]</sup><a class="in" href="/kidney/#faq">看說明 →</a>');
  h.push('<h4>血磷</h4>'+li(p));
  const c=[];
  if(bp===null)c.push('<b>血壓：建議檢測。</b>腎病常合併高血壓，會傷害眼睛、腦、心臟和腎臟。');
