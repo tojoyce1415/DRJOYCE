@@ -179,9 +179,9 @@ const num=i=>{const e=$(i);if(e.validity.badInput)return NaN;return e.value.trim
 const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const snack='<b>零食不超過一天總熱量的 10%</b>，避免高磷、高鈉、高蛋白零食，例如肉類、肉乾、牛皮骨、豬耳朵、骨頭、起司和內臟。<sup class="ref">[5]</sup>';
 const care={1:['找出並治療可以處理的原因，停用可能傷腎的藥物','通常尚不需要更換處方飼料；有蛋白尿時使用','鼓勵喝水、多給濕食，定期追蹤數值變化'],
-2:['可以和獸醫師討論是否開始腎臟處方飲食，依血磷、血鈣和蛋白尿決定','控制血磷；飲食調整後仍偏高，再討論磷結合劑','注意貧血，定期檢查血容比','噁心、食慾差時，和獸醫師討論止吐或促進食慾的藥物','留意體重、肌肉和喝水量的變化'],
-3:['建議使用腎臟處方飲食','控制血磷，必要時和食物一起給磷結合劑','處理噁心、食慾差；脫水時輸液','檢查血鉀、酸鹼值和貧血'],
-4:['建議使用腎臟處方飲食，但以吃得下、吃得夠為優先','積極控制噁心、血磷、貧血、脫水和酸鹼異常','<span class="hot">吃不夠時就要討論<a class="in" href="/feeding-tube/">餵食管</a>，<b>不要等到完全不吃才處理</b></span>','和獸醫師一起定期評估<a class="in" href="/quality-of-life/">生活品質</a>']};
+2:['可以和獸醫師討論是否開始腎臟處方，依血磷、血鈣和蛋白尿決定','控制血磷；飲食調整後仍偏高，再討論磷結合劑','注意貧血，定期檢查血容比','噁心、食慾差時，和獸醫師討論止吐或促進食慾的藥物','留意體重、肌肉和喝水量的變化'],
+3:['建議使用腎臟處方','控制血磷，必要時和食物一起給磷結合劑','處理噁心、食慾差；脫水時輸液','檢查血鉀、酸鹼值和貧血'],
+4:['建議使用腎臟處方，但以吃得下、吃得夠為優先','積極控制噁心、血磷、貧血、脫水和酸鹼異常','<span class="hot">吃不夠時就要討論<a class="in" href="/feeding-tube/">餵食管</a>，<b>不要等到完全不吃才處理</b></span>','和獸醫師一起定期評估<a class="in" href="/quality-of-life/">生活品質</a>']};
 f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML='';
  const bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})};
  const sp=f.elements.sp.value;if(!sp)return bad('請先選擇狗或貓。');
@@ -225,7 +225,7 @@ f.addEventListener('submit',e=>{e.preventDefault();err.hidden=true;out.innerHTML
   // sg：報告上的符號。< 或 > 只知道範圍，無法判斷時請使用者確認數值
   const sg=$('kups').value,v=`UPC ${sg==='='?'':sg==='<'?'&lt;':'&gt;'}${up}`;
   const hi=sg==='>'?up>=t.upc:sg==='='&&up>t.upc,lo=sg==='<'?up<=.2:sg==='='&&up<.2;
-  if(hi)c.push(`<b>${v}，屬於蛋白尿（${t.n}大於 ${t.upc}）。</b>需要複驗並排除感染等原因，和獸醫師討論處方飲食和減少蛋白尿的藥物。`);
+  if(hi)c.push(`<b>${v}，屬於蛋白尿（${t.n}大於 ${t.upc}）。</b>需要複驗並排除感染等原因，和獸醫師討論腎臟處方和減少蛋白尿的藥物。`);
   else if(lo)c.push(`${v}，沒有明顯蛋白尿，仍建議定期檢測。`);
   else if(sg==='=')c.push(`${v}，屬於臨界值，建議密切追蹤。`);
   else if(sg==='<'&&up<=t.upc)c.push(`${v}，沒有達到蛋白尿的標準，但無法分辨是正常還是臨界值，建議定期追蹤。`);
@@ -257,7 +257,7 @@ async function saveImg(){
   else if(e.tagName==='UL')for(const l of e.children)B.push({r:runs(l,false,INK),s:15.5,t:7,x:18,dot:true});
   else{const hot=e.classList.contains('hot'),r=runs(e,hot,hot?RED:INK);if(r.some(x=>x[0].trim()))B.push({r,s:15.5,t:9})}
  }
- B.push({r:[['這是依輸入數值產生的衛教參考，不是診斷或治療處方。請帶給獸醫師確認，不要自行用藥、停藥或換處方飲食。',true,MUTE]],s:14,t:20});
+ B.push({r:[['這是依輸入數值產生的衛教參考，不是診斷或治療處方。請帶給獸醫師確認，不要自行用藥、停藥或換處方。',true,MUTE]],s:14,t:20});
  try{const all=B.map(b=>b.r.map(x=>x[0]).join('')).join('')+'腎病分級參考結果毛路同行伴牠一起走好每一步製作日期翁子涵獸醫師版權所有';await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(w+' 16px "Noto Sans TC"',all))),new Promise(r=>setTimeout(r,3000))])}catch(_){}
  const logo=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=document.querySelector('header.top img').src});
  const cv=document.createElement('canvas');let g=cv.getContext('2d');
