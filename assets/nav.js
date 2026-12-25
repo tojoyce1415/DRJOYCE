@@ -69,6 +69,11 @@
     ".mlnav .sp .c{background:#fbe9ef;color:#b0486a}" +
     ".mlnav .top{display:block;margin:2px 0 0}" +
     ".mlnav .it.solo{font-weight:500}" +
+    /* 項目之間的細線、分類之間的間隔 */
+    ".mlnav .it{position:relative;border:0;min-height:0;padding-top:9px;padding-bottom:9px;margin:5px 0}" +
+    ".mlnav .it+.it::before{content:'';position:absolute;left:10px;right:10px;top:-3px;height:1px;background:#e1e8d6}" +
+    ".mlnav.dk .it+.it::before{background:#37432e}" +
+    ".mlnav .gt{margin-top:24px}" +
     ".mlnav-bt{position:fixed;left:14px;bottom:14px;z-index:95;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#fff;" +
     "box-shadow:0 3px 12px rgba(0,0,0,.22);display:none;align-items:center;justify-content:center}" +
     ".mlnav-bt svg{width:24px;height:24px;display:block}" +
