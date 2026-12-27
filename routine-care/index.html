@@ -204,6 +204,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .xj-thx{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 18px}
 @media(max-width:600px){.xj-grid{gap:10px}.xj{padding:7px}.xj img{height:190px}}
 
+/* 小圖：每頁最多 3 張 */
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:6px}.hd>div{flex:1}.hd .lead{margin:.2em 0 0}.hd h2{margin:0}
+.stk{flex:none;width:clamp(84px,20vw,128px);height:auto}
+.al{display:flex;align-items:center;gap:14px}.al>ul{flex:1}
 /* 比較表 */
 .chart{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:#fffcf4;margin:12px 0}
 .chart a{display:block}.chart img{display:block;width:100%;height:auto}@media(max-width:1000px){.chart img{min-width:1060px}}
@@ -224,8 +228,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <main>
 <!-- ============ 狗狗疫苗比較表 ============ -->
 <section class="view band" id="v-dog-vaccine"><div class="wrap">
-<h2>狗狗疫苗比較表</h2>
-<p class="lead">五合一、八合一、十合一、十一合一差在哪裡？對照涵蓋的疾病和施打時間，再和獸醫師討論適合牠的組合。</p>
+<div class="hd"><div><h2>狗狗疫苗比較表</h2>
+<p class="lead">五合一、八合一、十合一、十一合一差在哪裡？對照涵蓋的疾病和施打時間，再和獸醫師討論適合牠的組合。</p></div><img class="stk" src="/assets/stickers/dog-hello.webp" width="331" height="420" alt=""></div>
 <div class="alert"><ul>
 <li><b>身體不舒服時不建議施打疫苗</b>，請主動告知獸醫師。</li>
 <li>打完疫苗請密切觀察，若出現<b>臉腫、紅疹、抓癢、嘔吐、呼吸困難或虛弱</b>，請立即就醫。</li></ul></div>
@@ -237,8 +241,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 
 <!-- ============ 貓咪疫苗比較表 ============ -->
 <section class="view band" id="v-cat-vaccine"><div class="wrap">
-<h2>貓咪疫苗比較表</h2>
-<p class="lead">三合一、四合一、五合一、貓白血病和狂犬病疫苗的涵蓋疾病與施打時間。</p>
+<div class="hd"><div><h2>貓咪疫苗比較表</h2>
+<p class="lead">三合一、四合一、五合一、貓白血病和狂犬病疫苗的涵蓋疾病與施打時間。</p></div><img class="stk" src="/assets/stickers/cat-look.webp" width="316" height="301" alt=""></div>
 <div class="alert"><ul>
 <li><b>身體不舒服時不建議施打疫苗</b>，請主動告知獸醫師。</li>
 <li>打完疫苗請密切觀察，若出現<b>臉腫、紅疹、抓癢、嘔吐、呼吸困難或虛弱</b>，請立即就醫。</li></ul></div>
@@ -265,9 +269,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-cat-parasite"><div class="wrap">
 <h2>貓咪寄生蟲預防藥比較表</h2>
 <p class="lead">每種預防藥能防治的寄生蟲不一樣。室內貓也需要預防，因為蚊子會飛進家裡。</p>
-<div class="alert"><ul>
+<div class="alert al"><ul>
 <li><b>請勿把狗狗的除蚤產品用在貓咪身上</b>，部分含有百滅寧（permethrin），對貓有劇毒，可能引起發抖、抽搐甚至死亡。</li>
-<li>有<b>癲癇或抽搐病史</b>，或懷孕哺乳中，使用前請先告訴獸醫師。</li></ul></div>
+<li>有<b>癲癇或抽搐病史</b>，或懷孕哺乳中，使用前請先告訴獸醫師。</li></ul><img class="stk" src="/assets/stickers/cat-body-hiss.webp" width="634" height="640" alt=""></div>
 <p class="swipe"><i>左右滑動看完整表格，</i>點一下表格可以放大。</p>
 <div class="chart" tabindex="0" role="region" aria-label="貓咪寄生蟲預防藥比較表，可左右捲動"><a href="/routine-care/parasite-cat.png" target="_blank" rel="noopener"><img src="/routine-care/parasite-cat.webp" width="2400" height="2426" alt="貓咪寄生蟲預防藥比較表" loading="lazy"></a></div>
 <div class="act"><a class="m" href="/routine-care/parasite-cat.png" download="貓咪寄生蟲預防藥比較表.png">下載圖檔</a><a href="/routine-care/parasite-cat.png" target="_blank" rel="noopener">開啟大圖列印</a></div>
