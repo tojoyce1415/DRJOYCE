@@ -204,8 +204,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .xj-thx{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 18px}
 @media(max-width:600px){.xj-grid{gap:10px}.xj{padding:7px}.xj img{height:190px}}
 
-/* 小圖：每頁最多 3 張 */
+/* 小圖：每個分頁最多 3 張，內容短的放 1～2 張 */
 .stk{flex:none;width:clamp(84px,20vw,128px);height:auto}
+.stk.w{width:clamp(108px,28vw,180px);align-self:flex-end;margin-bottom:-16px}
 .al{display:flex;align-items:center;gap:14px}.al>ul{flex:1}
 /* 比較表 */
 .chart{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:#fffcf4;margin:12px 0}
@@ -229,9 +230,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-dog-vaccine"><div class="wrap">
 <h2>狗狗疫苗比較表</h2>
 <p class="lead">五合一、八合一、十合一、十一合一差在哪裡？對照涵蓋的疾病和施打時間，再和獸醫師討論適合牠的組合。</p>
-<div class="alert"><ul>
+<div class="alert al"><ul>
 <li><b>身體不舒服時不建議施打疫苗</b>，請主動告知獸醫師。</li>
-<li>打完疫苗請密切觀察，若出現<b>臉腫、紅疹、抓癢、嘔吐、呼吸困難或虛弱</b>，請立即就醫。</li></ul></div>
+<li>打完疫苗請密切觀察，若出現<b>臉腫、紅疹、抓癢、嘔吐、呼吸困難或虛弱</b>，請立即就醫。</li></ul><img class="stk w" src="/assets/stickers/dog-body-howl.webp" width="597" height="364" alt=""></div>
 <p class="swipe"><i>左右滑動看完整表格，</i>點一下表格可以放大。</p>
 <div class="chart" tabindex="0" role="region" aria-label="狗狗疫苗比較表，可左右捲動"><a href="/routine-care/vaccine-dog.png?v=2" target="_blank" rel="noopener"><img src="/routine-care/vaccine-dog.webp?v=2" width="2400" height="1570" alt="狗狗疫苗比較表" loading="lazy"></a></div>
 <div class="act"><a class="m" href="/routine-care/vaccine-dog.png?v=2" download="狗狗疫苗比較表.png">下載圖檔</a><a href="/routine-care/vaccine-dog.png?v=2" target="_blank" rel="noopener">開啟大圖列印</a></div>
