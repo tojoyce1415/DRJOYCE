@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>例行疫苗與預防藥｜毛路同行</title>
+<meta name="description" content="狗狗、貓咪的疫苗與寄生蟲預防藥比較表：施打時程、涵蓋疾病、使用頻率、年齡體重，以及每種藥能防治哪些寄生蟲。">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="例行疫苗與預防藥｜毛路同行">
+<meta property="og:description" content="狗狗、貓咪的疫苗與寄生蟲預防藥比較表：施打時程、涵蓋疾病、使用頻率、年齡體重，以及每種藥能防治哪些寄生蟲。">
+<meta property="og:image" content="https://drjoyce.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
+--g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
+--tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.5em 0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
+.top{background:var(--g);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--g);border-color:var(--g)}
+nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.view{display:none}.view.on{display:block}
+
+.lead{font-size:17px;color:var(--mute)}
+.p2{margin-top:1.2em}.big{font-size:1.15em;color:var(--g)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pic img{width:100%;height:auto;display:block;border-radius:10px}
+.pic figcaption{font-size:13px;color:var(--mute);text-align:center;padding:8px 4px 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.25em 0}
+.pct{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}
+.alert b{color:var(--red)}
+.tip{background:var(--tip);border-left:6px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
+.sym{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sym li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px}
+.sym b{display:block;color:var(--g);font-size:17px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{padding-left:1.2em;margin:.3em 0}
+.test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.test .card h3{margin-bottom:4px}.test .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.test dl{margin:0;display:grid;gap:8px}.test dt{font-weight:700;color:var(--g)}.test dd{margin:0}
+.test dd ul{padding-left:1.2em;margin:.2em 0}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+sup.ref{font-size:11px;color:var(--mute);font-weight:400;margin-left:1px}
+.refs{margin-top:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.refs ol{margin:4px 0 0;padding-left:1.6em}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"text fig" "cause fig";column-gap:clamp(18px,3vw,40px);align-items:start}
+.i-text{grid-area:text}.i-cause{grid-area:cause}.i-fig{grid-area:fig;position:sticky;top:64px}
+.lead b{color:var(--g)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "fig" "cause"}.i-fig{position:static;max-width:420px;margin:12px auto 0;width:100%}}
+
+.mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:8px}
+.intro{grid-template-areas:"text fig"}
+.intro .i-fig{max-width:380px;justify-self:end;width:100%;position:static;align-self:center}
+@media(min-width:761px){.intro{align-items:stretch;grid-template-columns:minmax(0,1fr) 255px}.intro .i-fig{align-self:stretch;display:flex;flex-direction:column;margin:0}.intro .i-fig img{flex:1 1 0;min-height:0;width:100%;height:100%;object-fit:cover;object-position:center}}
+.intro .i-text{align-self:center;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:761px){.intro .para{font-size:18px;line-height:2.1;margin-bottom:1.6em}.intro .stat{margin-top:1.8em}.intro .stat span{font-size:15px;padding:5px 16px}.cause-p{font-size:18px;line-height:2.1}}
+.cause-h{margin-top:1.6em}
+.sym-intro{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}.sym-intro .lead{margin-top:0}@media(min-width:761px){.sym-intro .pic{position:sticky;top:70px}}
+.cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.cost b{color:var(--ink)}.cost span{color:var(--g);font-weight:700;font-size:16px;letter-spacing:.05em}
+@media(max-width:760px){.intro{grid-template-areas:"text" "fig"}.intro,.sym-intro{grid-template-columns:minmax(0,1fr)}.intro .pic,.sym-intro .pic{max-width:420px;margin:0 auto;width:100%}}
+.para{font-size:17px;line-height:2;text-align:justify;text-justify:inter-character;letter-spacing:.03em;margin:0 0 1.6em}
+.para:last-of-type{margin-bottom:0}
+.stat{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6em}
+.stat span{background:var(--g2);color:var(--g);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:500}
+.para b{color:var(--g)}
+.ico{display:inline-block;width:44px;height:44px;object-fit:contain}
+.c-center .ico{width:52px;height:52px}
+h3.ttl{display:flex;align-items:center;gap:8px}h3.ttl .ico{width:34px;height:34px;flex:none}
+.cmp-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0 6px;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{background:var(--g);color:#fff;font-size:15px;vertical-align:bottom}
+.cmp thead small{font-weight:400;opacity:.9;font-size:12px}
+.cmp thead th:first-child{border-top-left-radius:15px}.cmp thead th:last-child{border-top-right-radius:15px}
+.cmp tbody th{font-weight:700;color:var(--ink);width:22%;background:light-dark(#f3f8ec,#1f2b1a);position:sticky;left:0}
+.cmp tr.grp th{background:var(--g2);color:var(--g);position:static}
+.cmp td.good,.lg.good{color:var(--g);font-weight:700}
+.cmp td.bad,.lg.bad{color:light-dark(#b45f06,#f0a54a);font-weight:700}
+.src2{font-size:12px;color:var(--mute);margin:4px 2px 0}
+.sefx{background:light-dark(#fdeef1,#3a2027);border-radius:12px;padding:10px 14px;margin-top:10px}
+.sefx>b{display:block;margin-bottom:2px;color:light-dark(#c0425c,#f29aab)}
+.sefx ul{margin:0;padding-left:1.2em}.sefx li{margin:.25em 0}
+.choose{background:var(--card);border:2px solid var(--g);border-radius:20px;padding:18px 20px 16px;margin:18px 0 22px}
+.choose-h{margin:0 0 4px;font-size:20px;color:var(--g)}
+.choose .ic{display:inline-block;vertical-align:-.25em;width:1.35em;height:1.35em;margin-right:6px}.choose .opt .ic{width:1.3em;height:1.3em}.choose-h,.path-h{display:flex;align-items:center}
+.choose-sub,.choose-note{margin:.3em 0;font-size:15px}.choose-note{color:var(--mute);margin-top:12px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:10px}
+.path{border-radius:16px;padding:14px 16px}
+.path.cure{background:light-dark(#fdeef1,#3a2027)}.path.ctrl{background:var(--g2)}
+.path-h{font-weight:700;font-size:18px}
+.path.cure .path-h{color:light-dark(#c0425c,#f29aab)}.path.ctrl .path-h{color:var(--g)}
+.cond{font-size:14px;color:var(--mute);margin:.3em 0 .6em}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts li{background:var(--card);border-radius:12px;padding:9px 12px;display:grid;gap:2px}
+.opts .opt{font-weight:700}.opts .opt::after{content:"";}
+.opts .why{font-size:14px;color:var(--ink)}
+.opts .opt::before{content:"➜";color:var(--g);margin-right:6px;font-weight:700}.opts .opt{display:flex;align-items:center;font-size:17px}
+/* 樹狀圖 */
+.tree-root{display:block;width:fit-content;max-width:100%;margin:12px auto 0;background:var(--g);color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:9px 22px;text-align:center;position:relative}
+.tree-root span{display:inline-block;background:#fff;color:var(--g);border-radius:999px;font-size:13px;padding:1px 10px;margin-right:8px;vertical-align:1px}
+.tree-root::after{content:"";position:absolute;left:50%;bottom:-18px;height:18px;border-left:3px solid var(--tl)}
+.choose{--tl:light-dark(#b7cf9c,#4f6a3a)}
+.paths.tree{position:relative;margin-top:18px;padding-top:22px;gap:22px}
+.paths.tree::before{content:"";position:absolute;top:0;left:25%;right:25%;height:22px;border:3px solid var(--tl);border-bottom:0;border-radius:16px 16px 0 0}
+.tree .opts{position:relative;padding-left:26px}
+.tree .opts::before{content:"";position:absolute;left:9px;top:-8px;bottom:22px;border-left:3px solid var(--tl)}
+.tree .opts li{position:relative}
+.tree .opts li::before{content:"";position:absolute;left:-17px;top:22px;width:17px;border-top:3px solid var(--tl)}
+.tree .path.cure{--tl:light-dark(#efb3c1,#7a3a49)}
+.tree .path.cure .opts::before,.tree .path.cure .opts li::before{border-color:light-dark(#efb3c1,#7a3a49)}
+@media(max-width:700px){
+.tree-root{margin-left:0;text-align:left;font-size:15px;padding:8px 16px;border-radius:16px}
+.tree-root::after{left:12px}
+.paths.tree{padding-top:0;margin-top:18px;padding-left:24px;grid-template-columns:minmax(0,1fr)}
+.paths.tree::before{display:none}
+.paths.tree .path{position:relative}
+.paths.tree .path::before{content:"";position:absolute;left:-12px;top:24px;width:12px;border-top:3px solid var(--tl)}
+.paths.tree .path::after{content:"";position:absolute;left:-12px;top:-23px;height:calc(100% + 23px);border-left:3px solid light-dark(#b7cf9c,#4f6a3a)}
+.paths.tree .path:last-child::after{height:50px}
+.paths.tree .path.cure::before{border-color:light-dark(#b7cf9c,#4f6a3a)}
+}
+
+.c-center{text-align:center}.c-center .emo{font-size:30px;line-height:1.2}.c-center h3{margin:.3em 0 .1em}.c-center p{margin:0;color:var(--mute);font-size:15px}
+.freq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px;margin:14px 0;overflow-x:auto}
+.freq table{width:100%;border-collapse:collapse;font-size:15px}
+.freq th,.freq td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.freq thead th{color:var(--mute);font-size:13px;font-weight:500}
+.freq tr.grp th{background:var(--g2);color:var(--g);font-size:15px;border-radius:8px}
+.freq td:last-child{white-space:nowrap;width:46%;font-variant-numeric:tabular-nums}
+.freq .bar{display:inline-block;vertical-align:middle;width:calc(100% - 64px);max-width:220px;height:10px;border-radius:99px;margin-right:8px;
+ background:linear-gradient(90deg,var(--g) 0 calc(var(--lo)*1%),color-mix(in srgb,var(--g) 45%,transparent) calc(var(--lo)*1%) calc(var(--hi)*1%),var(--g2) calc(var(--hi)*1%))}
+.freq .src{font-size:12px;color:var(--mute);margin:8px 10px 0}
+.tx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:12px}
+.tx .card{display:flex;flex-direction:column}.tx .cost{margin-top:auto;padding-top:12px}
+.tx .card h3{margin-top:0;font-size:20px}.tx .sub{color:var(--mute);font-size:14px;margin:0 0 6px}
+.pro,.con{border-radius:12px;padding:10px 14px;margin-top:10px}
+.pro{background:var(--g2)}.con{background:var(--warn)}
+.pro>b:first-child,.con>b:first-child{display:block;margin-bottom:2px}.pro>b:first-child{color:var(--g)}.con>b:first-child{color:light-dark(#b45f06,#f0a54a)}
+.pro ul,.con ul{margin:0;padding-left:1.2em}
+.more{margin:10px 0 0;text-align:right}.more a{color:var(--g);font-weight:700}
+.se{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:10px 0}
+.se-col{border-radius:14px;padding:14px 18px}.se-col h4{margin:0 0 6px;font-size:16px}
+.se-col ul{margin:0;padding-left:1.2em}.se-col p{font-size:14px;margin:8px 0 0}
+.se-col.mild{background:var(--g2)}.se-col.mild h4{color:var(--g)}
+.se-col.severe{background:var(--warn);border:2px solid var(--warnline)}.se-col.severe h4{color:var(--red)}
+img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.emo-ic{display:inline-block;width:1.3em!important;height:1.3em!important;vertical-align:-.28em;margin-right:.3em}h2 .ic .emo-ic,.play .emo-ic{width:1.15em!important;height:1.15em!important;margin:0;vertical-align:middle}.play .emo-ic{width:28px!important;height:28px!important}
+
+/* 全站底圖 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.1;pointer-events:none}
+@media(min-width:700px){body::before{background-image:url(/assets/hero.jpg);background-position:center 45%}}
+@media(prefers-color-scheme:dark){body::before{opacity:.035}}
+.video{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid #1877f2;border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-top:14px}
+.video:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.video .play{flex:none;width:52px;height:52px;border-radius:50%;background:#1877f2;color:#fff;display:grid;place-items:center;font-size:22px}
+.video b{display:block;font-size:17px}.video small{color:var(--mute)}
+
+/* 頁首底圖（同首頁） */
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
+.top>*{position:relative}
+.top .wrap{padding-top:22px;padding-bottom:22px}
+.top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
+.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+@media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
+.xj-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:10px 0 6px}
+.xj{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center}
+.xj img{height:300px;width:auto;max-width:100%;border-radius:10px;display:block}
+.xj figcaption{text-align:center;margin-top:8px}
+.xj figcaption span{display:inline-block;font-weight:700;font-size:15px;border-radius:99px;padding:2px 14px}
+.xj.ok figcaption span{background:light-dark(#e6f2d6,#2f4220);color:light-dark(#3d6e14,#bfe39a)}
+.xj.hy figcaption span{background:light-dark(#fde8ec,#4a2630);color:light-dark(#c0425c,#f2a3b3)}
+.xj-thx{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 18px}
+@media(max-width:600px){.xj-grid{gap:10px}.xj{padding:7px}.xj img{height:190px}}
+
+/* 比較表 */
+.chart{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:#fffcf4;margin:12px 0}
+.chart a{display:block}.chart img{display:block;width:100%;height:auto}@media(max-width:1000px){.chart img{min-width:1060px}}
+.alert ul{margin:0;padding-left:1.2em}
+.swipe{font-size:14px;color:var(--mute);margin:10px 0 0}@media(min-width:1001px){.swipe i{display:none}}.swipe i{font-style:normal}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.act a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:2px solid var(--g);border-radius:12px;font-weight:700;text-decoration:none;color:var(--g)}.act a.m{background:var(--g);color:light-dark(#fff,#141a13)}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
+</head>
+<body>
+<a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
+<header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>例行疫苗與預防藥</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
+<nav aria-label="分頁"><div class="scroll">
+<a href="#dog-vaccine">狗狗疫苗</a><a href="#cat-vaccine">貓咪疫苗</a><a href="#dog-parasite">狗狗預防藥</a><a href="#cat-parasite">貓咪預防藥</a>
+</div></nav>
+
+<main>
+<!-- ============ 狗狗疫苗比較表 ============ -->
+<section class="view band" id="v-dog-vaccine"><div class="wrap">
+<h2>狗狗疫苗比較表</h2>
+<p class="lead">五合一、八合一、十合一、十一合一差在哪裡？對照涵蓋的疾病和施打時間，再和獸醫師討論適合牠的組合。</p>
+<div class="alert"><ul>
+<li><b>身體不舒服時不建議施打疫苗</b>，請主動告知獸醫師。</li>
+<li>打完疫苗請密切觀察，若出現<b>臉腫、紅疹、抓癢、嘔吐、呼吸困難或虛弱</b>，請立即就醫。</li></ul></div>
+<p class="swipe"><i>左右滑動看完整表格，</i>點一下表格可以放大。</p>
+<div class="chart" tabindex="0" role="region" aria-label="狗狗疫苗比較表，可左右捲動"><a href="/routine-care/vaccine-dog.png" target="_blank" rel="noopener"><img src="/routine-care/vaccine-dog.webp" width="2400" height="1584" alt="狗狗疫苗比較表" loading="lazy"></a></div>
+<div class="act"><a class="m" href="/routine-care/vaccine-dog.png" download="狗狗疫苗比較表.png">下載圖檔</a><a href="/routine-care/vaccine-dog.png" target="_blank" rel="noopener">開啟大圖列印</a></div>
+<div class="next"><a href="#cat-vaccine">下一頁：貓咪疫苗 →</a></div>
+</div></section>
+
+<!-- ============ 貓咪疫苗比較表 ============ -->
+<section class="view band" id="v-cat-vaccine"><div class="wrap">
+<h2>貓咪疫苗比較表</h2>
+<p class="lead">三合一、四合一、五合一、貓白血病和狂犬病疫苗的涵蓋疾病與施打時間。</p>
+<div class="alert"><ul>
+<li><b>身體不舒服時不建議施打疫苗</b>，請主動告知獸醫師。</li>
+<li>打完疫苗請密切觀察，若出現<b>臉腫、紅疹、抓癢、嘔吐、呼吸困難或虛弱</b>，請立即就醫。</li></ul></div>
+<p class="swipe"><i>左右滑動看完整表格，</i>點一下表格可以放大。</p>
+<div class="chart" tabindex="0" role="region" aria-label="貓咪疫苗比較表，可左右捲動"><a href="/routine-care/vaccine-cat.png" target="_blank" rel="noopener"><img src="/routine-care/vaccine-cat.webp" width="2400" height="1438" alt="貓咪疫苗比較表" loading="lazy"></a></div>
+<div class="act"><a class="m" href="/routine-care/vaccine-cat.png" download="貓咪疫苗比較表.png">下載圖檔</a><a href="/routine-care/vaccine-cat.png" target="_blank" rel="noopener">開啟大圖列印</a></div>
+<div class="next"><a href="#dog-parasite">下一頁：狗狗預防藥 →</a></div>
+</div></section>
+
+<!-- ============ 狗狗寄生蟲預防藥比較表 ============ -->
+<section class="view band" id="v-dog-parasite"><div class="wrap">
+<h2>狗狗寄生蟲預防藥比較表</h2>
+<p class="lead">每種預防藥能防治的寄生蟲不一樣。先看牠需要防哪些，再和獸醫師討論選擇。</p>
+<div class="alert"><ul>
+<li><b>含百滅寧（permethrin）的狗用產品，貓咪禁止接觸</b>。家裡有貓，請先告訴獸醫師。</li>
+<li>有<b>癲癇或抽搐病史</b>、懷孕哺乳中，或是柯利、喜樂蒂、澳洲牧羊犬、邊境牧羊犬等牧羊犬種，使用前請先告訴獸醫師。</li></ul></div>
+<p class="swipe"><i>左右滑動看完整表格，</i>點一下表格可以放大。</p>
+<div class="chart" tabindex="0" role="region" aria-label="狗狗寄生蟲預防藥比較表，可左右捲動"><a href="/routine-care/parasite-dog.png" target="_blank" rel="noopener"><img src="/routine-care/parasite-dog.webp" width="2400" height="3111" alt="狗狗寄生蟲預防藥比較表" loading="lazy"></a></div>
+<div class="act"><a class="m" href="/routine-care/parasite-dog.png" download="狗狗寄生蟲預防藥比較表.png">下載圖檔</a><a href="/routine-care/parasite-dog.png" target="_blank" rel="noopener">開啟大圖列印</a></div>
+<div class="next"><a href="#cat-parasite">下一頁：貓咪預防藥 →</a></div>
+</div></section>
+
+<!-- ============ 貓咪寄生蟲預防藥比較表 ============ -->
+<section class="view band" id="v-cat-parasite"><div class="wrap">
+<h2>貓咪寄生蟲預防藥比較表</h2>
+<p class="lead">每種預防藥能防治的寄生蟲不一樣。室內貓也需要預防，因為蚊子會飛進家裡。</p>
+<div class="alert"><ul>
+<li><b>請勿把狗狗的除蚤產品用在貓咪身上</b>，部分含有百滅寧（permethrin），對貓有劇毒，可能引起發抖、抽搐甚至死亡。</li>
+<li>有<b>癲癇或抽搐病史</b>，或懷孕哺乳中，使用前請先告訴獸醫師。</li></ul></div>
+<p class="swipe"><i>左右滑動看完整表格，</i>點一下表格可以放大。</p>
+<div class="chart" tabindex="0" role="region" aria-label="貓咪寄生蟲預防藥比較表，可左右捲動"><a href="/routine-care/parasite-cat.png" target="_blank" rel="noopener"><img src="/routine-care/parasite-cat.webp" width="2400" height="2426" alt="貓咪寄生蟲預防藥比較表" loading="lazy"></a></div>
+<div class="act"><a class="m" href="/routine-care/parasite-cat.png" download="貓咪寄生蟲預防藥比較表.png">下載圖檔</a><a href="/routine-care/parasite-cat.png" target="_blank" rel="noopener">開啟大圖列印</a></div>
+
+</div></section>
+
+<div class="band" style="padding-top:0"><div class="wrap"><p class="lead" style="font-size:14px">表格用來協助了解和討論，實際的疫苗組合、用藥與劑量請依獸醫師評估和產品仿單。</p></div></div>
+</main>
+
+<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#4f8f1f;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+
+<script>
+{
+const views=['dog-vaccine','cat-vaccine','dog-parasite','cat-parasite'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'dog-vaccine';
+  for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
+  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+}
+</script>
+<script defer src="/assets/share.js"></script>
+<script defer src="/assets/nav.js"></script>
+</body>
+</html>

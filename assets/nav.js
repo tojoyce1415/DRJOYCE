@@ -8,6 +8,9 @@
   /* sp：d = 狗、c = 貓（只是在名稱旁邊加小標籤） */
   var MENU = [
     { href: "/", label: "首頁" },
+    { group: "預防保健", icon: "syringe", items: [
+      { href: "/routine-care/", label: "例行疫苗與預防藥", sp: "dc" }
+    ]},
     { group: "內分泌", icon: "dna", items: [
       { href: "/diabetes/", label: "糖尿病照護小幫手", sp: "dc" },
       { href: "/cushing/", label: "庫欣氏症（腎上腺機能亢進）", sp: "d" },
