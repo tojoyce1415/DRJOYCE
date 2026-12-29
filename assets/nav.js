@@ -26,11 +26,9 @@
       { href: "/feeding-tube/", label: "餵食管的使用時機和比較", sp: "dc" },
       { href: "/feeding-tube/xiao-ai/", label: "飼主心得：小艾與食道管", sub: true }
     ]},
-    { group: "老年與長期照護", icon: "heart", items: [
-      { href: "/quality-of-life/", label: "牠的生活品質評分表", sp: "dc" }
-    ]},
     { group: "飼主小工具", icon: "chart", items: [
       { href: "/owner-tools/", label: "小工具總覽" },
+      { href: "/quality-of-life/", label: "牠的生活品質評分表", sp: "dc" },
       { href: "/cds-score/", label: "認知功能（失智）評分", sp: "dc" },
       { href: "/ckd-stage/", label: "慢性腎病分級", sp: "dc" }
     ]},
