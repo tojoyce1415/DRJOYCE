@@ -30,10 +30,11 @@ h1,h2,h3{line-height:1.35;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(2
 .small{font-size:14px;color:var(--mute)}a.in{color:var(--gt);font-weight:700}sup.ref{font-size:11px;color:var(--mute);margin-left:1px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.35em 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:10px}
-.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}.alert>b{color:var(--red)}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}.alert>b,.alert>div>b:first-child{color:var(--red)}@media(max-width:600px){.alert.st{display:block}.alert .pic{display:block;margin:8px 0 0 auto}.alert .pic.b{margin-bottom:-16px}}
 .tip{background:var(--tip);border:1px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
 .alert ul,.tip ul{margin:.3em 0;padding-left:1.2em}
 .next{display:flex;justify-content:flex-end;margin-top:26px}.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#4f8f1f;color:#fff;font-weight:700;text-decoration:none}
+.st{display:flex;align-items:center;justify-content:space-between;gap:16px}.st>:first-child{flex:1}.pic{flex:none;width:clamp(84px,20vw,128px);height:auto}.pic.w{width:clamp(112px,28vw,190px)}.pic.b{align-self:flex-end;margin-bottom:-16px}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--warnline);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -77,10 +78,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .ev{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 11px;margin:4px 0}.ev.s{background:var(--a24);color:var(--a24t)}.ev.t{background:var(--a12);color:var(--a12t)}.ev.n{background:var(--a6);color:var(--a6t)}.ev.d{background:var(--a0);color:var(--a0t)}
 .tl{margin:14px 0 6px}.tl .tr{display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:700;line-height:30px;text-align:center;white-space:nowrap}.tl .no{background:var(--a24);color:var(--a24t)}.tl .ok{background:var(--a6);color:var(--a6t);flex:1}.tl .iv{background:var(--a0);color:var(--a0t);flex:1}
 .tl .tk{position:relative;height:20px;font-size:13px;color:var(--mute)}.tl .tk span{position:absolute;transform:translateX(-50%)}.tl .tk span:first-child{transform:none}
-.cmp{margin:12px 0 0}.cmp>b{display:block;font-size:14px;margin-top:10px;line-height:1.5}.bar{display:grid;grid-template-columns:62px minmax(0,1fr) 66px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.bar i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--in);width:var(--w);min-width:2px}.bar i.x{background:var(--ne)}.bar i.gr{background:var(--g)}.bar span:last-child{font-weight:700;white-space:nowrap}
+.cmp{margin:12px 0 0}.cmp>b{display:block;font-size:14px;margin-top:10px;line-height:1.5}.bar{display:grid;grid-template-columns:62px minmax(0,1fr) 66px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.bar i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--in);width:var(--w);min-width:2px}.bar i.x{background:var(--ne)}.bar i.gr{background:var(--g)}.bar i.py{background:light-dark(#d0648a,#e88aac)}.bar span:last-child{font-weight:700;white-space:nowrap}
 </style>
 <h2>牠適合幾歲絕育？</h2>
-<p class="lead">體型、品種和性別不同，建議的年齡也不一樣。選好牠的品種或成犬體重，就能看到<b>研究建議的最早年齡</b>。</p>
+<div class="st"><p class="lead">體型、品種和性別不同，建議的年齡也不一樣。選好牠的品種或成犬體重，就能看到<b>研究建議的最早年齡</b>。資料來自<b>美國加州大學戴維斯分校（UC Davis）獸醫教學醫院</b><sup class="ref">[1–3]</sup>。</p><img class="pic" src="/assets/stickers/dog-hello.webp" width="331" height="420" alt=""></div>
 <div class="tool">
 <div class="seg" id="mode" role="group" aria-label="品種犬或米克斯"><button type="button" data-v="b" aria-pressed="true">品種犬</button><button type="button" data-v="m" aria-pressed="false">米克斯／其他犬種</button></div>
 <div id="pb"><label class="lab" for="q">輸入品種名稱</label><input id="q" type="search" autocomplete="off" placeholder="例如 柯基、黃金、poodle" aria-describedby="qn"><p class="small" id="qn" role="status">也可以直接點常見品種：</p><div class="hits" id="hits"></div><div class="chips" id="chips"></div><label class="lab" for="sel">或從選單挑選</label><select id="sel"></select></div>
@@ -88,7 +89,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <span class="lab">性別</span><div class="seg" id="sex" role="group" aria-label="性別"><button type="button" data-v="a" aria-pressed="true">都看</button><button type="button" data-v="m" aria-pressed="false">公犬</button><button type="button" data-v="f" aria-pressed="false">母犬</button></div>
 </div>
 <div id="out" aria-live="polite"></div>
-<div class="tip"><b>這個結果怎麼看？</b><br>這是「<b>想絕育的話，最早從幾歲開始比較好</b>」，目的是不增加關節疾病和部分癌症的風險，<b>不代表每隻狗狗到了這個年齡都一定要絕育</b><sup class="ref">[3]</sup>。實際時間請和獸醫師討論。</div>
+<div class="tip st"><div><b>這個結果怎麼看？</b><br>這是「<b>想絕育的話，最早從幾歲開始比較好</b>」，目的是不增加關節疾病和部分癌症的風險，<b>不代表每隻狗狗到了這個年齡都一定要絕育</b><sup class="ref">[3]</sup>。實際時間請和獸醫師討論。</div><img class="pic" src="/assets/stickers/dog-ball.webp" width="280" height="401" alt=""></div>
 <div class="next"><a href="#why">下一頁：為什麼看年齡 →</a></div>
 </div></section>
 
@@ -96,7 +97,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-why"><div class="wrap">
 <style>.grow{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px}.grow text{fill:var(--ink);font-family:inherit}.grow .d{fill:var(--g)}.sizes{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.sizes img{display:block;width:100%;height:auto}.sizes figcaption{display:grid;grid-template-columns:25fr 28fr 47fr;gap:4px;padding:12px 6px 14px;text-align:center;font-size:clamp(13px,1.9vw,17px);line-height:1.5}.sizes b{display:block;color:var(--gt);white-space:nowrap}.dz{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.dz li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.dz b{display:block;color:var(--gt);font-size:17px}</style>
 <h2>體型越大，越值得等牠長大</h2>
-<p class="lead">性荷爾蒙會幫忙通知骨頭「可以停止生長了」。<b>太早絕育，生長板會比較晚閉合</b>，腿骨可能多長一點點，影響關節的排列<sup class="ref">[1]</sup>。</p>
+<div class="st"><p class="lead">性荷爾蒙會幫忙通知骨頭「可以停止生長了」。<b>太早絕育，生長板會比較晚閉合</b>，腿骨可能多長一點點，影響關節的排列<sup class="ref">[1]</sup>。</p><img class="pic w" src="/assets/stickers/dog-body-run.webp" width="510" height="370" alt=""></div>
 <figure class="sizes"><img src="img/dog-sizes.jpg" width="1200" height="544" alt="三種體型的狗狗並排：小型的馬爾濟斯、中大型的拉布拉多、巨型的獒犬"><figcaption><span><b>未滿 20 公斤</b>絕育年齡沒看到關節差異</span><span><b>20–39 公斤</b>建議滿 1 歲</span><span><b>40 公斤以上</b>公犬滿 2 歲<br>母犬滿 1 歲</span></figcaption></figure>
 <p class="small">米克斯依成犬體重的建議<sup class="ref">[2]</sup>。品種犬有各自的差異，請用<a class="in" href="#tool">查詢小工具</a>。</p>
 <h3>研究追蹤了哪些疾病？</h3>
@@ -109,7 +110,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li><b>親戚也可能不一樣。</b>黃金獵犬母犬絕育後癌症比例增加，拉布拉多卻沒有<sup class="ref">[1]</sup>。</li></ul></div>
 <h3>這些數字的限制</h3>
 <div class="card"><ul>
-<li>資料來自<b>美國一間大學動物醫院的病歷</b>，是回顧性研究。它能看出「有關聯」，但不能證明每個病例都是絕育造成的。</li>
+<li>資料來自<b>美國加州大學戴維斯分校（UC Davis）獸醫教學醫院的病歷</b>，是回顧性研究。它能看出「有關聯」，但不能證明每個病例都是絕育造成的。</li>
 <li>有些品種隻數很少，數字容易偏高或偏低。</li>
 <li>追蹤到 11 歲為止，而且多數病歷沒有到那麼老，<b>老年才常見的乳腺腫瘤會被低估</b><sup class="ref">[1,2]</sup>。</li>
 <li>研究裡的絕育是<b>切除卵巢或睪丸</b>，沒有評估保留性腺的手術<sup class="ref">[3]</sup>。</li></ul></div>
@@ -127,7 +128,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 </style>
 <h2>圖表比較</h2>
 <h3 style="margin-top:.6em">40 個犬種，建議最早幾歲？</h3>
-<p>超過一半的品種和性別，滿 6 個月後就沒有看到明顯的風險增加。<sup class="ref">[3]</sup></p>
+<div class="st"><p>超過一半的品種和性別，滿 6 個月後就沒有看到明顯的風險增加。<sup class="ref">[3]</sup></p><img class="pic" src="/assets/stickers/dog-cool.webp" width="331" height="409" alt=""></div>
 <div class="card" id="cs"></div>
 <h3>米克斯：關節疾病的比例</h3>
 <p>體型越大，越早絕育的差別越明顯。<sup class="ref">[2]</sup></p>
@@ -141,18 +142,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <p>點品種名稱可以看詳細原因。</p>
 <div class="seg" id="fl" role="group" aria-label="依建議年齡篩選"></div>
 <table class="all"><thead><tr><th scope="col">品種</th><th scope="col" style="text-align:center">公犬</th><th scope="col" style="text-align:center">母犬</th></tr></thead><tbody id="tb"></tbody></table>
-<p class="small">年齡代表「不要早於」。表格依 2024 年更新的 40 犬種建議<sup class="ref">[3]</sup>。</p>
+<p class="small">年齡代表「不要早於」。表格依加州大學戴維斯分校 2024 年更新的 40 犬種建議<sup class="ref">[3]</sup>。</p>
 <div class="next"><a href="#decide">下一頁：要不要絕育 →</a></div>
 </div></section>
 
 <!-- ============ 要不要 ============ -->
 <section class="view band" id="v-decide"><div class="wrap">
 <h2>那到底要不要絕育？</h2>
-<p class="lead">「幾歲做」和「要不要做」是兩個問題<sup class="ref">[3]</sup>。<b>沒有一個答案適合所有狗狗</b>，要一起看品種、性別、健康狀況和生活環境。</p>
+<div class="st"><p class="lead">「幾歲做」和「要不要做」是兩個問題<sup class="ref">[3]</sup>。<b>沒有一個答案適合所有狗狗</b>，要一起看品種、性別、健康狀況和生活環境。</p><img class="pic" src="/assets/stickers/dog-question.webp" width="298" height="420" alt=""></div>
 <div class="cards">
 <div class="card"><h3>絕育的好處</h3><ul>
 <li><b>避免意外懷孕</b>，也減少走失和棄養的小狗。</li>
-<li><span class="sx f">母</span> <b>大幅降低子宮蓄膿的風險</b><sup class="ref">[4]</sup>。研究中，沒絕育的母犬依品種和體型有 0–16% 得過<sup class="ref">[1,2]</sup>。</li>
+<li><span class="sx f">母</span> <b>大幅降低子宮蓄膿的風險</b><sup class="ref">[4]</sup>。瑞典的保險資料中，沒絕育的母犬在 10 歲前約 <b>19%</b> 得過，品種差異很大：伯恩山犬 66%、馬爾濟斯 8%<sup class="ref">[15]</sup>。</li>
 <li><span class="sx f">母</span> 降低乳腺腫瘤的機會；不過整合分析認為，目前證據的強度偏弱<sup class="ref">[1,4]</sup>。</li>
 <li><span class="sx f">母</span> 不再受發情後黃體素影響血糖，減少<a class="in" href="/diabetes/">糖尿病</a>的一項風險<sup class="ref">[5]</sup>。</li>
 <li><span class="sx">公</span> 降低良性攝護腺肥大的機會<sup class="ref">[4]</sup>，也不會得睪丸腫瘤。</li></ul></div>
@@ -162,7 +163,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li><span class="sx f">母</span> 部分母犬可能漏尿，越早絕育風險越高<sup class="ref">[4]</sup>。</li>
 <li><span class="sx">公</span> 攝護腺癌在絕育公犬比較常見，但整體很少見，一生的機率不到 1%<sup class="ref">[4]</sup>。</li>
 <li>成犬手術的恢復比幼犬慢一些，費用也可能較高<sup class="ref">[3]</sup>。</li></ul></div></div>
-<div class="alert"><b>想晚一點絕育，記得先申報</b><br>台灣《動物保護法》規定，狗狗的飼主應該為牠絕育；想免絕育或繁殖，需要向主管機關申報並提出繁殖管理說明。違反可處 <b>5 萬元以上、25 萬元以下</b>罰鍰<sup class="ref">[6]</sup>。曾有飼主打算等狗狗滿 1 歲再絕育，沒有申報而收到 5 萬元罰單<sup class="ref">[7]</sup>。<br>決定延後前，請先向<b>所在縣市的動物保護處（所）</b>確認怎麼辦理；收到通知公文時，記得在期限內回覆。</div>
+<div class="alert st"><div><b>想晚一點絕育，記得先申報</b><br>台灣《動物保護法》規定，狗狗的飼主應該為牠絕育；想免絕育或繁殖，需要向主管機關申報並提出繁殖管理說明。違反可處 <b>5 萬元以上、25 萬元以下</b>罰鍰<sup class="ref">[6]</sup>。曾有飼主打算等狗狗滿 1 歲再絕育，沒有申報而收到 5 萬元罰單<sup class="ref">[7]</sup>。<br>決定延後前，請先向<b>所在縣市的動物保護處（所）</b>確認怎麼辦理；收到通知公文時，記得在期限內回覆。</div><img class="pic w b" src="/assets/stickers/dog-body-howl.webp" width="597" height="364" alt=""></div>
 <h3>等待絕育的這段時間，要做到這些</h3>
 <div class="cards"><div class="card"><h3><span class="sx f">母犬</span> 沒絕育時</h3><ul><li>發情期<b>全程牽繩</b>，和沒絕育的公犬分開。</li><li>定期摸摸看乳房有沒有硬塊。</li><li>記錄每次發情的日期。</li></ul></div>
 <div class="card"><h3><span class="sx">公犬</span> 沒絕育時</h3><ul><li>外出牽繩，防止走失和意外配種。</li><li>注意兩側睪丸有沒有變大、大小不一。</li><li>定期檢查攝護腺。尿尿或大便困難、尿中帶血，請就醫。</li></ul></div></div>
@@ -176,7 +177,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-behavior"><div class="wrap">
 <style>.bh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:10px}.bh .card{border-top:0}.bh .ev{font-size:15px;margin:0 0 8px}.bar.w{grid-template-columns:112px minmax(0,1fr) 76px}.steps{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:#4f8f1f;color:#fff;font-weight:700;display:grid;place-items:center}</style>
 <h2>絕育可以改善行為嗎？</h2>
-<p class="lead">要看是<b>哪一種行為</b>。和性荷爾蒙有關的行為比較可能改善；<b>害怕、緊張和攻擊，不能只靠絕育解決</b>。</p>
+<div class="st"><p class="lead">要看是<b>哪一種行為</b>。和性荷爾蒙有關的行為比較可能改善；<b>害怕、緊張和攻擊，不能只靠絕育解決</b>。</p><img class="pic w" src="/assets/stickers/dog-body-play.webp" width="489" height="341" alt=""></div>
 <div class="bh">
 <div class="card"><span class="ev n">比較可能改善</span><ul><li>公犬騎乘、在家裡尿尿做記號、到處遊蕩</li><li>母犬發情期的行為</li></ul></div>
 <div class="card"><span class="ev t">不一定</span><ul><li>攻擊家人、陌生人或其他狗狗</li><li>過度興奮、吠叫、破壞東西</li></ul></div>
@@ -197,7 +198,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <h3>為了行為想絕育，可以這樣做</h3>
 <ol class="steps"><li><div><b>先記錄行為</b><br>什麼時候發生、對誰、發生前有什麼事。可以拍影片，但不要刻意刺激牠。</div></li><li><div><b>排除身體不舒服</b><br>疼痛、泌尿道疾病、皮膚癢，都可能讓狗狗變兇或亂尿尿。</div></li><li><div><b>分辨原因</b><br>是和發情有關，還是害怕、護食、分離焦慮？後面這幾種需要行為治療和訓練。</div></li><li><div><b>公犬可以考慮先試「可逆」的方式</b><br>去勢植入劑（deslorelin）能暫時降低睪固酮，先看看行為會不會改變，再決定要不要手術。剛植入時荷爾蒙會<b>短暫上升</b>，行為可能先變明顯<sup class="ref">[14]</sup>，請由獸醫師評估。</div></li></ol>
 <h3>會影響老年的認知功能嗎？</h3>
-<p>有研究發現，絕育的老年公犬認知退化可能比較快<sup class="ref">[2]</sup>，但資料很少，還不能下定論。家有老犬，可以定期做<a class="in" href="/cds-score/">認知功能評分</a>。</p>
+<div class="st"><p>有研究發現，絕育的老年公犬認知退化可能比較快<sup class="ref">[2]</sup>，但資料很少，還不能下定論。家有老犬，可以定期做<a class="in" href="/cds-score/">認知功能評分</a>。</p><img class="pic" src="/assets/stickers/dog-sleep.webp" width="353" height="372" alt=""></div>
 <div class="next"><a href="#faq">下一頁：常見問題 →</a></div>
 </div></section>
 
@@ -206,10 +207,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <style>.qa{display:grid;gap:12px}.qa details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.qa summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--gt);background:var(--g2);cursor:pointer;min-height:52px}.qa summary:focus-visible{outline-offset:-3px}.qa details>div{padding:12px 18px 16px}</style>
 <h2>常見問題</h2>
 <div class="qa">
-<details open><summary>牠已經很早就絕育了，怎麼辦？</summary><div><b>不用自責。</b>大多數早絕育的狗狗並沒有得到這些疾病。現在最有幫助的是<b>維持標準體重</b>、適度運動並定期健檢。走路跛、起身慢、不愛跳時，請早點就醫。</div></details>
-<details><summary>我的狗狗不在這 40 個品種裡？</summary><div>例如柴犬、法國鬥牛犬、比熊都不在研究裡，所以<b>沒有專屬數據</b>。作者建議可以參考血緣相近的品種，或米克斯的體重建議<sup class="ref">[1]</sup>，但品種之間差異可能很大，請和獸醫師討論。<br><a class="in" href="#tool">用成犬體重查 →</a></div></details>
+<details open><summary>牠已經很早就絕育了，怎麼辦？</summary><div class="st"><div><b>不用自責。</b>大多數早絕育的狗狗並沒有得到這些疾病。現在最有幫助的是<b>維持標準體重</b>、適度運動並定期健檢。走路跛、起身慢、不愛跳時，請早點就醫。</div><img class="pic" src="/assets/stickers/dog-love.webp" width="287" height="420" alt=""></div></details>
+<details><summary>我的狗狗不在這 40 個品種裡？</summary><div>例如柴犬、比熊、法國鬥牛犬都不在研究裡，所以<b>沒有專屬數據</b>。中小型犬通常可以滿 6 個月後，再和獸醫師討論。作者建議可以參考血緣相近的品種，或米克斯的體重建議<sup class="ref">[1]</sup>，但品種之間差異可能很大，請和獸醫師討論。<br><a class="in" href="#tool">用成犬體重查 →</a></div></details>
 <details><summary>小型犬需要等到 1 歲嗎？</summary><div><b>多數不需要。</b>多數小型犬沒有看到絕育年齡造成的差別，滿 6 個月後可以和獸醫師選擇適合的時間。例外包括<b>波士頓㹴公犬、迷你貴賓公犬</b>（建議滿 1 歲）和<b>西施母犬</b>（建議滿 2 歲）<sup class="ref">[1,3]</sup>。臘腸母犬兩篇研究的建議不同，請用查詢小工具看說明。</div></details>
-<details><summary>黃金獵犬母犬真的不要絕育嗎？</summary><div>研究發現，黃金獵犬母犬<b>不論幾歲絕育，癌症比例都比沒絕育的高</b>，所以 2024 年的表格建議「保留不絕育」<sup class="ref">[3]</sup>。2020 年的原文也提供另一個選擇：<b>滿 1 歲時絕育，並持續留意癌症</b><sup class="ref">[1]</sup>。<br>不絕育就要承擔子宮蓄膿和懷孕的風險，請和獸醫師一起權衡。</div></details>
+<details><summary>黃金獵犬母犬真的不要絕育嗎？</summary><div>研究發現，黃金獵犬母犬<b>不論幾歲絕育，癌症比例都比沒絕育的高</b>，所以 2024 年的表格建議「保留不絕育」<sup class="ref">[3]</sup>。2020 年的原文也提供另一個選擇：<b>滿 1 歲時絕育，並持續留意癌症</b><sup class="ref">[1]</sup>。<br>所以可以考慮的是「<b>滿 1 歲以後，或不絕育</b>」。不絕育要承擔懷孕和子宮蓄膿的風險，黃金獵犬約 <b>36%</b> 在 10 歲前得過<sup class="ref">[15]</sup>，請和獸醫師一起權衡。</div></details>
 <details><summary>母犬要等第一次發情後再絕育嗎？</summary><div>建議滿 1 歲或 2 歲才絕育的品種，通常會先經歷發情。手術時間請<b>避開發情期和剛結束發情的階段</b>，等荷爾蒙穩定後再安排<sup class="ref">[4]</sup>，由獸醫師依發情紀錄決定。</div></details>
 <details><summary>公犬早點絕育，比較不會兇嗎？</summary><div><b>不一定。</b>絕育大約能讓四分之一的公犬減少攻擊行為，而且青春期前做，並沒有比成年後做更有效<sup class="ref">[1]</sup>。有些研究發現，較少接觸性荷爾蒙的狗狗反而更容易害怕<sup class="ref">[3]</sup>。有攻擊或害怕的問題，請先找獸醫師評估行為。<br><a class="in" href="#behavior">看絕育對行為的影響 →</a></div></details>
 <details><summary>可以只結紮、保留卵巢或睪丸嗎？</summary><div>有輸精管結紮、保留卵巢的子宮切除等方式，但<b>犬種建議年齡的研究沒有評估這些方式</b><sup class="ref">[3]</sup>。保留性腺後仍會有發情行為，也仍需留意乳腺、睪丸和攝護腺問題。不是每間醫院都有提供，請先諮詢獸醫師。</div></details>
@@ -233,6 +234,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li>Zink C, et al. Vasectomy and ovary-sparing spay in dogs: comparison of health and behavior outcomes with gonadectomized and sexually intact dogs. J Am Vet Med Assoc. 2023;261(3):366-374. <a href="https://doi.org/10.2460/javma.22.08.0382">doi:10.2460/javma.22.08.0382</a></li>
 <li>Arroube A, Pereira AF. Dog neuter, yes or no? A summary of the motivations, benefits, and harms, with special emphasis on the behavioral aspect. Animals. 2025;15(7):1063. <a href="https://doi.org/10.3390/ani15071063">doi:10.3390/ani15071063</a></li>
 <li>Masson S, Medam T, Raibon E, Fontaine C, Levy X. Double-blind, placebo-controlled trial of cyproterone acetate to prevent flare-up effect on dogs implanted with deslorelin. Front Vet Sci. 2021;8:714154. <a href="https://doi.org/10.3389/fvets.2021.714154">doi:10.3389/fvets.2021.714154</a></li>
+<li>Jitpean S, Hagman R, Ström Holst B, et al. Breed variations in the incidence of pyometra and mammary tumours in Swedish dogs. Reprod Domest Anim. 2012;47 Suppl 6:347-350. <a href="https://doi.org/10.1111/rda.12103">doi:10.1111/rda.12103</a></li>
 </ol></div></div></div>
 </main>
 <footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#3f7618;font-size:15px;font-weight:700;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
@@ -243,7 +245,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
    證據 s=有統計差異 t=有增加趨勢 n=沒看到增加 z=因體型保守建議 d=兩篇不同；%可寫 [數值,'顯示文字'] */
 const N='沒有看到絕育年齡增加關節疾病或癌症的風險，滿 6 個月後可以和獸醫師選擇適合的時間。',BIG='因為體型很大、骨骼成熟較晚，作者認為可以考慮等到<b>超過 1 歲</b>再絕育。',n=[6,'n',N,[]];
 const B=[
-['黃金獵犬','Golden Retriever','黃金 黃金獵犬',[12,'s','未滿 1 歲絕育，關節疾病和癌症的比例都增加。',[['j','未滿 6 個月',5,25,1],['j','6–11 個月',5,11,1],['c','未滿 6 個月',15,19,1]]],[0,'s','不論幾歲絕育，癌症比例都增加；未滿 1 歲絕育，關節疾病也增加。2020 年原文的另一個選擇是<b>滿 1 歲時絕育，並持續留意癌症</b>。',[['c','6–11 個月',5,17,1],['c','1 歲以後',5,14,1],['j','未滿 6 個月',4,18,1]]]],
+['黃金獵犬','Golden Retriever','黃金 黃金獵犬',[12,'s','未滿 1 歲絕育，關節疾病和癌症的比例都增加。',[['j','未滿 6 個月',5,25,1],['j','6–11 個月',5,11,1],['c','未滿 6 個月',15,19,1]]],[0,'s','不論幾歲絕育，癌症比例都增加；未滿 1 歲絕育，關節疾病也增加。2024 年的表格建議不絕育；2020 年原文的另一個選擇是<b>滿 1 歲時絕育，並持續留意癌症</b>。',[['c','6–11 個月',5,17,1],['c','1 歲以後',5,14,1],['j','未滿 6 個月',4,18,1]],['滿 1 歲以後，<span style="white-space:nowrap">或不絕育</span>','不建議未滿 1 歲絕育；請和獸醫師討論',12,'1 歲後或不絕育']]],
 ['拉布拉多','Labrador Retriever','拉拉 拉不拉多 尋回犬',[6,'s','未滿 6 個月絕育，關節疾病增加。',[['j','未滿 6 個月',6,13,1]]],[12,'s','未滿 1 歲絕育，關節疾病增加。',[['j','未滿 1 歲',6,[12,'11–12%'],1]]]],
 ['德國狼犬','German Shepherd','德國牧羊犬 狼狗 gsd',[24,'s','未滿 2 歲絕育，關節疾病增加。',[['j','未滿 6 個月',6,19,1],['j','6–11 個月',6,18,1],['j','1–2 歲',6,9,1]]],[24,'s','關節疾病增加，漏尿的比例也增加。',[['j','未滿 6 個月',5,20,1],['j','6–11 個月',5,15,1],['u','未滿 2 歲',null,[9,'最高 9%'],1]]]],
 ['柯基','Corgi','柯基犬 威爾斯 潘布魯克 卡提根 pembroke cardigan',[6,'t','關節疾病沒有明顯增加，但未滿 6 個月絕育的公犬，椎間盤疾病比例較高（沒有做統計檢定）。',[['i','未滿 6 個月',3,18,0]]],[6,'n','沒有看到關節疾病、椎間盤疾病或癌症增加，滿 6 個月後可以和獸醫師選擇適合的時間。',[]]],
@@ -270,7 +272,7 @@ const B=[
 ['西高地白㹴','West Highland White Terrier','西高地 西高地白梗 westie',n,[6,'t','沒有看到關節疾病或癌症增加。未滿 6 個月絕育的母犬漏尿較多，作者認為可以考慮<b>等到 1 歲</b>。',[['u','未滿 6 個月',null,14,0],['u','6–11 個月',null,6,0]]]],
 ['拳師犬','Boxer','拳師',[24,'s','未滿 2 歲絕育，癌症比例增加。',[['c','未滿 2 歲',17,32,1]]],[24,'t','和公犬有相同的增加趨勢，但沒有達到統計差異。',[['c','未滿 2 歲',11,[20,'最高 20%'],0]]]],
 ['羅威那','Rottweiler','洛威拿 羅威納',[12,'s','未滿 1 歲絕育，關節疾病增加。',[['j','6–11 個月',8,22,1],['j','未滿 6 個月',8,10,1]]],[6,'s','未滿 6 個月絕育，關節疾病增加，主要是前十字韌帶斷裂。',[['j','未滿 6 個月',16,43,1]]]],
-['杜賓犬','Doberman Pinscher','杜賓',[0,'t','1 歲以後絕育，癌症比例較高，但沒有達到統計差異。2020 年原文的另一個選擇是<b>滿 1 歲前絕育</b>；作者也說明這個建議依據的資料有限。',[['c','1 歲',2,6,0],['c','2–8 歲',2,13,0]]],[24,'s','建議晚一點，主要是因為<b>漏尿</b>明顯增加。',[['u','未滿 6 個月',null,25,1],['u','1–2 歲',null,19,1],['j','未滿 1 歲',0,11,0]]]],
+['杜賓犬','Doberman Pinscher','杜賓',[0,'t','1 歲以後絕育，癌症比例較高，但沒有達到統計差異。2020 年原文的另一個選擇是<b>滿 1 歲前絕育</b>；作者也說明這個建議依據的資料有限。',[['c','1 歲',2,6,0],['c','2–8 歲',2,13,0]],['不建議絕育','另一個選擇是滿 1 歲前絕育；請和獸醫師討論',0,'不絕育']],[24,'s','建議晚一點，主要是因為<b>漏尿</b>明顯增加。',[['u','未滿 6 個月',null,25,1],['u','1–2 歲',null,19,1],['j','未滿 1 歲',0,11,0]]]],
 ['伯恩山犬','Bernese Mountain Dog','伯恩山 伯恩',[24,'s','未滿 2 歲絕育，關節疾病約為 6 倍。原文建議等到<b>遠超過 2 歲</b>。',[['j','未滿 2 歲',4,[24,'23–24%'],1]]],[6,'t','未滿 6 個月絕育，關節疾病和癌症有增加的趨勢，但沒有達到統計差異。滿 6 個月後可以和獸醫師選擇適合的時間。',[]]],
 ['大丹','Great Dane','大丹犬',[6,'n','沒有看到風險增加。'+BIG,[]],[6,'n','沒有看到風險增加。'+BIG,[]]],
 ['聖伯納','Saint Bernard','聖伯納犬',[6,'n','沒有看到風險增加；研究裡隻數較少，請和獸醫師討論是否再晚一點。',[]],[6,'s','未滿 6 個月絕育的母犬全部有關節疾病，但<b>隻數非常少</b>，數字只能參考。'+BIG,[['j','未滿 6 個月',6,100,1,'隻數非常少']]]],
@@ -284,8 +286,13 @@ const B=[
 ['長毛／短毛柯利','Collie','柯利 蘇格蘭牧羊犬 靈犬萊西 長毛牧羊犬',n,[12,'t','未滿 6 個月絕育癌症較多，6–11 個月絕育漏尿較多，但隻數很少，沒有達到統計差異。',[['c','未滿 6 個月',0,40,0,'隻數很少'],['u','6–11 個月',null,13,0]]]],
 ['英國激飛獵犬','English Springer Spaniel','激飛 史賓格 獵犬',n,[12,'t','建議晚一點，是因為<b>漏尿</b>較多，但沒有達到統計差異。',[['u','6–11 個月',null,13,0]]]]
 ];
+/* 沒有專屬研究，但台灣常見：依中小型犬的一般建議 */
+const g=[6,'x','目前<b>沒有這個品種的專屬研究</b>。中小型犬通常可以滿 6 個月後，再和獸醫師選擇適合的時間。',[]],
+E=[['柴犬','Shiba Inu','柴柴 豆柴 shiba',g,g],['比熊犬','Bichon Frise','比熊 bichon',g,g]],P=B.concat(E);
+/* 沒絕育母犬 10 歲前得過子宮蓄膿的比例（Jitpean 2012 表 1），原表沒有的品種不列 */
+const PY={'Golden Retriever':36,'Labrador Retriever':28,'German Shepherd':31,'Dachshund':15,'Toy Poodle':26,'Standard Poodle':33,'Chihuahua':[26,'23–26%'],'Maltese':8,'Pomeranian':19,'Yorkshire Terrier':21,'Shih Tzu':16,'Pug':48,'Beagle':20,'Border Collie':13,'Siberian Husky':14,'Shetland Sheepdog':23,'Cocker Spaniel':[36,'32–36%'],'Cavalier King Charles Spaniel':48,'Jack Russell Terrier':12,'West Highland White Terrier':24,'Boxer':28,'Rottweiler':58,'Doberman Pinscher':43,'Bernese Mountain Dog':66,'Great Dane':62,'Newfoundland':50,'Irish Wolfhound':58,'Rhodesian Ridgeback':20,'Collie':44,'English Springer Spaniel':32,'Shiba Inu':17,'Bichon Frise':16};
 /* 不在研究裡、台灣常見 */
-const X=['柴犬 shiba','法國鬥牛犬 法鬥 鬥牛犬 french bulldog','比熊 比熊犬 bichon','台灣犬 土狗 黑狗','秋田 秋田犬 akita','薩摩耶 samoyed','鬆獅 鬆獅犬 chow','沙皮 沙皮狗 shar pei','蝴蝶犬 papillon','北京犬 京巴 pekingese','日本狐狸犬 銀狐 spitz','標準雪納瑞 巨型雪納瑞','迷你品 迷你杜賓 minpin','阿拉斯加雪橇犬 阿拉斯加 malamute','大白熊 庇里牛斯山犬 pyrenees','比利時馬利諾犬 馬利諾 malinois','卡斯羅 cane corso 義大利獒犬','惠比特 whippet 靈緹 格力犬','大麥町 dalmatian 斑點狗','米克斯 混種 mix'];
+const X=['法國鬥牛犬 法鬥 鬥牛犬 french bulldog','台灣犬 土狗 黑狗','秋田 秋田犬 akita','薩摩耶 samoyed','鬆獅 鬆獅犬 chow','沙皮 沙皮狗 shar pei','蝴蝶犬 papillon','北京犬 京巴 pekingese','日本狐狸犬 銀狐 spitz','標準雪納瑞 巨型雪納瑞','迷你品 迷你杜賓 minpin','阿拉斯加雪橇犬 阿拉斯加 malamute','大白熊 庇里牛斯山犬 pyrenees','比利時馬利諾犬 馬利諾 malinois','卡斯羅 cane corso 義大利獒犬','惠比特 whippet 靈緹 格力犬','大麥町 dalmatian 斑點狗','米克斯 混種 mix'];
 const j3=(a,b,c)=>[['j','未滿 6 個月',a,b,1],['j','6–11 個月',a,c,1]],W=[
 ['未滿 10 公斤',[6,'n','關節疾病非常少見，絕育後也沒有增加。癌症也沒有增加。研究認為任何年齡都沒有看到差別。',[]],[6,'n','關節疾病和癌症都沒有增加。研究認為任何年齡都沒有看到差別。',[]]],
 ['10–19 公斤',[6,'n','關節疾病非常少見，絕育後也沒有增加。研究認為任何年齡都沒有看到差別。',[]],[6,'n','關節疾病和癌症都沒有增加。未滿 2 歲絕育的母犬有 4–6% 漏尿。',[]]],
@@ -293,30 +300,30 @@ const j3=(a,b,c)=>[['j','未滿 6 個月',a,b,1],['j','6–11 個月',a,c,1]],W=
 ['30–39 公斤',[12,'s','未滿 1 歲絕育，關節疾病增加。',j3(8,17,11)],[12,'s','未滿 1 歲絕育，關節疾病增加；未滿 6 個月絕育的母犬漏尿也較多，但沒有統計差異。',j3(0,10,23)]],
 ['40 公斤以上',[24,'s','未滿 2 歲絕育，關節疾病增加，其中未滿 6 個月約為 3 倍。',[...j3(9,28,11),['j','1 歲',9,11,1]]],[12,'z','沒絕育的母犬就有 17% 有關節疾病，絕育後沒有明顯增加。因為體型大、骨骼成熟較晚，作者建議等到 1 歲。',[]]]];
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),v=x=>Array.isArray(x)?x[0]:x,tx=x=>Array.isArray(x)?x[1]:x+'%';
-const A={6:'滿 6 個月',12:'滿 1 歲',24:'滿 2 歲',0:'建議不絕育'},EV={s:'有統計差異',t:'有增加趨勢，還不確定',n:'沒看到風險增加',z:'因體型大的保守建議',d:'兩篇研究建議不同'},TY={j:'關節疾病',c:'癌症',u:'漏尿',i:'椎間盤疾病'};
+const A={6:'滿 6 個月',12:'滿 1 歲',24:'滿 2 歲',0:'建議不絕育'},EV={s:'有統計差異',t:'有增加趨勢，還不確定',n:'沒看到風險增加',z:'因體型大的保守建議',d:'兩篇研究建議不同',x:'沒有專屬研究'},TY={j:'關節疾病',c:'癌症',u:'漏尿',i:'椎間盤疾病'};
 const bar=(l,x,m,k)=>`<div class="bar"><span>${l}</span><i class="${k}" style="--w:${Math.max(v(x)/m*100,.5)}%"></i><span>${tx(x)}</span></div>`;
 let mode='b',cur=0,wt=null,sex='a';
-function sx(s,d){const [a,e,t,q]=d,m=Math.max(20,...q.flatMap(r=>[v(r[2])||0,v(r[3])]));
- return `<div class="card"><span class="sx ${s}">${s==='f'?'母犬':'公犬'}</span><div class="age">${A[a]}${a?'以後':''}<small>${a?'想絕育的話，不建議早於這個年齡':'2024 年表格的建議，請和獸醫師討論'}</small></div>
-<div class="tl" aria-hidden="true"><div class="tr">${a?`<span class="no" style="width:${a/36*100}%">${a>6?'先等等':''}</span><span class="ok">可以討論絕育</span>`:'<span class="iv">保留不絕育</span>'}</div><div class="tk">${[[0,'出生'],[6,'6 月'],[12,'1 歲'],[24,'2 歲']].map(k=>`<span style="left:${k[0]/36*100}%">${k[1]}</span>`).join('')}</div></div>
-<span class="ev ${e==='z'?'t':e}">${EV[e]}</span><p>${t}</p>${q.length?'<div class="cmp">'+q.map(r=>`<b>${TY[r[0]]}${r[5]?`（${r[5]}）`:''}・${r[1]}絕育${r[4]?'':'<span class="small">　未達統計差異</span>'}</b>${r[2]===null?'':bar('沒絕育',r[2],m,'')}${bar('絕育',r[3],m,'x')}`).join('')+'</div>':''}</div>`}
-function show(jump){const r=mode==='b'?(cur===null?null:B[cur]):(wt===null?null:W[wt]);if(!r){$('out').innerHTML='';return}
+function sx(s,d,p){const [a,e,t,q,o]=d,w=o?o[2]:a,m=Math.max(20,...q.flatMap(r=>[v(r[2])||0,v(r[3])]));
+ return `<div class="card"><span class="sx ${s}">${s==='f'?'母犬':'公犬'}</span><div class="age">${o?o[0]:A[a]+'以後'}<small>${o?o[1]:'想絕育的話，不建議早於這個年齡'}</small></div>
+<div class="tl" aria-hidden="true"><div class="tr">${w?`<span class="no" style="width:${w/36*100}%">${w>6?'先等等':''}</span><span class="ok">${o?'討論絕育，或不絕育':'可以討論絕育'}</span>`:'<span class="iv">保留不絕育</span>'}</div><div class="tk">${[[0,'出生'],[6,'6 月'],[12,'1 歲'],[24,'2 歲']].map(k=>`<span style="left:${k[0]/36*100}%">${k[1]}</span>`).join('')}</div></div>
+<span class="ev ${e==='z'?'t':e==='x'?'d':e}">${EV[e]}</span><p>${t}</p>${q.length?'<div class="cmp">'+q.map(r=>`<b>${TY[r[0]]}${r[5]?`（${r[5]}）`:''}・${r[1]}絕育${r[4]?'':'<span class="small">　未達統計差異</span>'}</b>${r[2]===null?'':bar('沒絕育',r[2],m,'')}${bar('絕育',r[3],m,'x')}`).join('')+'</div>':''}${s==='f'&&p?`<div class="cmp"><b>沒絕育，10 歲前得過子宮蓄膿<sup class="ref">[15]</sup></b>${bar('這個品種',p,70,'py')}${bar('所有品種',19,70,'')}</div>`:''}${a?'':'<p class="small">不絕育要依法申報，也要留意意外懷孕'+(s==='f'?'和子宮蓄膿':'')+'。<a class="in" href="#decide">看說明 →</a></p>'}</div>`}
+function show(jump){const r=mode==='b'?(cur===null?null:P[cur]):(wt===null?null:W[wt]);if(!r){$('out').innerHTML='';return}
  const b=mode==='b',M=r[b?3:1],F=r[b?4:2];
- $('out').innerHTML=`<h3 tabindex="-1">${b?r[0]:'成犬 '+r[0]}</h3><p class="small" style="margin-top:0">${b?r[1]:'米克斯的研究結果；研究沒有收錄的品種，只能作為參考'}</p><div class="two">${sex!=='f'?sx('',M):''}${sex!=='m'?sx('f',F):''}</div>`;
+ $('out').innerHTML=`<h3 tabindex="-1">${b?r[0]:'成犬 '+r[0]}</h3><p class="small" style="margin-top:0">${b?r[1]:'米克斯的研究結果；研究沒有收錄的品種，只能作為參考'}</p><div class="two">${sex!=='f'?sx('',M):''}${sex!=='m'?sx('f',F,b?PY[r[1]]:0):''}</div>`;
  if(jump)$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-function pick(i,jump){cur=i;$('sel').value=i;setMode('b');$('q').value=B[i][0];$('hits').innerHTML='';$('qn').textContent='目前顯示：'+B[i][0]+'。也可以直接點常見品種：';show(jump)}
+function pick(i,jump){cur=i;$('sel').value=i;setMode('b');$('q').value=P[i][0];$('hits').innerHTML='';$('qn').textContent='目前顯示：'+P[i][0]+'。也可以直接點常見品種：';show(jump)}
 const norm=s=>s.toLowerCase().replace(/[\s()（）／/·・]/g,'').replace(/臺/g,'台').replace(/梗/g,'㹴');
 function find(){const s=norm($('q').value);if(!s){$('hits').innerHTML='';$('qn').textContent='也可以直接點常見品種：';return}
- const h=B.map((b,i)=>[i,norm(b[0]+'|'+b[1]+'|'+b[2])]).filter(x=>x[1].includes(s)).map(x=>x[0]),x=X.filter(k=>norm(k).includes(s));
- $('hits').innerHTML=h.map(i=>`<button type="button" data-i="${i}"><b>${B[i][0]}</b><small>${B[i][1]}</small></button>`).join('')+x.map(k=>`<button type="button" data-w="1"><b>${k.split(' ')[0]}</b><small>不在研究裡，改用體重查 →</small></button>`).join('')+(h.length||x.length?'':'<button type="button" data-w="1"><b>改用成犬體重查</b><small>參考米克斯的研究結果 →</small></button>');
+ const h=P.map((b,i)=>[i,norm(b[0]+'|'+b[1]+'|'+b[2])]).filter(x=>x[1].includes(s)).map(x=>x[0]),x=X.filter(k=>norm(k).includes(s));
+ $('hits').innerHTML=h.map(i=>`<button type="button" data-i="${i}"><b>${P[i][0]}</b><small>${P[i][1]}</small></button>`).join('')+x.map(k=>`<button type="button" data-w="1"><b>${k.split(' ')[0]}</b><small>不在研究裡，改用體重查 →</small></button>`).join('')+(h.length||x.length?'':'<button type="button" data-w="1"><b>改用成犬體重查</b><small>參考米克斯的研究結果 →</small></button>');
  $('qn').textContent=h.length||x.length?`找到 ${h.length+x.length} 個，請點選：`:'研究裡沒有這個品種，或換個名稱再試試。'}
 function press(id,val){for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===String(val))}
 function setMode(m){mode=m;press('mode',m);$('pb').hidden=m!=='b';$('pm').hidden=m!=='m'}
 const seg=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press(id,b.dataset.v);f(b.dataset.v)});
-$('chips').innerHTML=[0,1,3,5,8,12,10,13,16,17].map(i=>`<button type="button" data-i="${i}">${B[i][0]}</button>`).join('');
+$('chips').innerHTML=[0,1,3,5,40,8,12,10,13,16,17,41].map(i=>`<button type="button" data-i="${i}">${P[i][0]}</button>`).join('');
 $('wt').innerHTML=W.map((w,i)=>`<button type="button" data-v="${i}" aria-pressed="false">${w[0]}</button>`).join('');
 const byName=(a,b)=>a[0].localeCompare(b[0],'zh-Hant-TW');
-$('sel').innerHTML='<optgroup label="研究收錄的 40 個犬種">'+B.map((b,i)=>[b[0],i]).sort(byName).map(([t,i])=>`<option value="${i}">${t}</option>`).join('')+'</optgroup><optgroup label="不在研究裡（改用體重查）">'+X.map(k=>[k.split(' ')[0]]).sort(byName).map(([t])=>`<option value="w">${t}</option>`).join('')+'</optgroup>';
+$('sel').innerHTML='<optgroup label="研究收錄的 40 個犬種">'+B.map((b,i)=>[b[0],i]).sort(byName).map(([t,i])=>`<option value="${i}">${t}</option>`).join('')+'</optgroup><optgroup label="沒有專屬研究（一般建議）">'+E.map((b,i)=>`<option value="${i+40}">${b[0]}</option>`).join('')+'</optgroup><optgroup label="不在研究裡（改用體重查）">'+X.map(k=>[k.split(' ')[0]]).sort(byName).map(([t])=>`<option value="w">${t}</option>`).join('')+'</optgroup>';
 const toWeight=()=>{$('sel').value=cur;setMode('m');show();$('wt').firstChild.focus()};
 $('sel').onchange=e=>{const x=e.target.value;if(x==='w')toWeight();else pick(+x,1)};
 seg('mode',x=>{setMode(x);show()});seg('wt',x=>{wt=+x;show(1)});seg('sex',x=>{sex=x;show()});
@@ -325,14 +332,14 @@ $('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.datas
 $('q').addEventListener('input',find);$('q').addEventListener('focus',()=>$('q').select());$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('hits').querySelector('button');if(b)b.click()}});
 /* 圖表 */
 const G=[6,12,24,0],cnt=k=>G.map(g=>B.filter(b=>b[k][0]===g).length);
-$('cs').innerHTML='<div class="key">'+G.map(g=>`<span style="--c:var(--a${g})">${A[g]}${g?'以後':''}</span>`).join('')+'</div>'+[[3,'公犬'],[4,'母犬']].map(([k,l])=>`<div class="stk"><span>${l}</span><div>${cnt(k).map((c,i)=>`<i class="a${G[i]}" style="--n:${c}" title="${A[G[i]]}">${c}</i>`).join('')}</div></div>`).join('')+'<p class="small">數字是品種數，公犬、母犬各 40 個。</p>';
+$('cs').innerHTML='<div class="key">'+G.map(g=>`<span style="--c:var(--a${g})">${g?A[g]+'以後':'不絕育（黃金母犬也可滿 1 歲後）'}</span>`).join('')+'</div>'+[[3,'公犬'],[4,'母犬']].map(([k,l])=>`<div class="stk"><span>${l}</span><div>${cnt(k).map((c,i)=>`<i class="a${G[i]}" style="--n:${c}" title="${A[G[i]]}">${c}</i>`).join('')}</div></div>`).join('')+'<p class="small">數字是品種數，公犬、母犬各 40 個。</p>';
 function mix(s){const k=s==='m'?1:2;$('cm').innerHTML=W.slice(2).map(w=>{const q=w[k][3];return `<div><h4>${w[0]}</h4>`+(q.length?bar('沒絕育',q[0][2],30,'')+q.map(r=>bar(r[1],r[3],30,'x')).join(''):bar('沒絕育',17,30,'')+'<p class="small">絕育後沒有明顯增加，原文沒有列出各年齡的數字。</p>')+'</div>'}).join('');
  $('cmn').textContent=s==='m'?'未滿 20 公斤的公犬幾乎沒有關節疾病，所以沒有畫出來。':'未滿 20 公斤的母犬有 2–5% 有關節疾病，絕育後沒有增加，所以沒有畫出來。40 公斤以上只有 17 隻沒絕育的母犬，數字僅供參考。'}
 function top(t){const L=[];for(const b of B)for(const k of [3,4]){const q=b[k][3].filter(r=>r[0]===t&&r[4]&&!r[5]&&r[2]!==null).sort((a,c)=>v(c[3])-v(a[3]))[0];if(q)L.push([b[0],k,q])}
  L.sort((a,b)=>v(b[2][3])-v(a[2][3]));$('cb').innerHTML=L.map(([m,k,q])=>`<div><h4>${m} <span class="sx ${k===4?'f':''}">${k===4?'母':'公'}</span></h4>${bar('沒絕育',q[2],45,'')}${bar(q[1],q[3],45,'x')}</div>`).join('');
  $('cbn').textContent=t==='j'?'聖伯納母犬的隻數非常少，沒有放進這張圖。':'癌症是指淋巴瘤、肥大細胞瘤、血管肉瘤、骨肉瘤至少一種。只有單一癌症數字的品種（德國指示犬、羅德西亞背脊犬），請看查詢小工具。'}
 $('fl').innerHTML='<button type="button" data-v="all" aria-pressed="true">全部</button>'+[12,24,0].map(g=>`<button type="button" data-v="${g}" aria-pressed="false">有「${A[g]}」</button>`).join('');
-function table(f){$('tb').innerHTML=B.map((b,i)=>[b,i]).filter(([b])=>f==='all'||b[3][0]===+f||b[4][0]===+f).map(([b,i])=>`<tr><td><button type="button" data-i="${i}">${b[0]}</button></td>${[3,4].map(k=>`<td class="a${b[k][0]}">${b[k][0]?A[b[k][0]]:'不絕育'}</td>`).join('')}</tr>`).join('')}
+function table(f){$('tb').innerHTML=B.map((b,i)=>[b,i]).filter(([b])=>f==='all'||b[3][0]===+f||b[4][0]===+f).map(([b,i])=>`<tr><td><button type="button" data-i="${i}">${b[0]}</button></td>${[3,4].map(k=>`<td class="a${b[k][0]}">${b[k][4]?b[k][4][3]:A[b[k][0]]}</td>`).join('')}</tr>`).join('')}
 $('tb').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);location.hash='tool';setTimeout(()=>$('out').scrollIntoView(),60)}};
 seg('ms',mix);seg('ds',top);seg('fl',table);mix('m');top('j');table('all');pick(0);
 /* 分頁 */

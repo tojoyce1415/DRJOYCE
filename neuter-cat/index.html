@@ -30,10 +30,11 @@ h1,h2,h3{line-height:1.35;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(2
 .small{font-size:14px;color:var(--mute)}a.in{color:var(--gt);font-weight:700}sup.ref{font-size:11px;color:var(--mute);margin-left:1px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.35em 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:10px}
-.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}.alert>b{color:var(--red)}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}.alert>b,.alert>div>b:first-child{color:var(--red)}@media(max-width:600px){.alert.st{display:block}.alert .pic{display:block;margin:8px 0 0 auto}.alert .pic.b{margin-bottom:-16px}}
 .tip{background:var(--tip);border:1px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
 .alert ul,.tip ul{margin:.3em 0;padding-left:1.2em}
 .next{display:flex;justify-content:flex-end;margin-top:26px}.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#4f8f1f;color:#fff;font-weight:700;text-decoration:none}
+.st{display:flex;align-items:center;justify-content:space-between;gap:16px}.st>:first-child{flex:1}.pic{flex:none;width:clamp(84px,20vw,128px);height:auto}.pic.w{width:clamp(112px,28vw,190px)}.pic.b{align-self:flex-end;margin-bottom:-16px}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--warnline);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -74,25 +75,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .ev{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 11px;margin:4px 0}.ev.s{background:var(--a24);color:var(--a24t)}.ev.t{background:var(--a12);color:var(--a12t)}.ev.n{background:var(--a6);color:var(--a6t)}.ev.d{background:var(--a0);color:var(--a0t)}
 .tl{margin:14px 0 6px}.tl .tr{display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:700;line-height:30px;text-align:center;white-space:nowrap}.tl .no{background:var(--a24);color:var(--a24t)}.tl .ok{background:var(--a6);color:var(--a6t);flex:1}.tl .iv{background:var(--a0);color:var(--a0t);flex:1}
 .tl .tk{position:relative;height:20px;font-size:13px;color:var(--mute)}.tl .tk span{position:absolute;transform:translateX(-50%)}.tl .tk span:first-child{transform:none}
-.cmp{margin:12px 0 0}.cmp>b{display:block;font-size:14px;margin-top:10px;line-height:1.5}.bar{display:grid;grid-template-columns:62px minmax(0,1fr) 66px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.bar i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--in);width:var(--w);min-width:2px}.bar i.x{background:var(--ne)}.bar i.gr{background:var(--g)}.bar span:last-child{font-weight:700;white-space:nowrap}
+.cmp{margin:12px 0 0}.cmp>b{display:block;font-size:14px;margin-top:10px;line-height:1.5}.bar{display:grid;grid-template-columns:62px minmax(0,1fr) 66px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.bar i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--in);width:var(--w);min-width:2px}.bar i.x{background:var(--ne)}.bar i.gr{background:var(--g)}.bar i.py{background:light-dark(#d0648a,#e88aac)}.bar span:last-child{font-weight:700;white-space:nowrap}
 .grow{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px}.grow text{fill:var(--ink);font-family:inherit}.b2{grid-template-columns:76px minmax(0,1fr) 58px}.b3{grid-template-columns:92px minmax(0,1fr) 84px}.num{display:block;font-size:30px;line-height:1.3;color:var(--gt)}.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;text-align:center}.dots>div{display:flex;flex-direction:column}.dots span{height:116px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border-bottom:2px solid var(--line);padding-bottom:4px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--ne)}.dots p{grid-column:1/-1;text-align:left}
 </style><style>.qa{display:grid;gap:12px}.qa details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.qa summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--gt);background:var(--g2);cursor:pointer;min-height:52px}.qa summary:focus-visible{outline-offset:-3px}.qa details>div{padding:12px 18px 16px}</style>
 <section class="view band" id="v-tool"><div class="wrap">
 <h2>貓咪幾個月大可以絕育？</h2>
-<p class="lead">一般貓咪<b>滿 5 個月即可絕育</b>，母貓建議在第一次發情前完成。<b>緬因貓的公貓是例外</b>，要多考慮髖部的骨頭還沒長好。</p>
+<div class="st"><p class="lead">一般貓咪<b>建議 5 月齡時絕育</b>，母貓建議在第一次發情前完成。<b>緬因貓的公貓是例外</b>，要多考慮髖部的骨頭還沒長好。</p><img class="pic" src="/assets/stickers/cat-look.webp" width="316" height="301" alt=""></div>
 <div class="tool">
 <span class="lab" style="margin-top:0">牠是哪一種貓？</span><div class="seg" id="kind" role="group" aria-label="貓咪種類"><button type="button" data-v="0" aria-pressed="true">米克斯／一般體型</button><button type="button" data-v="1" aria-pressed="false">緬因貓</button><button type="button" data-v="2" aria-pressed="false">其他大型貓</button></div>
 <p class="small">其他大型貓：挪威森林貓、西伯利亞貓、布偶貓，或混到緬因貓、長大後體型很大的貓咪。</p>
 <span class="lab">性別</span><div class="seg" id="sex" role="group" aria-label="性別"><button type="button" data-v="a" aria-pressed="true">都看</button><button type="button" data-v="m" aria-pressed="false">公貓</button><button type="button" data-v="f" aria-pressed="false">母貓</button></div></div>
 <div id="out" aria-live="polite"></div>
-<div class="tip"><b>這是和獸醫師討論的起點</b><br>實際時間還要看貓咪的體重、疫苗、健康狀況和家裡有沒有其他沒絕育的貓。</div>
+<div class="tip st"><div><b>這是和獸醫師討論的起點</b><br>實際時間還要看貓咪的體重、疫苗、健康狀況和家裡有沒有其他沒絕育的貓。</div><img class="pic" src="/assets/stickers/cat-laugh.webp" width="282" height="295" alt=""></div>
 <div class="next"><a href="#maine">下一頁：緬因貓的股骨頭問題 →</a></div>
 </div></section>
 
 <section class="view band" id="v-maine"><div class="wrap">
 <h2>緬因貓要特別注意：股骨頭骨骺滑脫</h2>
-<p class="lead">大腿骨頂端的「球」（股骨頭），是靠一層<b>生長板</b>和骨頭相連。生長板太晚閉合又承受較重的體重時，可能<b>沒有受傷也慢慢滑開</b>，這就是股骨頭骨骺滑脫（SCFE）。</p>
+<div class="st"><p class="lead">大腿骨頂端的「球」（股骨頭），是靠一層<b>生長板</b>和骨頭相連。生長板太晚閉合又承受較重的體重時，可能<b>沒有受傷也慢慢滑開</b>，這就是股骨頭骨骺滑脫（SCFE）。</p><img class="pic" src="/assets/stickers/cat-surprise.webp" width="301" height="323" alt=""></div>
 <svg class="grow" viewBox="0 0 640 300" role="img" aria-label="左圖：股骨頭穩穩接在大腿骨上。右圖：股骨頭從生長板的位置滑開">
 <defs><g id="fem"><path d="M52 92 Q74 78 88 92 L120 116 Q142 96 158 112 Q168 126 156 146 L148 250 L104 250 L104 160 Q100 146 84 138 L56 122Z" fill="light-dark(#f3e6cc,#cdbb98)" stroke="light-dark(#9b8250,#e9d9b5)" stroke-width="3" stroke-linejoin="round"/></g><path id="soc" d="M20 30 Q-6 74 26 128 L4 138 Q-40 74 2 20Z" fill="light-dark(#dfe5da,#4a5746)" stroke="light-dark(#7d8d75,#a5b59d)" stroke-width="3"/><path id="ball" d="M60 128 A36 36 0 1 1 84 82 Z" fill="light-dark(#fff8e8,#efe2c4)" stroke="light-dark(#9b8250,#e9d9b5)" stroke-width="3" stroke-linejoin="round"/></defs>
 <g transform="translate(90 10)"><use href="#soc"/><use href="#fem"/><use href="#ball"/><path d="M58 130 L86 80" stroke="var(--g)" stroke-width="6" stroke-linecap="round"/></g>
@@ -116,19 +117,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <h3>怎麼治療？</h3>
 <p>多數需要手術，例如<b>切除股骨頭</b>或<b>置換人工髖關節</b><sup class="ref">[1]</sup>。適合哪一種，由獸醫師依滑脫程度、體重和兩側狀況決定。</p>
 <h3>在家可以做的事</h3>
-<div class="card"><ul><li><b>維持標準體態</b>，成長期也不要餵太多。</li><li>大型貓用較低、有階梯的跳台，<b>地板止滑</b>。</li><li>買緬因貓前，詢問父母和手足有沒有髖部疾病。</li><li>每次回診請獸醫師檢查走路和髖部。</li></ul></div>
+<div class="card st"><ul><li><b>維持標準體態</b>，成長期也不要餵太多。</li><li>大型貓用較低、有階梯的跳台，<b>地板止滑</b>。</li><li>買緬因貓前，詢問父母和手足有沒有髖部疾病。</li><li>每次回診請獸醫師檢查走路和髖部。</li></ul><img class="pic" src="/assets/stickers/cat-body-love.webp" width="472" height="640" alt=""></div>
 <div class="next"><a href="#why">下一頁：好處和注意事項 →</a></div>
 </div></section>
 
 <section class="view band" id="v-why"><div class="wrap">
-<h2>為什麼滿 5 個月就可以絕育？</h2>
-<p class="lead">貓咪最早<b>約 4 個月大就可能懷孕</b><sup class="ref">[4]</sup>；母貓在 1 歲前絕育，得乳腺癌的機會也明顯較低。</p>
+<h2>為什麼建議 5 月齡時絕育？</h2>
+<div class="st"><p class="lead">貓咪最早<b>約 4 個月大就可能懷孕</b><sup class="ref">[4]</sup>；母貓在 1 歲前絕育，得乳腺癌的機會也明顯較低。</p><img class="pic" src="/assets/stickers/cat-body-happy.webp" width="390" height="640" alt=""></div>
 <h3>母貓：乳腺癌風險降低多少？</h3>
 <div class="card"><div class="cmp" style="margin:0"><div class="bar b3"><span>6 個月前</span><i class="gr" style="--w:91%"></i><span>降低 91%</span></div><div class="bar b3"><span>7–12 個月</span><i class="gr" style="--w:86%"></i><span>降低 86%</span></div><div class="bar b3"><span>13–24 個月</span><i class="gr" style="--w:11%"></i><span>降低 11%</span></div></div><p class="small">和沒絕育的母貓比較<sup class="ref">[5]</sup>。貓咪的乳腺腫瘤多數是惡性，所以母貓不建議拖過 1 歲。</p></div>
 <div class="cards">
 <div class="card"><h3>絕育的好處</h3><ul><li>避免意外懷孕。</li><li><span class="sx f">母</span> 不再發情嚎叫，避免卵巢和子宮疾病<sup class="ref">[6]</sup>。</li><li><span class="sx">公</span> 減少和其他貓打架；<b>噴尿不一定每隻都會改善</b><sup class="ref">[6]</sup>。</li><li>一般體型的貓咪在性成熟前後絕育，<b>沒有看到對健康、壽命和行為的不良影響</b><sup class="ref">[6]</sup>。</li></ul></div>
 <div class="card"><h3>需要留意的地方</h3><ul><li><b>容易變胖</b>，術後要重新計算食量。英國的追蹤研究中，4、5、6 個月絕育的貓咪體重沒有差別；7–12 個月絕育的，體重增加得比較慢<sup class="ref">[7]</sup>。</li><li>年輕、已絕育、體重較重的公貓，是股骨頭滑脫的主要族群<sup class="ref">[3]</sup>，但整體很少見。</li><li>過重也會增加<a class="in" href="/diabetes/">糖尿病</a>的機會。</li></ul></div></div>
-<div class="alert"><b>想晚一點絕育，記得先申報</b><br>台灣《動物保護法》規定，貓咪的飼主也應該為牠絕育；想免絕育或繁殖，需要向主管機關申報並提出繁殖管理說明。違反可處 <b>5 萬元以上、25 萬元以下</b>罰鍰<sup class="ref">[8]</sup>。決定延後前，請先向<b>所在縣市的動物保護處（所）</b>確認怎麼辦理。</div>
+<div class="alert st"><div><b>想晚一點絕育，記得先申報</b><br>台灣《動物保護法》規定，貓咪的飼主也應該為牠絕育；想免絕育或繁殖，需要向主管機關申報並提出繁殖管理說明。違反可處 <b>5 萬元以上、25 萬元以下</b>罰鍰<sup class="ref">[8]</sup>。決定延後前，請先向<b>所在縣市的動物保護處（所）</b>確認怎麼辦理。</div><img class="pic" src="/assets/stickers/cat-speechless.webp" width="308" height="326" alt=""></div>
 <h3>等待絕育的這段時間</h3>
 <div class="card"><ul><li><b>完全養在室內</b>，關好門窗。</li><li>和沒絕育的異性貓<b>分開</b>，包含兄弟姊妹和父母。</li><li>母貓突然精神差、不吃、喝多、陰部有分泌物，可能是<b>子宮蓄膿，請立刻就醫</b>。</li><li>公貓頻繁跑砂盆、<b>尿不出來，請立刻就醫</b>；不要當成噴尿。</li></ul></div>
 <div class="next"><a href="#faq">下一頁：常見問題 →</a></div>
@@ -137,8 +138,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <section class="view band" id="v-faq"><div class="wrap">
 <h2>常見問題</h2>
 <div class="qa">
-<details open><summary>緬因貓已經很早就絕育了，怎麼辦？</summary><div><b>不用太擔心，多數緬因貓不會得到這個病。</b>請維持標準體態，觀察走路和跳躍。2 歲前如果出現跛行或不愛跳，請盡早就醫拍 X 光。</div></details>
-<details><summary>緬因母貓也要等到 1 歲嗎？</summary><div><b>通常不用。</b>患病的 17 隻緬因貓中只有 1 隻是母貓<sup class="ref">[1]</sup>，而母貓在 1 歲前絕育，乳腺癌的風險明顯較低<sup class="ref">[5]</sup>。滿 5 個月即可和獸醫師安排，建議在第一次發情前完成。</div></details>
+<details open><summary>緬因貓已經很早就絕育了，怎麼辦？</summary><div class="st"><div><b>不用太擔心，多數緬因貓不會得到這個病。</b>請維持標準體態，觀察走路和跳躍。2 歲前如果出現跛行或不愛跳，請盡早就醫拍 X 光。</div><img class="pic" src="/assets/stickers/cat-love.webp" width="291" height="309" alt=""></div></details>
+<details><summary>緬因母貓也要等到 1 歲嗎？</summary><div><b>通常不用。</b>患病的 17 隻緬因貓中只有 1 隻是母貓<sup class="ref">[1]</sup>，而母貓在 1 歲前絕育，乳腺癌的風險明顯較低<sup class="ref">[5]</sup>。建議 5 月齡時絕育，在第一次發情前完成。</div></details>
 <details><summary>早絕育會讓公貓尿道變窄、容易尿不出來嗎？</summary><div><b>目前沒有證據支持。</b>現有文獻不支持性成熟前絕育會讓公貓更容易尿道阻塞<sup class="ref">[4]</sup>。多喝水、多吃濕食和控制體重更重要。</div></details>
 <details><summary>早絕育，關節會不會比較差？</summary><div>英國一項 799 隻貓咪的研究，結果剛好相反：<b>6 個月大時還沒絕育的貓咪，到 6 歲時行動改變的比例較高</b><sup class="ref">[9]</sup>。這是一般貓咪的資料，評估的是飼主觀察到的行動變化，不是股骨頭滑脫，所以不能直接套用到緬因貓。</div></details>
 <details><summary>想讓公貓「發腮」，可以晚點絕育嗎？</summary><div>大臉頰和性荷爾蒙有關，但外觀不是延後絕育的好理由。延後期間可能噴尿、打架、走失，也需要依法申報。</div></details>
@@ -166,9 +167,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 {
 /* [建議年齡, 小字, 標籤樣式, 標籤, 說明, 先等等的月齡, 建議範圍起訖] */
 const D=[
-[['滿 5 個月即可絕育','健康、體重足夠、疫苗完成後','n','一般建議','一般體型的公貓，滿 5 個月絕育沒有看到對健康的不良影響。絕育後請控制體重。',[5,12]],['滿 5 個月即可絕育','建議在第一次發情前完成','n','一般建議','1 歲前絕育可以大幅降低乳腺癌的風險，也避免意外懷孕。',[5,12]]],
-[['約滿 1 歲再討論','保守建議，目前沒有研究證實的最佳年齡','t','高風險族群','股骨頭滑脫的緬因貓幾乎都是<b>已絕育的公貓</b>，而且多數是 8 個月以後才絕育，所以只等到 6 個月不一定夠。等骨骼更成熟再做比較保守，但<b>不能保證不會發生</b>。',[12,15]],['滿 5 個月即可絕育','建議在第一次發情前完成','n','母貓風險低很多','17 隻患病的緬因貓只有 1 隻是母貓。母貓在 1 歲前絕育可以降低乳腺癌風險，<b>通常不用等到 1 歲</b>。',[5,12]]],
-[['和獸醫師討論是否延後','依體型和成長速度決定','t','資料不足','目前沒有這些品種的專屬數據。體型明顯很大、長得慢，或混到緬因貓的公貓，可以參考緬因公貓的做法。',[6,12]],['滿 5 個月即可絕育','建議在第一次發情前完成','n','以降低乳腺癌為主','股骨頭滑脫多發生在公貓。母貓建議在第一次發情前完成。',[5,12]]]];
+[['建議 5 月齡時絕育','健康、體重足夠、疫苗完成後','n','一般建議','一般體型的公貓，5 月齡時絕育沒有看到對健康的不良影響。絕育後請控制體重。',[5,12]],['建議 5 月齡時絕育','建議在第一次發情前完成','n','一般建議','1 歲前絕育可以大幅降低乳腺癌的風險，也避免意外懷孕。',[5,12]]],
+[['約滿 1 歲再討論','保守建議，目前沒有研究證實的最佳年齡','t','高風險族群','股骨頭滑脫的緬因貓幾乎都是<b>已絕育的公貓</b>，而且多數是 8 個月以後才絕育，所以只等到 6 個月不一定夠。等骨骼更成熟再做比較保守，但<b>不能保證不會發生</b>。',[12,15]],['建議 5 月齡時絕育','建議在第一次發情前完成','n','母貓風險低很多','17 隻患病的緬因貓只有 1 隻是母貓。母貓在 1 歲前絕育可以降低乳腺癌風險，<b>通常不用等到 1 歲</b>。',[5,12]]],
+[['和獸醫師討論是否延後','依體型和成長速度決定','t','資料不足','目前沒有這些品種的專屬數據。體型明顯很大、長得慢，或混到緬因貓的公貓，可以參考緬因公貓的做法。',[6,12]],['建議 5 月齡時絕育','建議在第一次發情前完成','n','以降低乳腺癌為主','股骨頭滑脫多發生在公貓。母貓建議在第一次發情前完成。',[5,12]]]];
 const $=i=>document.getElementById(i);let k=0,s='a';
 const card=(c,f)=>{const [a,b,e,l,t,[x,y]]=c;return `<div class="card"><span class="sx ${f?'f':''}">${f?'母貓':'公貓'}</span><div class="age">${a}<small>${b}</small></div><div class="tl" aria-hidden="true"><div class="tr" style="background:var(--line)"><span style="width:${x/18*100}%"></span><span class="ok" style="flex:none;background:var(--g);width:${(y-x)/18*100}%"></span></div><div class="tk">${[[0,'出生'],[6,'6 月'],[12,'1 歲']].map(q=>`<span style="left:${q[0]/18*100}%">${q[1]}</span>`).join('')}</div></div><span class="ev ${e}">${l}</span><p>${t}</p></div>`};
 function show(){$('out').innerHTML=`<h3>${['米克斯／一般體型','緬因貓','其他大型貓'][k]}</h3><div class="two">${s!=='f'?card(D[k][0]):''}${s!=='m'?card(D[k][1],1):''}</div>`+(k===1?'<p><a class="in" href="#maine">看緬因貓的股骨頭問題 →</a></p>':'')}
