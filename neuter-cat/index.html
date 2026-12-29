@@ -30,11 +30,11 @@ h1,h2,h3{line-height:1.35;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(2
 .small{font-size:14px;color:var(--mute)}a.in{color:var(--gt);font-weight:700}sup.ref{font-size:11px;color:var(--mute);margin-left:1px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.card h3{margin-top:0}.card ul{padding-left:1.2em;margin:.3em 0}.card li{margin:.35em 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:10px}
-.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}.alert>b,.alert>div>b:first-child{color:var(--red)}@media(max-width:600px){.alert.st{display:block}.alert .pic{display:block;margin:8px 0 0 auto}.alert .pic.b{margin-bottom:-16px}}
+.alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}.alert>b,.alert>div>b:first-child{color:var(--red)}@media(max-width:600px){.st:has(.mc){display:block}.st .pic.mc{display:block;width:min(100%,270px);margin:10px auto 14px}.alert.st{display:block}.alert .pic{display:block;margin:8px 0 0 auto}.alert .pic.b{margin-bottom:-16px}}
 .tip{background:var(--tip);border:1px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
 .alert ul,.tip ul{margin:.3em 0;padding-left:1.2em}
 .next{display:flex;justify-content:flex-end;margin-top:26px}.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#4f8f1f;color:#fff;font-weight:700;text-decoration:none}
-.st{display:flex;align-items:center;justify-content:space-between;gap:16px}.st>:first-child{flex:1}.pic{flex:none;width:clamp(84px,20vw,128px);height:auto}.pic.w{width:clamp(112px,28vw,190px)}.pic.b{align-self:flex-end;margin-bottom:-16px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:16px}.st>:first-child{flex:1}.pic{flex:none;width:clamp(84px,20vw,128px);height:auto}.pic.mc{width:clamp(140px,30vw,300px)}.pic.w{width:clamp(112px,28vw,190px)}.pic.b{align-self:flex-end;margin-bottom:-16px}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--warnline);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -93,7 +93,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 
 <section class="view band" id="v-maine"><div class="wrap">
 <h2>緬因貓要特別注意：股骨頭骨骺滑脫</h2>
-<div class="st"><p class="lead">大腿骨頂端的「球」（股骨頭），是靠一層<b>生長板</b>和骨頭相連。生長板太晚閉合又承受較重的體重時，可能<b>沒有受傷也慢慢滑開</b>，這就是股骨頭骨骺滑脫（SCFE）。</p><img class="pic" src="/assets/stickers/cat-surprise.webp" width="301" height="323" alt=""></div>
+<div class="st"><p class="lead">大腿骨頂端的「球」（股骨頭），是靠一層<b>生長板</b>和骨頭相連。生長板太晚閉合又承受較重的體重時，可能<b>沒有受傷也慢慢滑開</b>，這就是股骨頭骨骺滑脫（SCFE）。</p><img class="pic mc" src="/assets/stickers/cat-mainecoon.webp" width="760" height="543" alt="體型大、毛長的緬因貓"></div>
 <svg class="grow" viewBox="0 0 640 300" role="img" aria-label="左圖：股骨頭穩穩接在大腿骨上。右圖：股骨頭從生長板的位置滑開">
 <defs><g id="fem"><path d="M52 92 Q74 78 88 92 L120 116 Q142 96 158 112 Q168 126 156 146 L148 250 L104 250 L104 160 Q100 146 84 138 L56 122Z" fill="light-dark(#f3e6cc,#cdbb98)" stroke="light-dark(#9b8250,#e9d9b5)" stroke-width="3" stroke-linejoin="round"/></g><path id="soc" d="M20 30 Q-6 74 26 128 L4 138 Q-40 74 2 20Z" fill="light-dark(#dfe5da,#4a5746)" stroke="light-dark(#7d8d75,#a5b59d)" stroke-width="3"/><path id="ball" d="M60 128 A36 36 0 1 1 84 82 Z" fill="light-dark(#fff8e8,#efe2c4)" stroke="light-dark(#9b8250,#e9d9b5)" stroke-width="3" stroke-linejoin="round"/></defs>
 <g transform="translate(90 10)"><use href="#soc"/><use href="#fem"/><use href="#ball"/><path d="M58 130 L86 80" stroke="var(--g)" stroke-width="6" stroke-linecap="round"/></g>
