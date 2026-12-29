@@ -9,7 +9,9 @@
   var MENU = [
     { href: "/", label: "首頁" },
     { group: "預防保健", icon: "syringe", items: [
-      { href: "/routine-care/", label: "例行疫苗與預防藥", sp: "dc" }
+      { href: "/routine-care/", label: "例行疫苗與預防藥", sp: "dc" },
+      { href: "/neuter-age/", label: "狗狗幾歲絕育比較好？", sp: "d" },
+      { href: "/neuter-cat/", label: "貓咪幾個月大絕育？", sp: "c" }
     ]},
     { group: "內分泌", icon: "dna", items: [
       { href: "/diabetes/", label: "糖尿病照護小幫手", sp: "dc" },
