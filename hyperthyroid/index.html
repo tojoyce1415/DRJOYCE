@@ -31,7 +31,7 @@ p{margin:.5em 0}
 .home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
 .top{background:var(--g);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
-.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top img{width:60px;height:60px;border-radius:0;background:none;flex:none}
 .top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -192,7 +192,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .top .wrap{padding-top:22px;padding-bottom:22px}
 .top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
 .top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
-.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+.top img{box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 .xj-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:10px 0 6px}
 .xj{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center}
