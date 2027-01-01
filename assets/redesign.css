@@ -49,3 +49,7 @@ h2{color:var(--g)}
 
 /* 不使用「目錄」按鈕，只保留回到頂端 */
 .ml-fab button:not(.ml-top),.ml-toc{display:none!important}
+
+/* Q&A 答案：清單後面與下一段之間留一點空隙 */
+html .faq details>div ul{margin:.3em 0 .9em}
+html .faq details>div ul:last-child{margin-bottom:0}
