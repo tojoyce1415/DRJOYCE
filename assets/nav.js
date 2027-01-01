@@ -88,9 +88,9 @@
     ".mlnav.open{transform:none;box-shadow:0 0 30px rgba(0,0,0,.3)}" +
     ".mlnav-bt{display:flex}" +
     ".mlnav-ov.open{display:block}}" +
-    ".mlbar{position:fixed;left:0;right:0;bottom:0;z-index:92;display:none;grid-template-columns:repeat(3,1fr);background:rgba(246,242,233,.97);border-top:1px solid #E2DCCB;" +
+    ".mlbar{position:fixed;left:0;right:0;bottom:0;z-index:92;display:none;grid-template-columns:repeat(3,1fr);background:#F6F2E9;border-top:1px solid #E2DCCB;" +
     "padding-bottom:env(safe-area-inset-bottom);font-family:'Noto Sans TC',system-ui,sans-serif;color-scheme:light}" +
-    ".mlbar.dk{background:rgba(35,36,31,.97);border-color:#3a3a30;color-scheme:dark}" +
+    ".mlbar.dk{background:#23241f;border-color:#3a3a30;color-scheme:dark}" +
     ".mlbar a,.mlbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:" + BAR + "px;border:0;background:none;padding:0;margin:0;cursor:pointer;" +
     "color:#7A7467;font:inherit;font-size:11.5px;font-weight:500;text-decoration:none;position:relative;-webkit-tap-highlight-color:transparent}" +
     ".mlbar.dk a,.mlbar.dk button{color:#A7A293}" +

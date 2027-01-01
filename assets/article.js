@@ -4,12 +4,28 @@
   "use strict";
   var LASTMOD = {
     "/diabetes/": "2027-01", "/cushing/": "2027-01", "/hyperthyroid/": "2027-01", "/acromegaly/": "2027-01",
-    "/kidney/": "2026-12", "/feeding-tube/": "2026-12", "/feeding-tube/xiao-ai/": "2026-12",
+    "/kidney/": "2027-01", "/feeding-tube/": "2026-12", "/feeding-tube/xiao-ai/": "2026-12",
     "/routine-care/": "2026-12", "/neuter-age/": "2026-12", "/neuter-cat/": "2026-12", "/quality-of-life/": "2026-12"
   };
   var path = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
 
+  function tabHint() {
+    var nav = document.querySelector('nav[aria-label="分頁"]');
+    var sc = nav && nav.querySelector(".scroll");
+    if (!sc || nav.querySelector(".ml-tabhint")) return;
+    var h = document.createElement("div");
+    h.className = "ml-tabhint";
+    h.setAttribute("aria-hidden", "true");
+    h.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+    nav.appendChild(h);
+    function upd() { h.style.opacity = sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 6 ? "1" : "0"; }
+    sc.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd(); setTimeout(upd, 400);
+  }
+
   function init() {
+    tabHint();
     /* 文末：作者與最後更新 */
     var lm = LASTMOD[path];
     var foot = document.querySelector("footer");

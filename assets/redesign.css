@@ -4,7 +4,7 @@
   --bg:light-dark(#F6F2E9,#23241f);
   --card:light-dark(#FFFDF8,#2c2d27);
   --ink:light-dark(#514D46,#ECE8DD);
-  --mute:light-dark(#6F695C,#B5AF9F);
+  --mute:light-dark(#57524A,#C4BEAE);
   --g:light-dark(#4F6A4B,#B6C9AE);
   --g2:light-dark(#E6EBDF,#343a2f);
   --line:light-dark(#E2DCCB,#3e3f35);
@@ -53,3 +53,41 @@ h2{color:var(--g)}
 /* Q&A 答案：清單後面與下一段之間留一點空隙 */
 html .faq details>div ul{margin:.3em 0 1.8em}
 html .faq details>div ul:last-child{margin-bottom:0}
+
+/* 頁籤列右側淡出＋箭頭，提示還有更多分頁 */
+nav[aria-label="分頁"]{position:sticky}
+.ml-tabhint{position:absolute;top:0;right:0;bottom:1px;width:44px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;pointer-events:none;color:var(--g);transition:opacity .2s;background:linear-gradient(to right,transparent,var(--card) 70%)}
+@media print{.ml-tabhint{display:none}}
+
+/* 剛確診先看這裡（可收合） */
+details.quick{background:var(--g2);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:16px;margin:0 0 26px}
+details.quick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px}
+details.quick>summary::-webkit-details-marker{display:none}
+details.quick .qi{width:92px;height:auto;flex:none;margin:-4px 0 -4px -2px}
+details.quick .qt{flex:1;min-width:0}
+details.quick .qh{display:block;font-size:19px;color:var(--g);line-height:1.4}
+details.quick small{display:block;font-size:13px;color:var(--mute)}
+details.quick .sc{display:none}details.quick:not([open]) .so{display:none}details.quick:not([open]) .sc{display:inline}
+details.quick .qc{flex:none;color:var(--g);transition:transform .2s}details.quick[open] .qc{transform:rotate(180deg)}
+details.quick>summary:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:12px}
+details.quick .qbody{padding:0 18px 16px}
+details.quick ul{margin:0;padding-left:1.3em;line-height:1.85}
+details.quick li{margin:4px 0}
+details.quick .qwarn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;background:var(--warn);border:1px solid var(--warnline);border-radius:12px;line-height:1.75}
+details.quick .qwarn img{width:28px;height:28px;flex:none;margin-top:2px}
+details.quick .qwarn b{color:var(--red)}
+/* 進階（可收合） */
+details.adv{margin:18px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+details.adv>summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--g);font-size:15px}
+details.adv>div{padding:0 16px 12px}
+details.adv .stat{margin:4px 0 10px}
+/* 參考文獻預設收合 */
+details.refs{margin-top:10px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+details.refs>summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0;color:var(--mute)}
+details.refs ol{margin:4px 0 0;padding-left:1.6em}
+/* 醫師的鼓勵 */
+.docnote{max-width:760px;margin:10px auto 0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.docnote p{margin:0 0 6px;font-size:16.5px;line-height:1.9;color:var(--ink)}
+.docnote span{font-size:14px;color:var(--g);font-weight:700}
+.doc-end{padding-top:0!important}
+#v-qa .card+h2{margin-top:36px}
