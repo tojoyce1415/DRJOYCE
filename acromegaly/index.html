@@ -111,12 +111,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
 <link rel="stylesheet" href="/assets/redesign.css">
+<style>
+/* 常見問題 Q&A：問題淺綠底、答案白底（與糖尿病、腎病、絕育頁一致） */
+.faq{display:grid;gap:12px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--g);background:var(--g2);cursor:pointer;min-height:52px}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq details>div{padding:12px 18px 16px}
+.faq details>div p{margin:0 0 .6em}.faq details>div p:last-child{margin-bottom:0}
+.faq details>div ul{margin:.3em 0 0;padding-left:1.3em}
+</style>
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>貓生長激素亢進症（肢端肥大症）</b><span class="sps"><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識疾病</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療與預後</a><a href="#drug">藥物衛教</a><a href="#home">居家照護</a>
+<a href="#learn">認識疾病</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療與預後</a><a href="#drug">藥物衛教</a><a href="#home">居家照護</a><a href="#qa">Q&amp;A</a>
 </div></nav>
 
 <main>
@@ -279,7 +289,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <div class="alert"><img class="emo-ic" src="/assets/icons/warn.svg" width="64" height="64" alt=""><b>不確定的時候，先不要打胰島素！</b><br>如果貓咪沒有吃飯、吃完吐掉，或是不確定剛剛有沒有打進去，請<b>先不要打（也不要補打）胰島素</b>，並來電和獸醫師討論。<b>超過 24 小時沒有打胰島素</b>，請帶貓咪就醫評估，避免酮酸中毒。<sup class="ref">[5]</sup></div>
 <p>怎麼預防低血糖、什麼時候要回診：<a href="/diabetes/#learn" style="color:var(--g);font-weight:700">看糖尿病照護小幫手 →</a></p>
 <p>照顧貓咪是一段長期的路，不用一個人煩惱，隨時和獸醫師討論喔！</p>
+<div class="next"><a href="#qa">下一頁：常見問題 Q&amp;A →</a></div>
 </div></section>
+
+<!-- ============ 常見問題 Q&A ============ -->
+<section class="view band" id="v-qa"><div class="wrap">
+<h2>常見問題 Q&amp;A</h2>
+<p class="lead">飼主最常問的問題整理在這裡。實際情況請依主治獸醫師的建議。</p>
+<div class="faq">
+<details><summary>為什麼糖尿病貓咪要檢查 IGF-1？</summary><div><p>大約每 3–5 隻糖尿病貓咪，就有 1 隻有生長激素亢進症，而且<b>外觀不一定看得出來</b>，所以建議和獸醫師討論是否抽血篩檢。</p></div></details>
+<details><summary>貓咪外觀沒有變，還需要檢查嗎？</summary><div><p><b>需要討論。</b>約 75% 的貓咪外觀和一般糖尿病貓咪沒有差別，也不一定同時有很難控制的糖尿病。</p></div></details>
+<details><summary>為什麼剛診斷糖尿病不能馬上驗 IGF-1？</summary><div><p>剛診斷時體內胰島素不足，會讓 IGF-1 <b>假性偏低</b>，所以通常在糖尿病開始治療約 4–8 週後再抽血。</p></div></details>
+<details><summary>貓咪一直討食，可以多打一點胰島素嗎？</summary><div><p><b>不可以自行增加。</b>「還是很會吃」不一定代表血糖沒控制好，請搭配喝水量、體重和血糖紀錄一起看，並由獸醫師調整。</p></div></details>
+<details><summary>可以根治嗎？</summary><div><p>針對腦下垂體腫瘤的<b>手術或放射線治療</b>有機會改善，但費用高、取得不易，也有風險。多數貓咪會以內科方式控制血糖和症狀。</p><p>各種方式的比較請看 <a href="#treat">治療與預後</a>，選擇請與獸醫師討論。</p></div></details>
+<details><summary>Cabergoline 吃了一定有效嗎？</summary><div><p><b>不一定。</b>約 1/4 的貓咪胰島素需求量下降，效果因貓而異，也<b>不會縮小腫瘤</b>。需要靠回診檢查和血糖紀錄判斷，不要自行停藥或改劑量。</p></div></details>
+<details><summary>為什麼治療後要特別小心低血糖？</summary><div><p>這個疾病讓胰島素效果高高低低，治療有效後胰島素需求也可能突然下降，所以<b>就算平常血糖很高，還是可能低血糖</b>。</p><p>處理步驟請看 <a href="#home">居家照護</a>，不確定時先不要打胰島素，並來電聯絡獸醫師。</p></div></details>
+<details><summary>可以預防嗎？</summary><div><p>目前<b>沒有方法可以預防</b>，但早期發現可以及早治療。糖尿病貓咪請和獸醫師討論是否抽血篩檢 IGF-1。</p></div></details>
+<details><summary>家裡有人懷孕，可以幫忙餵 Cabergoline 嗎？</summary><div><p><b>請盡量由其他家人給藥。</b>一定要接觸時請戴手套，小心不要誤食；皮膚或眼睛碰到藥粉請用清水沖洗，並聯絡您自己的醫師。</p></div></details>
+</div>
+</div></section>
+
 
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="refs">參考文獻
@@ -305,7 +334,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 
 <script>
 {
-const views=['learn','signs','diagnosis','treat','drug','home'];
+const views=['learn','signs','diagnosis','treat','drug','home','qa'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
   for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
   for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}

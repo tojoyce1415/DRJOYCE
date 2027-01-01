@@ -29,6 +29,17 @@ img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.e
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
 <link rel="stylesheet" href="/assets/redesign.css">
+<style>
+/* 常見問題 Q&A：問題淺綠底、答案白底（與糖尿病、腎病、絕育頁一致） */
+.faq{display:grid;gap:12px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--g);background:var(--g2);cursor:pointer;min-height:52px}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq details>div{padding:12px 18px 16px}
+.faq details>div p{margin:0 0 .6em}.faq details>div p:last-child{margin-bottom:0}
+.faq details>div ul{margin:.3em 0 0;padding-left:1.3em}
+</style>
+
 </head>
 <body>
 
@@ -52,7 +63,7 @@ nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img id="logo" alt="毛路同行" src="/assets/logo.png"></a><div><b>糖尿病照護小幫手</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識糖尿病</a><a href="#inject">胰島素注射</a><a href="#drugs">常用胰島素</a><a href="#sglt2">SGLT2i 口服藥</a><a href="#monitor">居家照顧</a><a href="#hypo">低血糖緊急處置</a>
+<a href="#learn">認識糖尿病</a><a href="#inject">胰島素注射</a><a href="#drugs">常用胰島素</a><a href="#sglt2">SGLT2i 口服藥</a><a href="#monitor">居家照顧</a><a href="#hypo">低血糖緊急處置</a><a href="#qa">Q&amp;A</a>
 </div></nav>
 
 <!-- ============ 認識糖尿病 ============ -->
@@ -416,13 +427,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <div class="card"><h3>使用 SGLT2 抑制劑的貓咪</h3><p>低血糖風險很低，但要注意酮酸中毒：血糖正常時也可能發生。食慾下降、嘔吐、精神變差時請立即停藥並回診。</p></div>
 </div>
 </div></div></section>
+
+<!-- ============ 常見問題 Q&A ============ -->
+<section class="view" id="v-qa"><div class="band"><div class="wrap">
+<h2>常見問題 Q&amp;A</h2>
+<p class="lead">飼主最常問的問題整理在這裡。實際情況請依主治獸醫師的建議。</p>
+<div class="faq">
+<details><summary>糖尿病會傳染嗎？</summary><div><p><b>不會。</b>糖尿病是代謝疾病，不會傳染給其他動物或家人。</p></div></details>
+<details><summary>打了胰島素，以後可以停藥嗎？</summary><div><p><b>狗狗</b>大多需要終生每天打胰島素。<b>貓咪</b>如果及早把血糖控制好，配合低碳水、高蛋白的濕食與減重，部分有機會「緩解」（停藥至少 4 週沒有症狀），但仍可能復發，需要持續追蹤。</p></div></details>
+<details><summary>忘記打、吃完吐掉，或不確定有沒有打進去怎麼辦？</summary><div><p><b>先不要打，也不要補打</b>，請來電和獸醫師討論。</p><p>狗狗如果只吃不到一半的餐量，可以只打一半的劑量；完全沒吃則先不要打。</p></div></details>
+<details><summary>貓咪一直很餓、一直討食，怎麼辦？</summary><div><p>可以用水分多的蔬菜（例如煮熟、不調味的<b>櫛瓜</b>）增加飽足感。額外給的食物，熱量不要超過一天總熱量的 10%，並從正餐扣掉。</p><p><b>不要因為貓咪一直討食就自行增加胰島素</b>；如果突然特別餓或食慾變差，請和獸醫師討論。</p></div></details>
+<details><summary>可以給零食嗎？</summary><div><p>盡量避免額外的零食或食物。狗狗吃藥<b>不可以用糖漿</b>包藥。需要給零食時，請先和獸醫師討論種類與份量。</p></div></details>
+<details><summary>什麼狀況要盡快回診？</summary><div><p>食慾變差或不吃、嘔吐、腹瀉、精神很差、虛弱、躲起來，或喝水尿尿突然變得更多或更少。</p><p>如果呼吸有<b>特殊水果味</b>、呼吸急促，可能是糖尿病酮酸中毒，需要緊急治療。</p></div></details>
+<details><summary>低血糖要怎麼處理？</summary><div><p>先測量血糖。意識清楚就趕快給食物；不願意吃或無法進食時，把糖漿或蜂蜜塗在牙齦，<b>不要硬灌</b>，也不要把手指伸進嘴巴。處理後即使恢復了，也請盡快就醫。</p><p>完整步驟請看 <a href="#hypo">低血糖緊急處置</a>。</p></div></details>
+<details><summary>在家需要記錄什麼？</summary><div><p>每天記錄食慾、喝水量、尿量、精神，並定期量體重，回診時帶給獸醫師參考。是否需要在家量血糖，請依獸醫師指示。</p><p>詳細做法請看 <a href="#monitor">居家照顧</a>。</p></div></details>
+</div>
+</div></div></section>
+
 </main>
 <footer style="text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)"><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4F6A4B;border-radius:99px;background:#fff;color:#4F6A4B;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
 // ---------- routing ----------
-const views=['learn','inject','drugs','sglt2','monitor','hypo'];
+const views=['learn','inject','drugs','sglt2','monitor','hypo','qa'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
   for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
   for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page');

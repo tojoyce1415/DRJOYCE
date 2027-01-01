@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var LASTMOD = {
-    "/diabetes/": "2026-12", "/cushing/": "2026-12", "/hyperthyroid/": "2026-12", "/acromegaly/": "2026-12",
+    "/diabetes/": "2027-01", "/cushing/": "2027-01", "/hyperthyroid/": "2027-01", "/acromegaly/": "2027-01",
     "/kidney/": "2026-12", "/feeding-tube/": "2026-12", "/feeding-tube/xiao-ai/": "2026-12",
     "/routine-care/": "2026-12", "/neuter-age/": "2026-12", "/neuter-cat/": "2026-12", "/quality-of-life/": "2026-12"
   };

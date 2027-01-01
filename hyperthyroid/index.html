@@ -207,12 +207,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
 <link rel="stylesheet" href="/assets/redesign.css">
+<style>
+/* 常見問題 Q&A：問題淺綠底、答案白底（與糖尿病、腎病、絕育頁一致） */
+.faq{display:grid;gap:12px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--g);background:var(--g2);cursor:pointer;min-height:52px}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq details>div{padding:12px 18px 16px}
+.faq details>div p{margin:0 0 .6em}.faq details>div p:last-child{margin-bottom:0}
+.faq details>div ul{margin:.3em 0 0;padding-left:1.3em}
+</style>
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>貓咪甲狀腺亢進</b><span class="sps"><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識甲亢</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療方式</a><a href="#drugs">內科藥物</a><a href="#home">居家照護</a>
+<a href="#learn">認識甲亢</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療方式</a><a href="#drugs">內科藥物</a><a href="#home">居家照護</a><a href="#qa">Q&amp;A</a>
 </div></nav>
 
 <main>
@@ -491,7 +501,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <h3>甲狀腺亢進醫得好嗎？</h3>
 <div class="card">
 <p style="margin:0">只要<b>及早診斷、選對適合的治療並規律追蹤</b>，大部分的貓咪都可以把甲狀腺素控制得很好，症狀改善、體重回升，生活品質也會變好喔！</p></div>
+<div class="next"><a href="#qa">下一頁：常見問題 Q&amp;A →</a></div>
 </div></section>
+
+<!-- ============ 常見問題 Q&A ============ -->
+<section class="view band" id="v-qa"><div class="wrap">
+<h2>常見問題 Q&amp;A</h2>
+<p class="lead">飼主最常問的問題整理在這裡。實際情況請依主治獸醫師的建議。</p>
+<div class="faq">
+<details><summary>甲狀腺亢進是癌症嗎？</summary><div><p>大多數<b>不是</b>。約 96–98% 的貓咪是良性的甲狀腺腺瘤（腺瘤樣增生）引起，只有少數是惡性腫瘤。</p></div></details>
+<details><summary>為什麼吃很多還是越來越瘦？</summary><div><p>甲狀腺素太多，讓身體<b>代謝變得太快</b>，吃進去的熱量很快就消耗掉，所以食慾變好、體重卻持續下降。</p></div></details>
+<details><summary>吃藥可以治好嗎？</summary><div><p>抗甲狀腺藥物是<b>抑制</b>甲狀腺素的製造，<b>無法根治</b>，需要每天規律給藥，停藥 24 小時內藥效就會消失。</p><p>想根治的話，可以和獸醫師討論放射性碘或外科手術。</p></div></details>
+<details><summary>貓咪不好餵藥怎麼辦？</summary><div><p>錠劑可以藏在食物裡掩蓋苦味（糖衣錠請勿切開或壓碎）。也可以詢問獸醫師是否適合<b>經皮凝膠</b>（塗在耳朵內側），或是<b>限碘處方飲食</b>。</p><p>不要自己改方式，請先和獸醫師討論。</p></div></details>
+<details><summary>已經有腎臟病，還可以治療甲亢嗎？</summary><div><p>可以，但要<b>更小心追蹤</b>。甲亢控制好後，原本被掩蓋的腎臟問題可能浮現，所以獸醫師會在治療前後追蹤腎臟指數，必要時調整治療方式。</p><p>確認腎臟穩定後，才會考慮手術或放射性碘這類無法回復的治療。</p></div></details>
+<details><summary>吃藥後嘔吐、沒食慾，需要停藥嗎？</summary><div><p>輕微的嘔吐、食慾下降、精神不振，多出現在前幾週，很多貓咪會慢慢適應。若<b>嚴重、持續或越來越糟</b>，請聯絡獸醫師。</p><p>出現<b>臉頸部猛抓破皮、容易瘀青出血或發燒、皮膚牙齦或眼白變黃、完全不吃</b>時，請先停藥並立即聯絡獸醫師。</p></div></details>
+<details><summary>為什麼一直要抽血追蹤？</summary><div><p>腺瘤會隨時間變化，需要的藥量也可能改變。藥量過多會造成甲狀腺低下，反而讓腎臟指數變差；副作用也要靠抽血才能發現。</p><p>回診間隔請依獸醫師安排。</p></div></details>
+<details><summary>吃限碘處方飲食，可以加零食嗎？</summary><div><p><b>不行。</b>其他食物、零食、營養品都會影響效果。多貓家庭請把貓咪分開餵食，全家人也不要偷餵。</p></div></details>
+<details><summary>家裡有人懷孕，可以幫忙餵藥嗎？</summary><div><p><b>請避免。</b>抗甲狀腺藥物有致畸胎的風險，懷孕、哺乳、備孕中的人請避免接觸藥物。給藥、清理貓砂和嘔吐物時請戴拋棄式手套，結束後用肥皂洗手。</p></div></details>
+</div>
+</div></section>
+
 
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="refs">參考文獻
@@ -513,7 +542,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 
 <script>
 {
-const views=['learn','signs','diagnosis','treat','drugs','home'];
+const views=['learn','signs','diagnosis','treat','drugs','home','qa'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
   for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
   for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}
