@@ -59,14 +59,23 @@ nav[aria-label="分頁"]{position:sticky}
 .ml-tabhint{position:absolute;top:0;right:0;bottom:1px;width:44px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;pointer-events:none;color:var(--g);transition:opacity .2s;background:linear-gradient(to right,transparent,var(--card) 70%)}
 @media print{.ml-tabhint{display:none}}
 
-/* 剛確診先看這裡 */
-.quick{background:var(--g2);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:16px;padding:16px 18px;margin:0 0 26px}
-.quick .qh{margin:0 0 8px!important;font-size:19px!important;color:var(--g)!important}
-.quick ul{margin:0;padding-left:1.3em;line-height:1.85}
-.quick li{margin:4px 0}
-.quick .qwarn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;background:var(--warn);border:1px solid var(--warnline);border-radius:12px;line-height:1.75}
-.quick .qwarn img{width:28px;height:28px;flex:none;margin-top:2px}
-.quick .qwarn b{color:var(--red)}
+/* 剛確診先看這裡（可收合） */
+details.quick{background:var(--g2);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:16px;margin:0 0 26px}
+details.quick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px}
+details.quick>summary::-webkit-details-marker{display:none}
+details.quick .qi{width:60px;height:60px;flex:none}
+details.quick .qt{flex:1;min-width:0}
+details.quick .qh{display:block;font-size:19px;color:var(--g);line-height:1.4}
+details.quick small{display:block;font-size:13px;color:var(--mute)}
+details.quick .sc{display:none}details.quick:not([open]) .so{display:none}details.quick:not([open]) .sc{display:inline}
+details.quick .qc{flex:none;color:var(--g);transition:transform .2s}details.quick[open] .qc{transform:rotate(180deg)}
+details.quick>summary:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:12px}
+details.quick .qbody{padding:0 18px 16px}
+details.quick ul{margin:0;padding-left:1.3em;line-height:1.85}
+details.quick li{margin:4px 0}
+details.quick .qwarn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;background:var(--warn);border:1px solid var(--warnline);border-radius:12px;line-height:1.75}
+details.quick .qwarn img{width:28px;height:28px;flex:none;margin-top:2px}
+details.quick .qwarn b{color:var(--red)}
 /* 進階（可收合） */
 details.adv{margin:18px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 details.adv>summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--g);font-size:15px}
