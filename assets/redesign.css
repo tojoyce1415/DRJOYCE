@@ -1,0 +1,37 @@
+/* 毛路同行｜改版配色（鼠尾草綠 × 燕麥奶白）
+   各內頁沿用原本的顏色變數名稱，這裡只換色，放在頁面樣式之後載入。 */
+:root{
+  --bg:light-dark(#F6F2E9,#23241f);
+  --card:light-dark(#FFFDF8,#2c2d27);
+  --ink:light-dark(#514D46,#ECE8DD);
+  --mute:light-dark(#6F695C,#B5AF9F);
+  --g:light-dark(#4F6A4B,#B6C9AE);
+  --g2:light-dark(#E6EBDF,#343a2f);
+  --line:light-dark(#E2DCCB,#3e3f35);
+  --red:light-dark(#A8594B,#E59A8C);
+  --warn:light-dark(#F7EDE0,#3a2f24);
+  --warnline:light-dark(#C99587,#C99587);
+  --tip:light-dark(#EEEAE0,#2d3029);
+  --tipline:light-dark(#91A68B,#91A68B)}
+body{line-height:1.8}
+
+/* 文末：作者與更新日期 */
+.ml-meta{max-width:980px;margin:36px auto 0;padding:14px 18px;border-top:1px solid var(--line,#E2DCCB);color:var(--mute,#6F695C);font-size:13.5px;text-align:center;line-height:1.8}
+
+/* 右下角：目錄＋回到頂端 */
+.ml-fab{position:fixed;right:14px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-family:"Noto Sans TC",system-ui,sans-serif}
+@media(max-width:1099px){.ml-fab{bottom:calc(58px + 16px + env(safe-area-inset-bottom))}}
+.ml-fab button{border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 14px;border-radius:99px;background:#fff;color:#4F6A4B;font:inherit;font-size:14px;font-weight:700;box-shadow:0 3px 12px rgba(81,77,70,.22)}
+.ml-fab button svg{width:20px;height:20px;flex:none}
+.ml-fab .ml-top{width:44px;padding:0;opacity:0;pointer-events:none;transition:opacity .2s}
+.ml-fab .ml-top.show{opacity:1;pointer-events:auto}
+.ml-fab button:focus-visible{outline:2px solid #B9786B;outline-offset:2px}
+.ml-toc{position:fixed;right:14px;bottom:calc(16px + 44px + 10px + 44px + 10px);z-index:81;width:min(320px,calc(100vw - 28px));max-height:min(60vh,460px);overflow:auto;background:#FFFDF8;color:#514D46;border:1px solid #E2DCCB;border-radius:18px;box-shadow:0 10px 30px rgba(81,77,70,.28);padding:10px 8px;display:none;font-family:"Noto Sans TC",system-ui,sans-serif}
+@media(max-width:1099px){.ml-toc{bottom:calc(58px + 16px + 44px + 10px + 44px + 10px + env(safe-area-inset-bottom))}}
+.ml-toc.open{display:block}
+.ml-toc b{display:block;padding:4px 12px 6px;font-size:13px;color:#6F695C}
+.ml-toc a{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:inherit;font-size:14.5px;line-height:1.5}
+.ml-toc a.h3{padding-left:26px;font-size:13.5px;color:#6F695C}
+.ml-toc a:hover{background:#EEEAE0}
+@media(prefers-color-scheme:dark){.ml-fab button,.ml-toc{background:#2c2d27;color:#B6C9AE;border-color:#3e3f35}.ml-toc a:hover{background:#343a2f}.ml-toc a.h3,.ml-toc b{color:#B5AF9F}}
+@media print{.ml-fab,.ml-toc{display:none!important}}

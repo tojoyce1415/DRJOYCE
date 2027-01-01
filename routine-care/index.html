@@ -16,7 +16,7 @@
 /* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
 --tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +27,7 @@ p{margin:.5em 0}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
 .home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
 .top{background:var(--g);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
@@ -186,12 +186,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .video b{display:block;font-size:17px}.video small{color:var(--mute)}
 
 /* 頁首底圖（同首頁） */
-.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#3F5A3B;position:relative}
 .top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
 .top>*{position:relative}
 .top .wrap{padding-top:22px;padding-bottom:22px}
 .top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
-.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top small{opacity:1;color:#4F6A4B;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
 .top img{box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 .xj-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:10px 0 6px}
@@ -199,7 +199,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .xj img{height:300px;width:auto;max-width:100%;border-radius:10px;display:block}
 .xj figcaption{text-align:center;margin-top:8px}
 .xj figcaption span{display:inline-block;font-weight:700;font-size:15px;border-radius:99px;padding:2px 14px}
-.xj.ok figcaption span{background:light-dark(#e6f2d6,#2f4220);color:light-dark(#3d6e14,#bfe39a)}
+.xj.ok figcaption span{background:light-dark(#E6EBDF,#2f4220);color:light-dark(#4F6A4B,#bfe39a)}
 .xj.hy figcaption span{background:light-dark(#fde8ec,#4a2630);color:light-dark(#c0425c,#f2a3b3)}
 .xj-thx{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 18px}
 @media(max-width:600px){.xj-grid{gap:10px}.xj{padding:7px}.xj img{height:190px}}
@@ -217,6 +217,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
@@ -281,7 +282,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <div class="band" style="padding-top:0"><div class="wrap"><p class="lead" style="font-size:14px">表格用來協助了解和討論，實際的疫苗組合、用藥與劑量請依獸醫師評估和產品仿單。</p></div></div>
 </main>
 
-<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#4f8f1f;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4F6A4B;border-radius:99px;background:#fff;color:#4F6A4B;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
@@ -295,5 +296,6 @@ route();
 </script>
 <script defer src="/assets/share.js"></script>
 <script defer src="/assets/nav.js"></script>
+<script defer src="/assets/article.js"></script>
 </body>
 </html>

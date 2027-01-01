@@ -12,20 +12,20 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/hero-portrait.jpg) 70% 62%/cover no-repeat;opacity:.1;pointer-events:none}
 @media(prefers-color-scheme:dark){body::before{opacity:.035}}
 h2{font-size:clamp(24px,3.2vw,32px);line-height:1.3;margin:0 0 .4em}p{margin:.5em 0}
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
 .home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}
-.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#3F5A3B;position:relative}
 .top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0))}
 .top div{position:relative;display:flex;align-items:center;gap:14px;padding:22px max(5vw,16px)}
 .top img{width:60px;height:60px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
-.top b{display:block;font-size:19px;line-height:1.4}.top small{font-size:13px;color:#3d5a22;font-weight:500}
+.top b{display:block;font-size:19px;line-height:1.4}.top small{font-size:13px;color:#4F6A4B;font-weight:500}
 @media(min-width:700px){body::before{background-image:url(/assets/hero.jpg)}.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top div{padding-top:48px;padding-bottom:48px}}
 main{max-width:640px;margin:0 auto;padding:clamp(22px,4vw,48px) 20px}
 .lead{font-size:17px;color:var(--mute)}
@@ -45,6 +45,7 @@ button{font:inherit;font-weight:700;min-height:50px;padding:8px 32px;border-radi
 footer{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>

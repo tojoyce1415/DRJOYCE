@@ -15,7 +15,7 @@
    LAYOUT: 頂部品牌列＋分頁；門診填寫左表單右即時預覽，手機上下排列。 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,12 +28,13 @@ img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.e
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 
 <style>
 .top{background:var(--g);color:#fff}
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
 .home img{width:24px;height:24px;border-radius:6px}
 .home::before{content:"←"}
 .home:hover{background:#f6f8f2}.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px)}
@@ -316,7 +317,7 @@ details.q p{margin:0;padding:0 16px 14px}
 </style>
 <section class="view" id="v-monitor"><div class="band"><div class="wrap">
 <h2>居家照顧</h2>
-<div class="card dayrec"><h3>居家照顧紀錄</h3><p style="margin:0 0 12px">每天在家請記錄：</p><ul class="rec-tiles"><li style="--c:#fff6d6"><img src="/assets/icons/sun.svg" width="64" height="64" alt=""><span>精神</span></li><li style="--c:#e8f1fb"><img src="/assets/icons/scale.svg" width="64" height="64" alt=""><span>體重</span></li><li style="--c:#fdeee2"><img src="/assets/icons/bowl.svg" width="64" height="64" alt=""><span>進食量</span></li><li style="--c:#e3f3fb"><img src="/assets/icons/drop.svg" width="64" height="64" alt=""><span>飲水量</span></li><li style="--c:#fff1db"><img src="/assets/icons/warn.svg" width="64" height="64" alt=""><span>嘔吐</span></li><li style="--c:#efe8f8"><img src="/assets/icons/eye.svg" width="64" height="64" alt=""><span>便尿狀況</span></li><li class="wide" style="--c:#f3efe6"><img src="/assets/icons/calendar.svg" width="64" height="64" alt=""><span><b>特殊狀況</b>洗澡、緊迫、運動、出遊或其他特殊狀況</span></li></ul><div class="vet-box"><p class="vet-note">依獸醫師指示檢測</p><ul class="rec-tiles two-col"><li style="--c:#e6f2d6"><img src="/assets/icons/chart.svg" width="64" height="64" alt=""><span>血糖或貼片數值紀錄</span></li><li style="--c:#fde8ec"><img src="/assets/icons/microscope.svg" width="64" height="64" alt=""><span>血酮或尿酮</span></li></ul></div></div>
+<div class="card dayrec"><h3>居家照顧紀錄</h3><p style="margin:0 0 12px">每天在家請記錄：</p><ul class="rec-tiles"><li style="--c:#fff6d6"><img src="/assets/icons/sun.svg" width="64" height="64" alt=""><span>精神</span></li><li style="--c:#e8f1fb"><img src="/assets/icons/scale.svg" width="64" height="64" alt=""><span>體重</span></li><li style="--c:#fdeee2"><img src="/assets/icons/bowl.svg" width="64" height="64" alt=""><span>進食量</span></li><li style="--c:#e3f3fb"><img src="/assets/icons/drop.svg" width="64" height="64" alt=""><span>飲水量</span></li><li style="--c:#fff1db"><img src="/assets/icons/warn.svg" width="64" height="64" alt=""><span>嘔吐</span></li><li style="--c:#efe8f8"><img src="/assets/icons/eye.svg" width="64" height="64" alt=""><span>便尿狀況</span></li><li class="wide" style="--c:#f3efe6"><img src="/assets/icons/calendar.svg" width="64" height="64" alt=""><span><b>特殊狀況</b>洗澡、緊迫、運動、出遊或其他特殊狀況</span></li></ul><div class="vet-box"><p class="vet-note">依獸醫師指示檢測</p><ul class="rec-tiles two-col"><li style="--c:#E6EBDF"><img src="/assets/icons/chart.svg" width="64" height="64" alt=""><span>血糖或貼片數值紀錄</span></li><li style="--c:#fde8ec"><img src="/assets/icons/microscope.svg" width="64" height="64" alt=""><span>血酮或尿酮</span></li></ul></div></div>
 <style>
 .vet-box{margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:8px 10px 10px}.vet-note{margin:0 0 8px;text-align:center;font-size:13px;color:var(--mute)}.rec-tiles.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card ul.rec-tiles{padding:0;margin:0}.card .rec-tiles li{margin:0}
@@ -367,12 +368,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 @media(prefers-color-scheme:dark){body::before{opacity:.035}}
 
 /* 頁首底圖（同首頁） */
-.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#3F5A3B;position:relative}
 .top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
 .top>*{position:relative}
 .top .wrap{padding-top:22px;padding-bottom:22px}
 .top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
-.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top small{opacity:1;color:#4F6A4B;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
 .top img{box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 </style>
@@ -416,7 +417,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 </div>
 </div></div></section>
 </main>
-<footer style="text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)"><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#4f8f1f;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<footer style="text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)"><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4F6A4B;border-radius:99px;background:#fff;color:#4F6A4B;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
@@ -460,5 +461,6 @@ route();
 </script>
 <script defer src="/assets/share.js"></script>
 <script defer src="/assets/nav.js"></script>
+<script defer src="/assets/article.js"></script>
 </body>
 </html>
