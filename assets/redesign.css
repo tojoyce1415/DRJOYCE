@@ -90,3 +90,4 @@ details.refs ol{margin:4px 0 0;padding-left:1.6em}
 .docnote p{margin:0 0 6px;font-size:16.5px;line-height:1.9;color:var(--ink)}
 .docnote span{font-size:14px;color:var(--g);font-weight:700}
 .doc-end{padding-top:0!important}
+#v-qa .card+h2{margin-top:36px}
