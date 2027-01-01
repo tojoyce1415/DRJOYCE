@@ -1,6 +1,6 @@
 /* 毛路同行｜側邊欄（分類導覽）
    電腦版（螢幕夠寬）：固定在左邊，內容往右讓出位置。
-   手機與窄螢幕：底部固定導覽（首頁／疾病衛教／照護工具／關於我），點「疾病衛教」從左邊滑出完整選單。
+   手機與窄螢幕：底部固定導覽（首頁／疾病衛教／照護工具），點「疾病衛教」從左邊滑出完整選單。
    新增頁面時，只要在下面的 MENU 加一行即可。 */
 (function () {
   "use strict";
@@ -39,7 +39,6 @@
       { href: "https://veterinary-education-library.vercel.app/tools/behavior-screening/", label: "行為與就診壓力篩檢 ↗", sp: "dc", ext: true },
       { href: "https://veterinary-education-library.vercel.app/tools/fas-score/", label: "FAS 壓力分級 ↗", sp: "dc", ext: true }
     ]},
-    { href: "/about/", label: "關於我" },
     { href: "/contact/", label: "聯絡我們" }
   ];
 
@@ -89,7 +88,7 @@
     ".mlnav.open{transform:none;box-shadow:0 0 30px rgba(0,0,0,.3)}" +
     ".mlnav-bt{display:flex}" +
     ".mlnav-ov.open{display:block}}" +
-    ".mlbar{position:fixed;left:0;right:0;bottom:0;z-index:92;display:none;grid-template-columns:repeat(4,1fr);background:rgba(246,242,233,.97);border-top:1px solid #E2DCCB;" +
+    ".mlbar{position:fixed;left:0;right:0;bottom:0;z-index:92;display:none;grid-template-columns:repeat(3,1fr);background:rgba(246,242,233,.97);border-top:1px solid #E2DCCB;" +
     "padding-bottom:env(safe-area-inset-bottom);font-family:'Noto Sans TC',system-ui,sans-serif;color-scheme:light}" +
     ".mlbar.dk{background:rgba(35,36,31,.97);border-color:#3a3a30;color-scheme:dark}" +
     ".mlbar a,.mlbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:" + BAR + "px;border:0;background:none;padding:0;margin:0;cursor:pointer;" +
@@ -142,7 +141,7 @@
     bt.setAttribute("aria-expanded", "false");
     bt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#4F6A4B" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
-    /* 手機底部固定導覽：首頁／疾病衛教（展開完整選單）／照護工具／關於我 */
+    /* 手機底部固定導覽：首頁／疾病衛教（展開完整選單）／照護工具 */
     var ic = {
       house: '<path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
       book: '<path d="M12 6.5C10 5 7 4.4 4 4.4V18c3 0 6 .6 8 2.2 2-1.6 5-2.2 8-2.2V4.4c-3 0-6 .6-8 2.1z"/><path d="M12 6.5v13.7"/>',
@@ -158,9 +157,8 @@
     bar.setAttribute("aria-label", "底部導覽");
     bar.innerHTML =
       '<a href="/"' + (isHome ? ' class="on" aria-current="page"' : "") + ">" + svg("house") + "首頁</a>" +
-      '<button type="button" class="bk' + (!isHome && !isTool && here !== "/contact/" && here !== "/about/" ? " on" : "") + '" aria-expanded="false">' + svg("book") + "疾病衛教</button>" +
-      '<a href="/owner-tools/"' + (isTool ? ' class="on"' : "") + ">" + svg("calc") + "照護工具</a>" +
-      '<a href="/about/"' + (here === "/about/" ? ' class="on" aria-current="page"' : "") + ">" + svg("user") + "關於我</a>";
+      '<button type="button" class="bk' + (!isHome && !isTool && here !== "/contact/" ? " on" : "") + '" aria-expanded="false">' + svg("book") + "疾病衛教</button>" +
+      '<a href="/owner-tools/"' + (isTool ? ' class="on"' : "") + ">" + svg("calc") + "照護工具</a>";
     if (nav.className.indexOf("dk") > -1) bar.className += " dk";
 
     document.body.appendChild(nav);
