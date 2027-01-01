@@ -35,3 +35,8 @@ body{line-height:1.8}
 .ml-toc a:hover{background:#EEEAE0}
 @media(prefers-color-scheme:dark){.ml-fab button,.ml-toc{background:#2c2d27;color:#B6C9AE;border-color:#3e3f35}.ml-toc a:hover{background:#343a2f}.ml-toc a.h3,.ml-toc b{color:#B5AF9F}}
 @media print{.ml-fab,.ml-toc{display:none!important}}
+
+/* 狗／貓標籤配色：與首頁、側邊欄一致（霧藍＝狗，粉陶＝貓） */
+.top .sp,.sp2{background:light-dark(#E7EAF0,#323844);color:light-dark(#4F5D70,#C3CCDB);box-shadow:none}
+.top .sp.cat,.sp2.cat{background:light-dark(#F1E2DD,#45342F);color:light-dark(#8A5648,#E2BFB4)}
+.top .sp{font-weight:500}
