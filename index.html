@@ -115,6 +115,13 @@
   .todo b{color:var(--brick)}
   .todo ul{margin:8px 0 0;padding-left:20px;line-height:1.9}
 
+  .more{display:flex;justify-content:flex-end;margin-top:16px}
+  .more button{display:inline-flex;align-items:center;gap:4px;border:0;background:#fff;color:var(--sage-d);font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border-radius:99px;cursor:pointer;box-shadow:0 2px 8px rgba(81,77,70,.12)}
+  .more button svg{transition:transform .2s}
+  .more button[aria-expanded=true] svg{transform:rotate(180deg)}
+  .more button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+  .more-list{margin-top:18px}
+  .more-list[hidden]{display:none}
   .empty{display:none;color:var(--muted);text-align:center;padding:24px}
   #results{display:none;padding-top:28px}
   #sections>.endo{margin-top:-30px;position:relative;z-index:2}
@@ -147,8 +154,10 @@
 
   <div id="sections">
   <section class="endo" id="endocrine">
-    <h2>最多人想知道</h2>
+    <h2>一起認識</h2>
     <div class="grid"><a class="card big" href="/diabetes/"><span class="meta"><span class="sp d">狗</span><span class="sp c">貓</span><span class="cat">內分泌</span></span><h3>糖尿病照護小幫手</h3><p>胰島素注射教學、常用胰島素介紹、居家血糖監測與採血影片</p></a><a class="card big" href="/cushing/"><span class="meta"><span class="sp d">狗</span><span class="cat">內分泌</span></span><h3>狗腎上腺機能亢進症（庫欣氏症）</h3><p>成因與機制圖、常見症狀、診斷檢查（UCCR、ACTH、LDDST）、治療與預後</p></a><a class="card big" href="/hyperthyroid/"><span class="meta"><span class="sp c">貓</span><span class="cat">內分泌</span></span><h3>貓咪甲狀腺亢進</h3><p>症狀比例表、診斷檢查、四種治療比較、內科藥物介紹與各種治療副作用</p></a><a class="card big" href="/acromegaly/"><span class="meta"><span class="sp c">貓</span><span class="cat">內分泌</span></span><h3>貓生長激素亢進症（肢端肥大症）</h3><p>成因與機制圖、症狀、IGF-1 檢查、治療比較、藥物衛教與低血糖處理</p></a></div>
+    <div class="rows more-list" id="moreList" hidden><a class="row" href="/kidney/"><span class="meta"><span class="sp d">狗</span><span class="sp c">貓</span></span><span class="rt"><b>犬貓慢性腎病</b><small>症狀與檢查、IRIS 分級大表與小工具、各期治療、飲食喝水、保健品整理</small></span></a><a class="row" href="/feeding-tube/"><span class="meta"><span class="sp d">狗</span><span class="sp c">貓</span></span><span class="rt"><b>餵食管的使用時機和比較</b><small>為什麼需要餵食管、鼻餵管與食道餵管的優缺點比較</small></span></a><a class="row" href="/routine-care/"><span class="meta"><span class="sp d">狗</span><span class="sp c">貓</span></span><span class="rt"><b>例行疫苗與預防藥</b><small>狗狗、貓咪的疫苗比較表，以及跳蚤、壁蝨、心絲蟲等寄生蟲預防藥比較表</small></span></a><a class="row" href="/neuter-age/"><span class="meta"><span class="sp d">狗</span></span><span class="rt"><b>狗狗幾歲絕育比較好？</b><small>40 個犬種與米克斯的建議年齡查詢、風險圖表、絕育的好處與注意事項、對行為的影響</small></span></a><a class="row" href="/neuter-cat/"><span class="meta"><span class="sp c">貓</span></span><span class="rt"><b>貓咪幾個月大絕育？</b><small>一般貓咪的絕育時間，以及緬因貓要特別注意的股骨頭骨骺滑脫</small></span></a><a class="row" href="/quality-of-life/"><span class="meta"><span class="sp d">狗</span><span class="sp c">貓</span></span><span class="rt"><b>牠的生活品質評分表</b><small>用簡單的評分，幫你看見毛孩現在的生活品質</small></span></a></div>
+    <div class="more"><button type="button" id="moreBtn" aria-expanded="false" aria-controls="moreList"><span>更多</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
   </section>
 
   <section class="sec">
@@ -178,6 +187,8 @@
   <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#E07A8F"><path d="M32 29c-8 0-16 9-16 16 0 6 4.5 9 9 9 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4.5 0 9-3 9-9 0-7-8-16-16-16z"/><ellipse cx="14" cy="26" rx="5.5" ry="7.5" transform="rotate(-18 14 26)"/><ellipse cx="25" cy="14.5" rx="5.5" ry="8"/><ellipse cx="39" cy="14.5" rx="5.5" ry="8"/><ellipse cx="50" cy="26" rx="5.5" ry="7.5" transform="rotate(18 50 26)"/></g></svg>
 </a>
 <script>
+  var mb=document.getElementById('moreBtn'),ml=document.getElementById('moreList');
+  mb.addEventListener('click',function(){var o=ml.hidden;ml.hidden=!o;mb.setAttribute('aria-expanded',String(o));mb.firstElementChild.textContent=o?'收合':'更多'});
   var TOPICS=[{"h": "/routine-care/", "t": "例行疫苗與預防藥", "d": "狗狗、貓咪的疫苗比較表，以及跳蚤、壁蝨、心絲蟲等寄生蟲預防藥比較表", "k": "疫苗 預防針 預防藥 例行 健康檢查 幼犬 幼貓 寄生蟲 驅蟲 除蚤 跳蚤 壁蝨 心絲蟲 蛔蟲 鉤蟲 鞭蟲 絛蟲 條蟲 耳疥蟲 疥癬蟲 毛囊蟲 五合一 八合一 十合一 十一合一 三合一 四合一 狂犬病 萊姆病 鉤端螺旋體 貓白血病 貓瘟 犬瘟熱", "s": "dc", "c": "預防保健"}, {"h": "/neuter-age/", "t": "狗狗幾歲絕育比較好？", "d": "40 個犬種與米克斯的建議年齡查詢、風險圖表、絕育的好處與注意事項、對行為的影響", "k": "絕育 結紮 節育 去勢 閹割 幾歲 年齡 品種 米克斯 關節 髖關節 十字韌帶 癌症 漏尿 尿失禁 子宮蓄膿 乳腺腫瘤 攝護腺 行為 騎乘 攻擊 發情 動保法 免絕育", "s": "d", "c": "預防保健"}, {"h": "/neuter-cat/", "t": "貓咪幾個月大絕育？", "d": "一般貓咪的絕育時間，以及緬因貓要特別注意的股骨頭骨骺滑脫", "k": "絕育 結紮 節育 去勢 閹割 幾個月 年齡 緬因貓 緬因 股骨頭 骨骺滑脫 SCFE 髖部 跛行 乳腺癌 發情 噴尿 發腮 動保法 免絕育", "s": "c", "c": "預防保健"}, {"h": "/diabetes/", "t": "糖尿病照護小幫手", "d": "胰島素注射教學、常用胰島素介紹、居家血糖監測與採血影片", "k": "糖尿病 胰島素 血糖 注射 採血 監測 內分泌", "s": "dc", "c": "內分泌"}, {"h": "/cushing/", "t": "狗腎上腺機能亢進症（庫欣氏症）", "d": "成因與機制圖、常見症狀、診斷檢查（UCCR、ACTH、LDDST）、治療與預後", "k": "庫欣 庫欣氏症 腎上腺 腎上腺機能亢進 皮質醇 可體松 cortisol 喝多 尿多 掉毛 脫毛 大肚子 喘 內分泌", "s": "d", "c": "內分泌"}, {"h": "/hyperthyroid/", "t": "貓咪甲狀腺亢進", "d": "症狀比例表、診斷檢查、四種治療比較、內科藥物介紹與各種治療副作用", "k": "甲狀腺 甲亢 甲狀腺亢進 甲狀腺機能亢進 貓 老貓 變瘦 吃多 Methimazole Carbimazole 放射性碘 限碘 T4 內分泌", "s": "c", "c": "內分泌"}, {"h": "/acromegaly/", "t": "貓生長激素亢進症（肢端肥大症）", "d": "成因與機制圖、症狀、IGF-1 檢查、治療比較、藥物衛教與低血糖處理", "k": "生長激素 生長激素亢進症 肢端肥大症 肢端肥大 acromegaly hypersomatotropism HST IGF-1 腦下垂體 腫瘤 貓 糖尿病 胰島素阻抗 臉變寬 打呼 藥物 用藥 Cabergoline 內分泌", "s": "c", "c": "內分泌"}, {"h": "/kidney/", "t": "犬貓慢性腎病", "d": "症狀與檢查、IRIS 分級大表與小工具、各期治療、飲食喝水、保健品整理", "k": "慢性腎病 慢性腎臟病 腎臟病 腎病 腎衰竭 腎臟 CKD IRIS 分期 分級 肌酸酐 SDMA 血磷 低磷 蛋白尿 UPC 高血壓 貧血 腎臟處方 處方飼料 喝多 尿多 喝水 老貓 老狗 beraprost 貝前列素 Rapros AIM 5-ALA 活性碳 益生菌 魚油 保健品", "s": "dc", "c": "腎臟"}, {"h": "/feeding-tube/", "t": "餵食管的使用時機和比較", "d": "為什麼需要餵食管、鼻餵管與食道餵管的優缺點比較", "k": "餵食管 鼻餵管 食道餵管 灌食 不吃 厭食 營養 吸入性肺炎 鼻胃管 E-tube", "s": "dc", "c": "營養照護"}, {"h": "/owner-tools/", "t": "飼主小工具", "d": "生活品質、認知功能、慢性腎病分級、狗狗慢性腸病、體重管理、行為與壓力評估，把結果帶給獸醫師討論", "k": "飼主小工具 小工具 絕育 結紮 評分 計分 計算 量表 評估 生活品質 安寧 臨終 末期 老年 老犬 老貓 慢性病 長照 安樂死 道別 照顧者 quality of life QOL 認知功能 失智 CDS CADES 慢性腎病 腎臟病 腎衰竭 CKD IRIS 分期 分級 肌酸酐 SDMA 慢性腸病 腸炎 CIE IBD CIBDAI CCECAI 拉肚子 嘔吐 體重 體態 BCS 肥胖 減重 減肥 熱量 行為 問卷 C-BARQ Fe-BARQ FAS 壓力 害怕 焦慮 緊張 看診", "s": "dc", "c": "線上評分"}, {"h": "/quality-of-life/", "t": "牠的生活品質評分表", "d": "用簡單的評分，幫你看見毛孩現在的生活品質", "k": "生活品質 安寧 臨終 末期 老年 老犬 老貓 慢性病 長照 安樂死 道別 照顧者 quality of life QOL HHHHHMM", "s": "dc", "c": "老年與長期照護"}];
   var q=document.getElementById('q'),secs=document.getElementById('sections'),res=document.getElementById('results'),rl=document.getElementById('rlist'),empty=document.getElementById('empty');
   function tags(s){return (s||'').split('').map(function(c){return '<span class="sp '+c+'">'+(c==='d'?'狗':'貓')+'</span>'}).join('')}
