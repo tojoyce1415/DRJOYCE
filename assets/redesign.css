@@ -61,9 +61,9 @@ nav[aria-label="分頁"]{position:sticky}
 
 /* 剛確診先看這裡（可收合） */
 details.quick{background:var(--g2);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:16px;margin:0 0 26px}
-details.quick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px}
+details.quick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px}
 details.quick>summary::-webkit-details-marker{display:none}
-details.quick .qi{width:60px;height:60px;flex:none}
+details.quick .qi{width:92px;height:auto;flex:none;margin:-4px 0 -4px -2px}
 details.quick .qt{flex:1;min-width:0}
 details.quick .qh{display:block;font-size:19px;color:var(--g);line-height:1.4}
 details.quick small{display:block;font-size:13px;color:var(--mute)}
