@@ -39,6 +39,7 @@
       { href: "https://veterinary-education-library.vercel.app/tools/behavior-screening/", label: "行為與就診壓力篩檢 ↗", sp: "dc", ext: true },
       { href: "https://veterinary-education-library.vercel.app/tools/fas-score/", label: "FAS 壓力分級 ↗", sp: "dc", ext: true }
     ]},
+    { href: "/about/", label: "關於我" },
     { href: "/contact/", label: "聯絡我們" }
   ];
 
@@ -157,9 +158,9 @@
     bar.setAttribute("aria-label", "底部導覽");
     bar.innerHTML =
       '<a href="/"' + (isHome ? ' class="on" aria-current="page"' : "") + ">" + svg("house") + "首頁</a>" +
-      '<button type="button" class="bk' + (!isHome && !isTool && here !== "/contact/" ? " on" : "") + '" aria-expanded="false">' + svg("book") + "疾病衛教</button>" +
+      '<button type="button" class="bk' + (!isHome && !isTool && here !== "/contact/" && here !== "/about/" ? " on" : "") + '" aria-expanded="false">' + svg("book") + "疾病衛教</button>" +
       '<a href="/owner-tools/"' + (isTool ? ' class="on"' : "") + ">" + svg("calc") + "照護工具</a>" +
-      '<a href="/#about">' + svg("user") + "關於我</a>";
+      '<a href="/about/"' + (here === "/about/" ? ' class="on" aria-current="page"' : "") + ">" + svg("user") + "關於我</a>";
     if (nav.className.indexOf("dk") > -1) bar.className += " dk";
 
     document.body.appendChild(nav);
