@@ -217,8 +217,9 @@
   var css =
     ".qrdog{position:absolute;top:8px;right:10px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;" +
     "background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;transition:transform .2s}" +
-    ".qrdog:hover,.qrdog:focus-visible{transform:rotate(-10deg) scale(1.08);outline:2px solid #5d9a2f;outline-offset:2px}" +
-    ".qrdog img{width:38px;height:38px;display:block}" +
+    ".qrdog{width:auto;height:42px;padding:0 14px 0 10px;gap:6px;border-radius:99px;font:700 14px/1 'Noto Sans TC',system-ui,sans-serif;color:#4F6A4B}" +
+    ".qrdog:hover,.qrdog:focus-visible{transform:scale(1.05);outline:2px solid #4F6A4B;outline-offset:2px}" +
+    ".qrdog img{width:26px!important;height:26px!important;display:block}" +
     ".qrdog-bg{position:fixed;inset:0;z-index:200;background:rgba(30,40,20,.45);display:flex;align-items:center;justify-content:center;padding:20px}" +
     ".qrdog-bg[hidden]{display:none}" +
     ".qrdog-card{background:#fffdf7;color:#3a3a32;border-radius:22px;padding:22px 22px 18px;max-width:320px;width:100%;text-align:center;" +
@@ -250,9 +251,9 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "qrdog";
-    btn.setAttribute("aria-label", "顯示這一頁的 QR code");
-    btn.title = "掃描 QR code，把這一頁傳給家人朋友";
-    btn.innerHTML = '<img src="/assets/icons/qr.svg" alt="">';
+    btn.setAttribute("aria-label", "分享本頁（顯示 QR code）");
+    btn.title = "分享本頁：顯示 QR code，傳給家人朋友";
+    btn.innerHTML = '<img src="/assets/icons/qr.svg" alt=""><span>分享</span>';
     document.body.insertBefore(btn, document.body.firstChild);
 
     var bg = document.createElement("div");
