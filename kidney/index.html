@@ -136,6 +136,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
 <link rel="stylesheet" href="/assets/redesign.css">
+<style>
+/* 問答樣式：問題淺綠底、答案白底，與絕育頁一致（不用 Q / A 圓圈） */
+.qa summary.q{display:block;padding:14px 18px;min-height:52px;font-size:17px;line-height:1.5;font-weight:700;color:var(--g);background:var(--g2)}
+.qa summary.q::before{content:"\25B6\00a0";font-size:.85em}
+.qa details[open]>summary.q::before{content:"\25BC\00a0"}
+.qa summary.q::after{display:none}
+.qa .q i,.qa .a i{display:none}
+.qa .a{display:block;padding:12px 18px 16px}
+</style>
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
