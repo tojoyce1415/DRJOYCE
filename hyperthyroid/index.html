@@ -16,7 +16,7 @@
 /* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
 --tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
 *{box-sizing:border-box;min-width:0}
@@ -27,11 +27,11 @@ p{margin:.5em 0}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
 .home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
 .top{background:var(--g);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
-.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top img{width:60px;height:60px;border-radius:0;background:none;flex:none}
 .top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -186,32 +186,43 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 .video b{display:block;font-size:17px}.video small{color:var(--mute)}
 
 /* 頁首底圖（同首頁） */
-.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#3F5A3B;position:relative}
 .top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
 .top>*{position:relative}
 .top .wrap{padding-top:22px;padding-bottom:22px}
 .top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
-.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
-.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+.top small{opacity:1;color:#4F6A4B;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 .xj-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:10px 0 6px}
 .xj{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center}
 .xj img{height:300px;width:auto;max-width:100%;border-radius:10px;display:block}
 .xj figcaption{text-align:center;margin-top:8px}
 .xj figcaption span{display:inline-block;font-weight:700;font-size:15px;border-radius:99px;padding:2px 14px}
-.xj.ok figcaption span{background:light-dark(#e6f2d6,#2f4220);color:light-dark(#3d6e14,#bfe39a)}
+.xj.ok figcaption span{background:light-dark(#E6EBDF,#2f4220);color:light-dark(#4F6A4B,#bfe39a)}
 .xj.hy figcaption span{background:light-dark(#fde8ec,#4a2630);color:light-dark(#c0425c,#f2a3b3)}
 .xj-thx{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 18px}
 @media(max-width:600px){.xj-grid{gap:10px}.xj{padding:7px}.xj img{height:190px}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
+<style>
+/* 常見問題 Q&A：問題淺綠底、答案白底（與糖尿病、腎病、絕育頁一致） */
+.faq{display:grid;gap:12px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--g);background:var(--g2);cursor:pointer;min-height:52px}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq details>div{padding:12px 18px 16px}
+.faq details>div p{margin:0 0 .6em}.faq details>div p:last-child{margin-bottom:0}
+.faq details>div ul{margin:.3em 0 0;padding-left:1.3em}
+</style>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>貓咪甲狀腺亢進</b><span class="sps"><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識甲亢</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療方式</a><a href="#drugs">內科藥物</a><a href="#home">居家照護</a>
+<a href="#learn">認識甲亢</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療方式</a><a href="#drugs">內科藥物</a><a href="#home">居家照護</a><a href="#qa">Q&amp;A</a>
 </div></nav>
 
 <main>
@@ -490,7 +501,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <h3>甲狀腺亢進醫得好嗎？</h3>
 <div class="card">
 <p style="margin:0">只要<b>及早診斷、選對適合的治療並規律追蹤</b>，大部分的貓咪都可以把甲狀腺素控制得很好，症狀改善、體重回升，生活品質也會變好喔！</p></div>
+<div class="next"><a href="#qa">下一頁：常見問題 Q&amp;A →</a></div>
 </div></section>
+
+<!-- ============ 常見問題 Q&A ============ -->
+<section class="view band" id="v-qa"><div class="wrap">
+<h2>常見問題 Q&amp;A</h2>
+<p class="lead">飼主最常問的問題整理在這裡。實際情況請依主治獸醫師的建議。</p>
+<div class="faq">
+<details><summary>為什麼吃很多還是越來越瘦？</summary><div><p>甲狀腺素太多，讓身體<b>代謝變得太快</b>，吃進去的熱量很快就消耗掉，所以食慾變好、體重卻持續下降。</p></div></details>
+<details><summary>吃藥可以治好嗎？</summary><div><p>抗甲狀腺藥物是<b>抑制</b>甲狀腺素的製造，<b>無法根治</b>，需要每天規律給藥，停藥 24 小時內藥效就會消失。</p><p>想根治的話，可以和獸醫師討論放射性碘或外科手術。</p></div></details>
+<details><summary>貓咪不好餵藥怎麼辦？</summary><div><p>錠劑可以藏在食物裡掩蓋苦味（糖衣錠請勿切開或壓碎）。也可以詢問獸醫師是否適合<b>經皮凝膠</b>（塗在耳朵內側），或是<b>限碘處方飲食</b>。</p><p>不要自己改方式，請先和獸醫師討論。</p></div></details>
+<details><summary>已經有腎臟病，還可以治療甲亢嗎？</summary><div><p>可以，但要<b>更小心追蹤</b>。甲亢控制好後，原本被掩蓋的腎臟問題可能浮現，所以獸醫師會在治療前後追蹤腎臟指數，必要時調整治療方式。</p><p>確認腎臟穩定後，才會考慮手術或放射性碘這類無法回復的治療。</p></div></details>
+<details><summary>吃藥後嘔吐、沒食慾，需要停藥嗎？</summary><div><p>輕微的嘔吐、食慾下降、精神不振，多出現在前幾週，很多貓咪會慢慢適應。若<b>嚴重、持續或越來越糟</b>，請聯絡獸醫師。</p><p>出現<b>臉頸部猛抓破皮、容易瘀青出血或發燒、皮膚牙齦或眼白變黃、完全不吃</b>時，請先停藥並立即聯絡獸醫師。</p></div></details>
+<details><summary>為什麼一直要抽血追蹤？</summary><div><p>腺瘤會隨時間變化，需要的藥量也可能改變。藥量過多會造成甲狀腺低下，反而讓腎臟指數變差；副作用也要靠抽血才能發現。</p><p>回診間隔請依獸醫師安排。</p></div></details>
+<details><summary>吃限碘處方飲食，可以加零食嗎？</summary><div><p><b>不行。</b>其他食物、零食、營養品都會影響效果。多貓家庭請把貓咪分開餵食，全家人也不要偷餵。</p></div></details>
+<details><summary>家裡有人懷孕，可以幫忙餵藥嗎？</summary><div><p><b>請避免。</b>抗甲狀腺藥物有致畸胎的風險，懷孕、哺乳、備孕中的人請避免接觸藥物。給藥、清理貓砂和嘔吐物時請戴拋棄式手套，結束後用肥皂洗手。</p></div></details>
+</div>
+</div></section>
+
 
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="refs">參考文獻
@@ -508,11 +537,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 </div></div>
 </main>
 
-<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#4f8f1f;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4F6A4B;border-radius:99px;background:#fff;color:#4F6A4B;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
-const views=['learn','signs','diagnosis','treat','drugs','home'];
+const views=['learn','signs','diagnosis','treat','drugs','home','qa'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
   for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
   for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}
@@ -522,5 +551,6 @@ route();
 </script>
 <script defer src="/assets/share.js"></script>
 <script defer src="/assets/nav.js"></script>
+<script defer src="/assets/article.js"></script>
 </body>
 </html>

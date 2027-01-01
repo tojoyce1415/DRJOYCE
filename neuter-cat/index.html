@@ -17,7 +17,7 @@
 /* 與站上其他疾病頁同一套版型 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--gt:light-dark(#3f7618,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--gt:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
 --tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de);
 --a6:light-dark(#dcefc6,#2c4a1b);--a6t:light-dark(#2f5a10,#c4eba2);--a12:light-dark(#ffe3ad,#574010);--a12t:light-dark(#6d4300,#ffd892);--a24:light-dark(#f8c3a8,#6a2f17);--a24t:light-dark(#7a2607,#ffcbb3);--a0:light-dark(#dccdee,#46345e);--a0t:light-dark(#4b2b78,#e2d0fa);
@@ -33,19 +33,20 @@ h1,h2,h3{line-height:1.35;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(2
 .alert{background:var(--warn);border:2px solid var(--warnline);border-radius:14px;padding:16px 20px;margin:18px 0}.alert>b,.alert>div>b:first-child{color:var(--red)}@media(max-width:600px){.card.st:has(.mc){display:block}.card .pic.mc{display:block;width:210px;margin:8px 0 0 auto}.alert.st{display:block}.alert .pic{display:block;margin:8px 0 0 auto}.alert .pic.b{margin-bottom:-16px}}
 .tip{background:var(--tip);border:1px solid var(--tipline);border-radius:12px;padding:14px 18px;margin:18px 0}
 .alert ul,.tip ul{margin:.3em 0;padding-left:1.2em}
-.next{display:flex;justify-content:flex-end;margin-top:26px}.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#4f8f1f;color:#fff;font-weight:700;text-decoration:none}
+.next{display:flex;justify-content:flex-end;margin-top:26px}.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#4F6A4B;color:#fff;font-weight:700;text-decoration:none}
 .st{display:flex;align-items:center;justify-content:space-between;gap:16px}.st>:first-child{flex:1}.pic{flex:none;width:clamp(84px,20vw,128px);height:auto}.pic.mc{width:clamp(120px,28vw,240px)}.pic.w{width:clamp(112px,28vw,190px)}.pic.b{align-self:flex-end;margin-bottom:-16px}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--warnline);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 <style>
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}.home::before{content:"←"}.home img{width:24px;height:24px;border-radius:6px}
-.top{background:#dfe9b8;color:#2f5412;position:relative}
-.top .wrap{display:flex;align-items:center;gap:14px;padding:22px max(5vw,16px);max-width:none;position:relative}.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none;box-shadow:0 2px 8px rgba(60,90,30,.18)}
-.top h1{font-size:22px;margin:0;line-height:1.25}.top small{color:#3d5a22;font-weight:500;font-size:13px}.top .sp{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;margin:5px 0 3px}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}.home::before{content:"←"}.home img{width:24px;height:24px;border-radius:6px}
+.top{background:#dfe9b8;color:#3F5A3B;position:relative}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:22px max(5vw,16px);max-width:none;position:relative}.top img{width:60px;height:60px;border-radius:0;background:none;flex:none;box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
+.top h1{font-size:22px;margin:0;line-height:1.25}.top small{color:#4F6A4B;font-weight:500;font-size:13px}.top .sp{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;margin:5px 0 3px}
 @media(min-width:700px){.top .wrap{padding-top:44px;padding-bottom:44px}.top h1{font-size:26px}}
 .tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}.tabs div{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(3vw,8px);overflow-x:auto}
 .tabs a{flex:none;padding:12px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}.tabs a[aria-current=page]{color:var(--gt);border-color:var(--g)}.tabs a:focus-visible{outline-offset:-3px}
@@ -159,7 +160,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li>Văduva C, Zaha C, Căsălean T, et al. Slipped capital femoral epiphysis in two neutered male Maine Coon cats: a case report. Animals. 2026;16(21):3327. <a href="https://doi.org/10.3390/ani16213327">doi:10.3390/ani16213327</a></li>
 </ol></div></div></div>
 </main>
-<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#3f7618;font-size:15px;font-weight:700;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4F6A4B;border-radius:99px;background:#fff;color:#4F6A4B;font-size:15px;font-weight:700;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
@@ -181,5 +182,6 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 }
 </script>
 <script defer src="/assets/share.js"></script><script defer src="/assets/nav.js"></script>
+<script defer src="/assets/article.js"></script>
 </body>
 </html>

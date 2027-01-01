@@ -16,7 +16,7 @@
 /* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
 --tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
 *{box-sizing:border-box;min-width:0}
@@ -27,11 +27,11 @@ p{margin:.5em 0}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
 .home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
 .top{background:var(--g);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
-.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top img{width:60px;height:60px;border-radius:0;background:none;flex:none}
 .top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -84,23 +84,34 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 @media(prefers-color-scheme:dark){body::before{opacity:.035}}
 
 /* 頁首底圖（同首頁） */
-.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#3F5A3B;position:relative}
 .top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
 .top>*{position:relative}
 .top .wrap{padding-top:22px;padding-bottom:22px}
 .top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
-.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
-.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+.top small{opacity:1;color:#4F6A4B;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
+<style>
+/* 常見問題 Q&A：問題淺綠底、答案白底（與糖尿病、腎病、絕育頁一致） */
+.faq{display:grid;gap:12px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--g);background:var(--g2);cursor:pointer;min-height:52px}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq details>div{padding:12px 18px 16px}
+.faq details>div p{margin:0 0 .6em}.faq details>div p:last-child{margin-bottom:0}
+.faq details>div ul{margin:.3em 0 0;padding-left:1.3em}
+</style>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img alt="毛路同行" src="/assets/logo.png"></a><div><b>狗腎上腺機能亢進症（庫欣氏症）</b><span class="sps"><span class="sp">狗</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識庫欣</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療與預後</a><a href="#trilostane">Trilostane 用藥</a>
+<a href="#learn">認識庫欣</a><a href="#signs">症狀</a><a href="#diagnosis">診斷檢查</a><a href="#treat">治療與預後</a><a href="#trilostane">Trilostane 用藥</a><a href="#qa">Q&amp;A</a>
 </div></nav>
 
 <main>
@@ -280,7 +291,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <li>放在兒童和動物拿不到的地方。</li>
 <li>不要把藥倒進馬桶或水槽；用不完的藥不要留著或給別人用，可以帶回醫院詢問處理方式。</li></ul></div>
 <p style="font-size:12px;color:var(--mute)">本頁內容參考 Plumb's® Drug Handouts 改寫精簡。</p>
+<div class="next"><a href="#qa">下一頁：常見問題 Q&amp;A →</a></div>
 </div></section>
+
+<!-- ============ 常見問題 Q&A ============ -->
+<section class="view band" id="v-qa"><div class="wrap">
+<h2>常見問題 Q&amp;A</h2>
+<p class="lead">飼主最常問的問題整理在這裡。實際情況請依主治獸醫師的建議。</p>
+<div class="faq">
+<details><summary>庫欣氏症會傳染嗎？</summary><div><p><b>不會。</b>它是內分泌疾病，不會傳染給其他動物或家人。</p></div></details>
+<details><summary>一定要吃藥嗎？不治療會怎樣？</summary><div><p>皮質醇長期偏高，可能讓糖尿病、泌尿道感染、高血壓、血栓等併發症風險增加，所以不建議自行觀望太久。</p></div></details>
+<details><summary>吃藥後多久會看到改善？</summary><div><p>通常<b>幾週內喝水量和尿量會開始減少</b>，大肚子、皮膚毛髮等外觀則需要數週到數月慢慢改善。</p><p>有些症狀（例如掉毛）可能先變差再好轉，是正常的過程。可以在家記錄體重、喝水量、食慾和排尿次數，回診時帶給獸醫師。</p></div></details>
+<details><summary>Trilostane 需要吃一輩子嗎？</summary><div><p>選擇藥物治療的話，<b>通常需要終生服藥</b>。藥效在最後一劑後 24 小時內就會消失，請提早回診拿藥，避免斷藥。</p><p>不可自行調整劑量或停藥。</p></div></details>
+<details><summary>吃藥後出現哪些狀況要立刻停藥就醫？</summary><div><p>藥物可能讓皮質醇降得太低（愛迪生氏症）。出現<b>精神食慾下降、嘔吐腹瀉、虛弱癱軟</b>時，請先暫停餵藥並聯絡獸醫師。</p><p>若看到<b>牙齦蒼白、虛脫倒下、嚴重或帶血的嘔吐腹瀉</b>，屬於緊急狀況，請立刻帶來醫院。</p></div></details>
+<details><summary>庫欣氏症可以根治嗎？</summary><div><p>若是<b>腎上腺腫瘤</b>，手術切除有機會移除腫瘤；腦下垂體型則多以藥物控制為主，必要時評估放射線治療。</p><p>藥物治療是<b>控制</b>皮質醇、改善症狀與併發症，不是根治腫瘤。</p></div></details>
+<details><summary>為什麼檢查前要告訴獸醫師所有用藥？</summary><div><p>口服、注射、外用藥、耳藥、眼藥中只要含有類固醇，都可能影響檢查結果，有時需要先停藥約 2–4 週。</p><p>請<b>依獸醫師指示安排，不要自行停藥</b>。</p></div></details>
+<details><summary>毛孩同時有糖尿病怎麼辦？</summary><div><p>庫欣氏症可能合併糖尿病。請告訴獸醫師，血糖和胰島素需要一起評估，不要自行調整胰島素。</p><p>糖尿病的照護可以看 <a href="/diabetes/">糖尿病照護小幫手</a>。</p></div></details>
+<details><summary>家裡有人懷孕，可以幫忙餵藥嗎？</summary><div><p><b>請避免。</b>懷孕或備孕中的人請勿接觸 Trilostane，請由其他家人餵藥；接觸藥物後也請洗手。</p></div></details>
+</div>
+</div></section>
+
 
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="refs">參考文獻
@@ -293,11 +323,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 </div></div>
 </main>
 
-<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#4f8f1f;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<footer><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4F6A4B;border-radius:99px;background:#fff;color:#4F6A4B;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
-const views=['learn','signs','diagnosis','treat','trilostane'];
+const views=['learn','signs','diagnosis','treat','trilostane','qa'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
   for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
   for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}}
@@ -307,5 +337,6 @@ route();
 </script>
 <script defer src="/assets/share.js"></script>
 <script defer src="/assets/nav.js"></script>
+<script defer src="/assets/article.js"></script>
 </body>
 </html>

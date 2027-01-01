@@ -16,7 +16,7 @@
 /* 與糖尿病照護小幫手同一套版型：綠色為主、分頁標籤、卡片與提醒框 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f);
 --tip:light-dark(#eef5fb,#16242f);--tipline:light-dark(#5b9bd5,#6aa9de)}
 *{box-sizing:border-box;min-width:0}
@@ -27,11 +27,11 @@ p{margin:.5em 0}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
 .home img{width:24px;height:24px;border-radius:6px}.home::before{content:"←"}.home:hover{background:#f6f8f2}
 .top{background:var(--g);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);max-width:none}
-.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top img{width:60px;height:60px;border-radius:0;background:none;flex:none}
 .top b{font-size:19px;display:block;line-height:1.2}.top small{opacity:.9;font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -104,13 +104,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 @media(prefers-color-scheme:dark){body::before{opacity:.035}}
 
 /* 頁首底圖（同首頁） */
-.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#3F5A3B;position:relative}
 .top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
 .top>*{position:relative}
 .top .wrap{padding-top:22px;padding-bottom:22px}
 .top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
-.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
-.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+.top small{opacity:1;color:#4F6A4B;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 .cx{margin-top:10px;background:light-dark(#f1e4f5,#2f2436);border-radius:12px;padding:12px 14px}.cx>b{display:block;margin-bottom:4px;color:light-dark(#9a5aa3,#d7aee0)}.cx p{margin:0;font-size:15px}
 
@@ -134,6 +134,7 @@ html{scroll-padding-bottom:70px}
 .rec{display:grid;grid-template-columns:6em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;font-size:15px}.rec+.rec{border-top:1px solid var(--line)}.rec i{height:12px;border-radius:9px;background:var(--g2);overflow:hidden}.rec u{display:block;height:100%;background:var(--g)}.rec u.lo{background:var(--warnline)}.rec button{font:inherit;font-size:14px;min-height:44px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
@@ -227,5 +228,6 @@ prog();hist();
 </script>
 <script defer src="/assets/share.js"></script>
 <script defer src="/assets/nav.js"></script>
+<script defer src="/assets/article.js"></script>
 </body>
 </html>

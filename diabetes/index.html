@@ -15,7 +15,7 @@
    LAYOUT: 頂部品牌列＋分頁；門診填寫左表單右即時預覽，手機上下排列。 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f2,#141a13);--card:light-dark(#ffffff,#1d251b);--ink:light-dark(#1f2a1c,#e6eee1);--mute:light-dark(#5b6b55,#a5b59d);
---g:light-dark(#4f8f1f,#9bd36a);--g2:light-dark(#e6f2d6,#24361b);--line:light-dark(#d9e3cf,#33432c);
+--g:light-dark(#4F6A4B,#9bd36a);--g2:light-dark(#E6EBDF,#24361b);--line:light-dark(#d9e3cf,#33432c);
 --red:light-dark(#c8323f,#ff7b84);--warn:light-dark(#fff3e2,#3a2a14);--warnline:light-dark(#e58a2a,#d4882f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,16 +28,28 @@ img.emo-ic{border:0;background:none;border-radius:0;padding:0;box-shadow:none}.e
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>.top .sps{display:flex;gap:6px;margin:5px 0 3px}.top .sp{font-size:12px;font-weight:600;line-height:1;padding:4px 10px;border-radius:99px;background:#e8f0f7;color:#3a6a94;box-shadow:0 0 0 1px #fff}.top .sp.cat{background:#fbe9ef;color:#b0486a}</style>
+<style>
+/* 常見問題 Q&A：問題淺綠底、答案白底（與糖尿病、腎病、絕育頁一致） */
+.faq{display:grid;gap:12px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{padding:14px 18px;font-weight:700;font-size:17px;line-height:1.5;color:var(--g);background:var(--g2);cursor:pointer;min-height:52px}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq details>div{padding:12px 18px 16px}
+.faq details>div p{margin:0 0 .6em}.faq details>div p:last-child{margin-bottom:0}
+.faq details>div ul{margin:.3em 0 0;padding-left:1.3em}
+</style>
+
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 
 <style>
 .top{background:var(--g);color:#fff}
-.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#3D6E14;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
+.home{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);background:#fff;color:#4F6A4B;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #e6eee1}
 .home img{width:24px;height:24px;border-radius:6px}
 .home::before{content:"←"}
 .home:hover{background:#f6f8f2}.top .wrap{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px)}
-.top img{width:60px;height:60px;border-radius:10px;background:#fff;flex:none}
+.top img{width:60px;height:60px;border-radius:0;background:none;flex:none}
 .top b{font-size:19px;display:block;line-height:1.2}
 .top .by{margin-left:auto;align-self:flex-end;font-size:13px;line-height:1.65;margin-bottom:2px;opacity:.92;white-space:nowrap}
 @media(max-width:600px){.top .wrap{flex-wrap:wrap;row-gap:2px}.top .by{flex-basis:100%;text-align:right;font-size:12px}}.top small{opacity:.9;font-size:13px}
@@ -51,7 +63,7 @@ nav a:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
 <a class="home" href="/" aria-label="回到毛路同行首頁"><img src="/assets/favicon.png" alt="">毛路同行・回首頁</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="毛路同行首頁" style="display:contents"><img id="logo" alt="毛路同行" src="/assets/logo.png"></a><div><b>糖尿病照護小幫手</b><span class="sps"><span class="sp">狗</span><span class="sp cat">貓</span></span><small>毛路同行 · 伴牠一起走好每一步</small></div></div></header>
 <nav aria-label="分頁"><div class="scroll">
-<a href="#learn">認識糖尿病</a><a href="#inject">胰島素注射</a><a href="#drugs">常用胰島素</a><a href="#sglt2">SGLT2i 口服藥</a><a href="#monitor">居家照顧</a><a href="#hypo">低血糖緊急處置</a>
+<a href="#learn">認識糖尿病</a><a href="#inject">胰島素注射</a><a href="#drugs">常用胰島素</a><a href="#sglt2">SGLT2i 口服藥</a><a href="#monitor">居家照顧</a><a href="#hypo">低血糖緊急處置</a><a href="#qa">Q&amp;A</a>
 </div></nav>
 
 <!-- ============ 認識糖尿病 ============ -->
@@ -233,9 +245,9 @@ table.t{width:100%;border-collapse:collapse;background:var(--card);border-radius
 .duo2 .ok{background:var(--g2);border-radius:14px;padding:16px 20px}
 .duo2 .ev{background:var(--warn);border-radius:14px;padding:16px 20px}
 .duo2 ul{padding-left:1.2em;margin:.3em 0}
-details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
-details.q summary{cursor:pointer;font-weight:700;padding:12px 16px;min-height:44px}
-details.q p{margin:0;padding:0 16px 14px}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+details.q summary{cursor:pointer;font-weight:700;padding:12px 16px;min-height:44px;background:var(--g2);color:var(--g)}
+details.q p{margin:0;padding:14px 16px;background:var(--card)}
 @media(max-width:760px){.sgHero,.duo2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-sglt2"><div class="band"><div class="wrap">
@@ -316,7 +328,7 @@ details.q p{margin:0;padding:0 16px 14px}
 </style>
 <section class="view" id="v-monitor"><div class="band"><div class="wrap">
 <h2>居家照顧</h2>
-<div class="card dayrec"><h3>居家照顧紀錄</h3><p style="margin:0 0 12px">每天在家請記錄：</p><ul class="rec-tiles"><li style="--c:#fff6d6"><img src="/assets/icons/sun.svg" width="64" height="64" alt=""><span>精神</span></li><li style="--c:#e8f1fb"><img src="/assets/icons/scale.svg" width="64" height="64" alt=""><span>體重</span></li><li style="--c:#fdeee2"><img src="/assets/icons/bowl.svg" width="64" height="64" alt=""><span>進食量</span></li><li style="--c:#e3f3fb"><img src="/assets/icons/drop.svg" width="64" height="64" alt=""><span>飲水量</span></li><li style="--c:#fff1db"><img src="/assets/icons/warn.svg" width="64" height="64" alt=""><span>嘔吐</span></li><li style="--c:#efe8f8"><img src="/assets/icons/eye.svg" width="64" height="64" alt=""><span>便尿狀況</span></li><li class="wide" style="--c:#f3efe6"><img src="/assets/icons/calendar.svg" width="64" height="64" alt=""><span><b>特殊狀況</b>洗澡、緊迫、運動、出遊或其他特殊狀況</span></li></ul><div class="vet-box"><p class="vet-note">依獸醫師指示檢測</p><ul class="rec-tiles two-col"><li style="--c:#e6f2d6"><img src="/assets/icons/chart.svg" width="64" height="64" alt=""><span>血糖或貼片數值紀錄</span></li><li style="--c:#fde8ec"><img src="/assets/icons/microscope.svg" width="64" height="64" alt=""><span>血酮或尿酮</span></li></ul></div></div>
+<div class="card dayrec"><h3>居家照顧紀錄</h3><p style="margin:0 0 12px">每天在家請記錄：</p><ul class="rec-tiles"><li style="--c:#fff6d6"><img src="/assets/icons/sun.svg" width="64" height="64" alt=""><span>精神</span></li><li style="--c:#e8f1fb"><img src="/assets/icons/scale.svg" width="64" height="64" alt=""><span>體重</span></li><li style="--c:#fdeee2"><img src="/assets/icons/bowl.svg" width="64" height="64" alt=""><span>進食量</span></li><li style="--c:#e3f3fb"><img src="/assets/icons/drop.svg" width="64" height="64" alt=""><span>飲水量</span></li><li style="--c:#fff1db"><img src="/assets/icons/warn.svg" width="64" height="64" alt=""><span>嘔吐</span></li><li style="--c:#efe8f8"><img src="/assets/icons/eye.svg" width="64" height="64" alt=""><span>便尿狀況</span></li><li class="wide" style="--c:#f3efe6"><img src="/assets/icons/calendar.svg" width="64" height="64" alt=""><span><b>特殊狀況</b>洗澡、緊迫、運動、出遊或其他特殊狀況</span></li></ul><div class="vet-box"><p class="vet-note">依獸醫師指示檢測</p><ul class="rec-tiles two-col"><li style="--c:#E6EBDF"><img src="/assets/icons/chart.svg" width="64" height="64" alt=""><span>血糖或貼片數值紀錄</span></li><li style="--c:#fde8ec"><img src="/assets/icons/microscope.svg" width="64" height="64" alt=""><span>血酮或尿酮</span></li></ul></div></div>
 <style>
 .vet-box{margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:8px 10px 10px}.vet-note{margin:0 0 8px;text-align:center;font-size:13px;color:var(--mute)}.rec-tiles.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card ul.rec-tiles{padding:0;margin:0}.card .rec-tiles li{margin:0}
@@ -367,13 +379,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 @media(prefers-color-scheme:dark){body::before{opacity:.035}}
 
 /* 頁首底圖（同首頁） */
-.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#2f5412;position:relative}
+.top{background:#dfe9b8 url(/assets/hero-portrait.jpg) 85% 56%/cover no-repeat;color:#3F5A3B;position:relative}
 .top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,252,240,.78),rgba(250,252,240,.35) 60%,rgba(250,252,240,0));pointer-events:none}
 .top>*{position:relative}
 .top .wrap{padding-top:22px;padding-bottom:22px}
 .top b{text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.9)}
-.top small{opacity:1;color:#3d5a22;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
-.top img{box-shadow:0 2px 8px rgba(60,90,30,.18)}
+.top small{opacity:1;color:#4F6A4B;font-weight:500;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.top img{box-shadow:none;filter:drop-shadow(0 2px 5px rgba(60,90,30,.25))}
 @media(min-width:700px){.top{background-image:url(/assets/hero.jpg);background-position:center 44%}.top .wrap{padding-top:48px;padding-bottom:48px}}
 </style>
 <h2 style="margin-top:36px">連續血糖監測儀（CGM）介紹</h2>
@@ -415,13 +427,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets
 <div class="card"><h3>使用 SGLT2 抑制劑的貓咪</h3><p>低血糖風險很低，但要注意酮酸中毒：血糖正常時也可能發生。食慾下降、嘔吐、精神變差時請立即停藥並回診。</p></div>
 </div>
 </div></div></section>
+
+<!-- ============ 常見問題 Q&A ============ -->
+<section class="view" id="v-qa"><div class="band"><div class="wrap">
+<h2>常見問題 Q&amp;A</h2>
+<p class="lead">飼主最常問的問題整理在這裡。實際情況請依主治獸醫師的建議。</p>
+<div class="faq">
+<details><summary>糖尿病是因為吃太甜嗎？</summary><div><p><b>不是。</b>糖尿病不是因為吃太甜，也不是飼主哪裡做錯了。</p><p><b>狗狗</b>常見的原因是胰臟炎、遺傳體質、未絕育母犬的荷爾蒙，或庫欣氏症、長期使用類固醇。<b>貓咪</b>則以肥胖、缺乏運動最重要。所以體重控制很重要，但不是單一食物造成的。</p><p>詳細原因請看 <a href="#learn">認識糖尿病</a>。</p></div></details>
+<details><summary>打了胰島素，以後可以停藥嗎？</summary><div><p><b>狗狗</b>大多需要終生每天打胰島素。<b>貓咪</b>如果及早把血糖控制好，配合低碳水、高蛋白的濕食與減重，部分有機會「緩解」（停藥至少 4 週沒有症狀），但仍可能復發，需要持續追蹤。</p></div></details>
+<details><summary>忘記打、吃完吐掉，或不確定有沒有打進去怎麼辦？</summary><div><p><b>先不要打，也不要補打</b>，請來電和獸醫師討論。</p><p>狗狗如果只吃不到一半的餐量，可以只打一半的劑量；完全沒吃則先不要打。</p></div></details>
+<details><summary>貓咪一直很餓、一直討食，怎麼辦？</summary><div><p>可以用水分多的蔬菜（例如煮熟、不調味的<b>櫛瓜</b>）增加飽足感。額外給的食物，熱量不要超過一天總熱量的 10%，並從正餐扣掉。</p><p><b>不要因為貓咪一直討食就自行增加胰島素</b>；如果突然特別餓或食慾變差，請和獸醫師討論。</p></div></details>
+<details><summary>可以給零食嗎？</summary><div><p>盡量避免額外的零食或食物。狗狗吃藥<b>不可以用糖漿</b>包藥。需要給零食時，請先和獸醫師討論種類與份量。</p></div></details>
+<details><summary>家裡有很多狗貓，怎麼限制食物？</summary><div><p><b>吃飯時間分開、吃完就收碗。</b>糖尿病的毛孩需要固定時間、固定份量進食，所以不適合整天放著飼料讓大家自由吃。</p><ul><li>用餵食時<b>把牠們分開在不同房間</b>，關好門，等吃完再一起放出來。</li><li>吃不完的食物<b>先收起來</b>，不要留給別隻吃，也避免糖尿病的毛孩偷吃到別隻的食物和零食。</li><li>貓咪如果需要，可以考慮用感應項圈或晶片餵食器，只讓指定的貓咪吃得到。</li></ul><p>實際怎麼安排，可以和獸醫師討論。</p></div></details>
+<details><summary>什麼狀況要盡快回診？</summary><div><p>食慾變差或不吃、嘔吐、腹瀉、精神很差、虛弱、躲起來，或喝水尿尿突然變得更多或更少。</p><p>如果呼吸有<b>特殊水果味</b>、呼吸急促，可能是糖尿病酮酸中毒，需要緊急治療。</p></div></details>
+<details><summary>照顧太困難，沒辦法配合該怎麼辦？</summary><div><p><b>請先告訴獸醫師，不要自行減量、跳過或停藥。</b>不用覺得不好意思，長期照顧本來就不容易。</p><p>把實際遇到的困難說清楚，例如打針、餵食、時間、費用或毛孩不配合，獸醫師可以一起看有沒有更適合您家的做法，也可以請醫院的人員再示範一次。</p><p>打針步驟可以回頭看 <a href="#inject">胰島素注射</a>。</p><p><b>我們不一定都能做到 100 分，請不要自責，勇敢和獸醫師討論，我們一起想辦法。</b></p></div></details>
+</div>
+</div></div></section>
+
 </main>
-<footer style="text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)"><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4f8f1f;border-radius:99px;background:#fff;color:#4f8f1f;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
+<footer style="text-align:center;font-size:12px;color:var(--mute);padding:18px 16px 26px;border-top:1px solid var(--line)"><a href="/contact/" style="display:table;margin:0 auto 14px;padding:9px 24px;border:2px solid #4F6A4B;border-radius:99px;background:#fff;color:#4F6A4B;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none">聯絡我們</a>© 2026 翁子涵獸醫師｜版權所有<br>本網站由作者規劃與製作，部分內容及圖片使用 AI 輔助創作。<br><br>本網站內容僅供動物醫療衛教參考，未經授權，請勿擅自轉載、重製或用於商業用途。</footer>
 
 <script>
 {
 // ---------- routing ----------
-const views=['learn','inject','drugs','sglt2','monitor','hypo'];
+const views=['learn','inject','drugs','sglt2','monitor','hypo','qa'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'learn';
   for(const id of views)document.getElementById('v-'+id).classList.toggle('on',id===v);
   for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page');
@@ -460,5 +489,6 @@ route();
 </script>
 <script defer src="/assets/share.js"></script>
 <script defer src="/assets/nav.js"></script>
+<script defer src="/assets/article.js"></script>
 </body>
 </html>
